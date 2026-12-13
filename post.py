@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Sıradaki Phravo Reels'ini Instagram'a paylaşır ve state.json'u günceller.
+
+Erişim anahtarı kodda YOK: ortamın ağ vekili graph.facebook.com isteklerine kendisi ekler.
+Kullanım:  python3 post.py            (sıradaki bölüm)
+           python3 post.py --dry-run  (paylaşmadan kontrol)
+"""
+import json, subprocess, sys, time, urllib.parse
+from datetime import datetime, timezone, timedelta
+
+IG_USER = "17841480300895781"
+API = "https://graph.facebook.com/v21.0"
+PAGES = "https://refikbaysal.github.io/phravo-videos"
+TR = timezone(timedelta(hours=3))
+
+def call(method, path, params=None):
+    url = f"{API}/{path}"
+    cmd = ["curl", "-sS", "--max-time", "120", "-X", method]
+    if params:
+        for k, v in params.items():
+            cmd += ["--data-urlencode", f"{k}={v}"] if method == "POST" else []
+        if method == "GET":
+            url += "?" + urllib.parse.urlencode(params)
+    out = subprocess.run(cmd + [url], capture_output=True, text=True).stdout
+    data = json.loads(out or "{}")
+    if "error" in data:
+        raise RuntimeError(f"{path}: {data['error'].get('message')}")
+    return data
+
+def url_ok(u):
+    code = subprocess.run(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "-I", "--max-time", "60", u],
+                          capture_output=True, text=True).stdout
+    return code == "200"
+
+def main():
+    dry = "--dry-run" in sys.argv
+    state = json.load(open("state.json"))
+    caps = json.load(open("captions.json"))
+    n = state["next"]
+    if str(n) not in caps:
+        print(f"BİTTİ: paylaşılacak bölüm kalmadı (sıradaki: {n}).")
+        return 0
+    ep = caps[str(n)]
+    video = f"{PAGES}/videos/ingilizce_kalip_{n:02d}_{ep['slug']}.mp4"
+    cover = f"{PAGES}/covers/kapak_{n:02d}_{ep['slug']}.jpg"
+    for u in (video, cover):
+        if not url_ok(u):
+            raise RuntimeError(f"Dosya erişilemiyor: {u}")
+    if dry:
+        print(f"KURU ÇALIŞTIRMA: bölüm {n} ({ep['pattern']}) hazır.\n{video}\n{cover}")
+        return 0
+
+    c = call("POST", f"{IG_USER}/media", {
+        "media_type": "REELS", "video_url": video, "cover_url": cover,
+        "caption": ep["caption"], "share_to_feed": "true"})
+    cid = c["id"]
+    for _ in range(60):                      # en fazla ~10 dk işlenmesini bekle
+        st = call("GET", cid, {"fields": "status_code,status"})
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram videoyu işleyemedi: {st}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("Video işleme zaman aşımına uğradı.")
+    pub = call("POST", f"{IG_USER}/media_publish", {"creation_id": cid})
+    mid = pub["id"]
+    link = call("GET", mid, {"fields": "permalink"}).get("permalink", "")
+
+    now = datetime.now(TR).strftime("%Y-%m-%d %H:%M")
+    state["posted"].append({"episode": n, "pattern": ep["pattern"], "media_id": mid,
+                            "permalink": link, "posted_at_tr": now})
+    state["next"] = n + 1
+    json.dump(state, open("state.json", "w"), ensure_ascii=False, indent=2)
+    print(f"PAYLAŞILDI: bölüm {n} ({ep['pattern']}) · {now} · {link}")
+    print(f"Sabit yorum için cevap: {ep['answer']}")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
