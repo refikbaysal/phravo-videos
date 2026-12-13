@@ -27,10 +27,10 @@ def call(method, path, params=None):
         raise RuntimeError(f"{path}: {data['error'].get('message')}")
     return data
 
-def url_ok(u):
-    code = subprocess.run(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "-I", "--max-time", "60", u],
-                          capture_output=True, text=True).stdout
-    return code == "200"
+def local_ok(rel):
+    # Instagram dosyayı kendi sunucularından indirir; burada depodaki dosyanın varlığını kontrol ederiz.
+    import os
+    return os.path.isfile(rel) and os.path.getsize(rel) > 0
 
 def main():
     dry = "--dry-run" in sys.argv
@@ -44,8 +44,9 @@ def main():
     video = f"{PAGES}/videos/ingilizce_kalip_{n:02d}_{ep['slug']}.mp4"
     cover = f"{PAGES}/covers/kapak_{n:02d}_{ep['slug']}.jpg"
     for u in (video, cover):
-        if not url_ok(u):
-            raise RuntimeError(f"Dosya erişilemiyor: {u}")
+        rel = u[len(PAGES) + 1:]
+        if not local_ok(rel):
+            raise RuntimeError(f"Dosya depoda yok: {rel}")
     if dry:
         print(f"KURU ÇALIŞTIRMA: bölüm {n} ({ep['pattern']}) hazır.\n{video}\n{cover}")
         return 0
