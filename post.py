@@ -10,7 +10,7 @@ from datetime import datetime, timezone, timedelta
 
 IG_USER = "17841480300895781"
 API = "https://graph.facebook.com/v21.0"
-PAGES = "https://refikbaysal.github.io/phravo-videos"
+PAGES = "https://raw.githubusercontent.com/refikbaysal/phravo-videos/main"
 TR = timezone(timedelta(hours=3))
 
 def call(method, path, params=None):
