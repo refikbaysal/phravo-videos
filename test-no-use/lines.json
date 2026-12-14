@@ -1,0 +1,8 @@
+[
+ {"id": "v1", "text": "Türkçede “ağlamanın faydası yok” deriz.", "voice": "tr-TR-EmelNeural"},
+ {"id": "v2", "text": "Çoğumuz bunu kelimesi kelimesine çeviririz.", "voice": "tr-TR-EmelNeural"},
+ {"id": "v3", "text": "Ama İngilizler böyle söylemez.", "voice": "tr-TR-EmelNeural"},
+ {"id": "v4", "text": "It's no use crying.", "voice": "en-US-AvaNeural", "rate": "-8%"},
+ {"id": "v5", "text": "Kalıp şu: no use, ardından fiilin -ing hâli.", "say": "Kalıp şu: no yuus, ardından fiilin ing'li hâli.", "voice": "tr-TR-EmelNeural"},
+ {"id": "v6", "text": "Bir şeyin boşuna olduğunu anlatır.", "voice": "tr-TR-EmelNeural"}
+]

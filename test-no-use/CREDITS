@@ -1,0 +1,8 @@
+Third-party material in "It's no use + -ing" (test film)
+
+Engine: the Chalkboard style's chalk engine (js/chalk.js, hand.js, r2d.js, stage.js, post.js, props.js, lab.js, app.js, hz.js) from the Lemo-Opuscar library, https://github.com/lemomo-ai/lemo-opuscar, under the library's LICENSE.
+Chalk lettering: EMS Delight and EMS Casual Hand single-line SVG fonts (EMS family), https://gitlab.com/oskay/svg-fonts, SIL Open Font License 1.1 (fonts/OFL-EMS.txt).
+Subtitles: Source Sans 3 (subset), Paul D. Hunt / Adobe, via Google Fonts, SIL Open Font License 1.1.
+Voice: Microsoft Edge neural text-to-speech via edge-tts (https://github.com/rany2/edge-tts), voices tr-TR-EmelNeural and en-US-AvaNeural; generated speech.
+Music: physically modelled nylon guitar, kalimba and upright-bass pizzicato synthesised with core/audio/pluck.py (no samples).
+Sound effects: chalk, wipe, room tone and bell synthesised in audio.py with core/audio/sfx.py (no recordings).

@@ -1,0 +1,23 @@
+1
+00:00:00,270 --> 00:00:02,922
+Türkçede “ağlamanın faydası yok” deriz.
+
+2
+00:00:02,922 --> 00:00:05,578
+Çoğumuz bunu kelimesi kelimesine çeviririz.
+
+3
+00:00:05,578 --> 00:00:07,811
+Ama İngilizler böyle söylemez.
+
+4
+00:00:07,831 --> 00:00:09,672
+It’s no use crying.
+
+5
+00:00:09,742 --> 00:00:13,407
+Kalıp şu: no use + fiilin -ing hâli.
+
+6
+00:00:13,407 --> 00:00:15,617
+Bir şeyin boşuna olduğunu anlatır.
