@@ -41,6 +41,12 @@ def main():
     if not 2 <= len(slides) <= 20:
         raise RuntimeError(f"{folder}: 2–20 arası slayt olmalı, {len(slides)} bulundu")
     caption = open(f"{folder}/caption.txt").read().strip()
+    # çift paylaşım koruması: aynı açıklamalı gönderi Instagram'da zaten varsa paylaşma
+    recent = call("GET", f"{IG_USER}/media", {"fields": "caption,permalink", "limit": "100"})["data"]
+    for m in recent:
+        if (m.get("caption") or "").strip() == caption:
+            print(f"ATLANDI: bu kaydırmalı gönderi zaten paylaşılmış · {m.get('permalink')}")
+            return
     children = []
     for p in slides:
         c = call("POST", f"{IG_USER}/media", {"image_url": f"{RAW}/{p}", "is_carousel_item": "true"})
