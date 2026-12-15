@@ -32,14 +32,35 @@ def local_ok(rel):
     import os
     return os.path.isfile(rel) and os.path.getsize(rel) > 0
 
+def posted_on_instagram(caps):
+    """Instagram'daki gönderilerden hangi bölümlerin paylaşıldığını ve bugün Reels paylaşılıp paylaşılmadığını bulur.
+    (Kaydın tek doğru kaynağı Instagram'ın kendisi; GitHub'a yazmaya gerek yok.)"""
+    data = call("GET", f"{IG_USER}/media", {"fields": "id,media_type,caption,timestamp,permalink", "limit": "100"})["data"]
+    done, today_reel = set(), None
+    today = datetime.now(TR).date()
+    for m in data:
+        cap = m.get("caption") or ""
+        for k, ep in caps.items():
+            if ep["caption"].split("\n")[0] in cap:
+                done.add(int(k))
+                ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(TR)
+                if m.get("media_type") == "VIDEO" and ts.date() == today:
+                    today_reel = (int(k), m.get("permalink"))
+    return done, today_reel
+
 def main():
     dry = "--dry-run" in sys.argv
     state = json.load(open("state.json"))
     caps = json.load(open("captions.json"))
-    n = state["next"]
-    if str(n) not in caps:
-        print(f"BİTTİ: paylaşılacak bölüm kalmadı (sıradaki: {n}).")
+    done, today_reel = posted_on_instagram(caps)
+    if today_reel:
+        print(f"ATLANDI: bugün zaten bir bölüm paylaşılmış (bölüm {today_reel[0]}: {today_reel[1]}).")
         return 0
+    remaining = sorted(int(k) for k in caps if int(k) not in done)
+    if not remaining:
+        print("BİTTİ: paylaşılacak bölüm kalmadı.")
+        return 0
+    n = remaining[0]
     ep = caps[str(n)]
     video = f"{PAGES}/videos/ingilizce_kalip_{n:02d}_{ep['slug']}.mp4"
     cover = f"{PAGES}/covers/kapak_{n:02d}_{ep['slug']}.jpg"
