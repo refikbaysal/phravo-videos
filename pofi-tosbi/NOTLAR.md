@@ -66,3 +66,12 @@
 - `araclar/tts.py`: tek replik üretir (`python3 tts.py cikti.mp3 <ses_kimligi> "<metin>"`)
 - `araclar/gen_all.py`, `araclar/lines.py`: bütün replikler
 - `araclar/hf.py`: Higgsfield API. API kredisi 0; web denemesi API'de geçmiyor.
+
+## 2B yöntem: kodla animasyon (16 Aralık 2026)
+- Karakterler ve mekanlar `animasyon/` altında pycairo ile kodla çiziliyor; Kling/Higgsfield/Gemini gerekmiyor.
+- `animasyon/karakterler.py`: Pofi ve Tosbi kuklaları (poz sözlüğüyle: ağız, göz, kaş, kollar, baş eğimi, nefes...).
+- `animasyon/mekanlar.py`: bahçe arka planı, gölge, kelebek.
+- `animasyon/dudak.py`: replik sesinden kare kare ağız açıklığı (RMS) ve genişliği.
+- `animasyon/cekim.py`: replikleri yerleştirir, sesi karıştırır, kareleri ffmpeg'e akıtır.
+- Çekim betikleri `animasyon/cekimler/cXX.py`; çıktı `bolum01/video2b/cXX.mp4`. Çalıştırma: `python3 animasyon/cekimler/c03.py` (pip: pycairo, numpy).
+- İlk deneme: c03 (6,7 sn, 1920x1080, 24 fps).
