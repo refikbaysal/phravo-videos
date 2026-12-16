@@ -5,6 +5,8 @@ Gölge tekniği: şekil kendi içine kırpılır, önce gölge rengiyle doldurul
 sonra ışık yönüne (sol üst) kaydırılmış aynı şekil ana renkle boyanır.
 Geriye sağ altta hilal biçiminde bir gölge kalır.
 """
+import colorsys
+import functools
 import math
 import cairo
 
@@ -12,9 +14,21 @@ KONTUR = (0.20, 0.11, 0.06)
 KALIN = 7.0
 
 
+# Renk ayarı: çocuk kanallarındaki gibi canlı, doygun renkler.
+# Tüm '#RRGGBB' renkleri buradan geçer; gri/beyaz/koyu tonlara dokunulmaz.
+DOYGUNLUK = 1.35
+PARLAKLIK = 1.04
+
+
+@functools.lru_cache(maxsize=4096)
 def hex2rgb(h):
     h = h.lstrip('#')
-    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hh, ss, vv = colorsys.rgb_to_hsv(r, g, b)
+    if ss > 0.08 and vv > 0.18:
+        ss = min(1.0, ss * DOYGUNLUK + 0.04)
+        vv = min(1.0, vv * PARLAKLIK)
+    return colorsys.hsv_to_rgb(hh, ss, vv)
 
 
 def koyu(c, k=0.78):

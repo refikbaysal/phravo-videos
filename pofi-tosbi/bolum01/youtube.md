@@ -4,8 +4,8 @@ Dosyalar `bolum01/video2b/` klasöründe:
 
 | Dosya | Ne için |
 |---|---|
-| `pofi_ve_tosbi_b01.mp4` | Bölümün tamamı (4:57, 1080p) |
-| `pofi_ve_tosbi_b01.srt` | Türkçe altyazı: Studio → Altyazılar → Dosya yükle → "Zamanlamalı" |
+| `pofi_ve_tosbi_b01.mp4` | Bölümün tamamı (5:00, 1080p, altyazı videoya gömülü) |
+| `pofi_ve_tosbi_b01.srt` | Aynı altyazının dosyası. Altyazı videoda zaten göründüğü için **yüklemeyin** (CC açılınca ekranda iki kez çıkar). |
 | `pofi_ve_tosbi_b01_kucuk.png` | Kapak (1280x720) |
 | `shorts_1_tas_gibi.mp4` | Shorts 1: bölümden 1 gün önce |
 | `shorts_2_kabar_kabar.mp4` | Shorts 2: bölümle aynı gün |

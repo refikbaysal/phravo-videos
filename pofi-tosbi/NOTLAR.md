@@ -87,6 +87,11 @@ Her şey pycairo ile kodla çiziliyor; görsel üretim aracı (Kling/Higgsfield/
 | `araclar/kelime_zamanlari.py` | ElevenLabs STT ile kelime zamanları → `bolum01/kelimeler.json` (altyazı, ekrandaki sayılar) |
 
 - Tam bölüm: `cd animasyon && python3 kurgu.py` (4 çekirdekte ~3 dk). Yalnız değişen çekim: `python3 kurgu.py c05`.
-- Fredoka fontunda ş/ğ/İ yok; yazılar Baloo 2 (OFL) ile: `animasyon/font/Baloo2-800.ttf` → `~/.fonts/`.
+- Yazı tipleri (OFL, Türkçe harfli): başlıklar **Luckiest Guy** (harf harf gökkuşağı renk, beyaz iç + koyu dış kenar), altyazı **Grandstander Black**. `animasyon/font/` → `~/.fonts/` (`fc-cache -f`). Fredoka ve Baloo 2'de ş/ğ/İ eksik ya da sönük olduğu için bırakıldı.
+- Renkler: `cizim.hex2rgb` tüm renklerin doygunluğunu artırır (`DOYGUNLUK`, `PARLAKLIK`); fırın duvarı turkuaz (turuncu Pofi'yle zıt).
+- Altyazı videoya gömülü (libass): konuşana göre renk (Pofi turuncu, Tosbi yeşil, Baba mavi, Dede sarı, Anne pembe), şarkıda sarı + ♪ ♫. Sayma repliği (c29) ekranda sayı olarak göründüğü için altyazısız.
+- Çerçeve kontrolü: karakterler `bas`/`cene` konumunu döndürür, `Cekim.kafalar`'da tutulur; kafası ekranın altına düşen çekimleri bulmak için kullanılır.
+- Bitiş kartı (`son`, 8 sn): abone ol butonu, tıklayan el imleci, zil.
+- ElevenLabs müziği "instrumental" istense de bazen vokal üretebiliyor (ilk `acele` bozuktu): yeni müzikleri STT ile kontrol edin.
 - Şarkının 2. dizesi "güç güç güç" yerine 1'den 9'a sayma olarak söylendi; altyazı söylenene göre. İstenirse `muzik_efekt.py` ile yeniden üretilebilir.
 - Eski deneme: `animasyon/cekim.py` + `cekimler/c03.py` (yerini `sahne.py` / `bolum01.py` aldı).

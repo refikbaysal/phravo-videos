@@ -17,7 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bolum01  # noqa: E402
 from esyalar import yazi  # noqa: E402
 from sahne import FPS, W, H  # noqa: E402
-from kurgu import YAPIM, CIKTI, MUZIK, ff  # noqa: E402
+from kurgu import (YAPIM, CIKTI, MUZIK, FONT, ff, replik_altyazilari,  # noqa: E402
+                   duzelt, ass_yaz)
 
 SW, SH = 1080, 1920
 OLCEK = SH / H                      # dünya -> dikey ekran
@@ -56,8 +57,8 @@ def ust_yazi(ctx, metin, gt):
     s = min(1.0, gt / 0.3)
     satirlar = metin.split('\n')
     for i, m in enumerate(satirlar):
-        yazi(ctx, m, SW / 2, 210 + i * 135, 128, renk='#FFD93B', kontur='#3B2314',
-             olcek=0.6 + 0.4 * s, aci=-0.04)
+        yazi(ctx, m, SW / 2, 210 + i * 150, 140, olcek=0.6 + 0.4 * s, aci=-0.04,
+             renkli=True, t=gt)
 
 
 def genis_ciz(c, t0, t1, ff_stdin, yazi_metni, toplam_t):
@@ -135,13 +136,18 @@ def uret(ad, metin, muzik, muzik_ses, parcalar):
          '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', gecici],
         stdin=subprocess.PIPE)
     fabrika = {f.__name__: f for f in bolum01.SIRA}
-    toplam, ses_parca = 0.0, []
+    toplam, ses_parca, alt = 0.0, [], []
     for cekim, t0, t1, *kip in parcalar:
         c = fabrika[cekim]()
         t1 = c.sure if t1 is None else t1
         n = int(round((t1 - t0) * FPS))
         (genis_ciz if kip == ['genis'] else parca_ciz)(c, t0, t1, p.stdin, metin, toplam)
         ses_parca.append((cekim, t0, n / FPS))
+        reps = [dict(dosya=os.path.basename(r['yol']), bas=r['bas'], metin=r['metin'],
+                     kim=r['kim']) for r in c.replikler]
+        for s_, e_, m_, k_ in replik_altyazilari(reps):
+            if s_ < t1 and e_ > t0:
+                alt.append((max(s_, t0) - t0 + toplam, min(e_, t1) - t0 + toplam, m_, k_))
         toplam += n / FPS
     p.stdin.close()
     p.wait()
@@ -166,7 +172,11 @@ def uret(ad, metin, muzik, muzik_ses, parcalar):
     ff(*girdi, '-filter_complex', ';'.join(filtre), '-map', '[o]', '-ar', '48000',
        '-ac', '2', '-t', f'{toplam:.3f}', wav)
     cikti = os.path.join(CIKTI, ad + '.mp4')
-    ff('-i', gecici, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+    ass = os.path.join(YAPIM, ad + '.ass')
+    ass_yaz(duzelt(alt), ass, en=SW, boy=SH, boyut=84, alt=330, satir=20)
+    ff('-i', gecici, '-i', wav, '-map', '0:v', '-map', '1:a',
+       '-vf', f'ass={ass}:fontsdir={FONT}', '-c:v', 'libx264', '-crf', '20',
+       '-pix_fmt', 'yuv420p',
        '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', cikti)
     print(f'{cikti} ({toplam:.1f} sn)', flush=True)
 

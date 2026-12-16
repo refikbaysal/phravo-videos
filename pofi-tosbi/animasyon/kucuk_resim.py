@@ -50,10 +50,8 @@ def ciz(cikti=CIKTI):
     yildizlar(ctx, x + 40, y - 70, 0.3, 260, 6, s=1.8)
 
     # kapakta tek ifade: büyük, kalın, beyaz kenarlı sarı harfler
-    yazi(ctx, 'TAŞ GİBİ!', 1310, 210, 240, renk='#3B2314', kontur='#3B2314',
-         kalin=95, aci=-0.06)
-    yazi(ctx, 'TAŞ GİBİ!', 1310, 210, 240, renk='#FFD93B', kontur='#FFFFFF',
-         kalin=48, aci=-0.06)
+    yazi(ctx, 'TAŞ GİBİ!', 1290, 190, 230, renk='#FFD93B', kontur='#3B2314',
+         kalin=34, aci=-0.06)
 
     s.write_to_png(cikti)
     return cikti

@@ -9,7 +9,7 @@ MUZIK = {
  'jenerik': (12000, "Cheerful upbeat children's cartoon theme intro, ukulele, xylophone, glockenspiel, hand claps, bouncy bass, 120 BPM, bright and happy, instrumental, no vocals, clear ending"),
  'bahce': (60000, "Light playful background music for a children's cartoon in a sunny garden, soft ukulele and pizzicato strings, gentle glockenspiel, 105 BPM, calm and warm, instrumental, no vocals, loopable"),
  'firin': (60000, "Cozy bouncy background music for a children's cartoon in a small bakery, accordion, ukulele, light percussion, 110 BPM, warm and curious, instrumental, no vocals, loopable"),
- 'acele': (20000, "Fast comedic hurry-up music for a children's cartoon, quick pizzicato, xylophone runs, woodblock, 150 BPM, playful mischief, instrumental, no vocals"),
+ 'acele': (20000, "Fast comedic hurry-up music for a children's cartoon, quick pizzicato, xylophone runs, woodblock, 150 BPM, playful mischief, purely instrumental, no vocals, no singing, no voice"),
  'uzgun': (35000, "Gentle sad music for a children's cartoon, soft piano and celesta, slow 70 BPM, tender, not too dark, instrumental, no vocals"),
  'dede': (45000, "Warm wise gentle music for a children's cartoon, grandfather giving advice, soft acoustic guitar and warm strings, 80 BPM, hopeful, instrumental, no vocals"),
  'dogumgunu': (40000, "Joyful celebration music for a children's cartoon birthday party at sunset, ukulele, glockenspiel, claps, warm strings, 115 BPM, happy and heartwarming, instrumental, no vocals"),

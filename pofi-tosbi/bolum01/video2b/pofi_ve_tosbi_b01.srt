@@ -194,8 +194,9 @@ Hayır!
 
 48
 00:03:11,927 --> 00:03:18,577
-Bir de sana bir sır vereyim: beklerken eğlenmenin
-yolunu bulursan, beklemek hiç sıkıcı olmaz.
+Bir de sana bir sır vereyim: beklerken
+eğlenmenin yolunu bulursan, beklemek hiç
+sıkıcı olmaz.
 
 49
 00:03:19,398 --> 00:03:21,548
@@ -214,76 +215,71 @@ Kum bitene kadar bekleyeceğiz.
 Hadi sayalım!
 
 53
-00:03:28,713 --> 00:03:35,863
-Bir, iki, üç, dört, beş,
-altı, yedi, sekiz, dokuz, on!
-
-54
 00:03:35,983 --> 00:03:37,573
 Şimdi şarkı söyleyelim!
 
-55
+54
 00:03:42,725 --> 00:03:44,975
 Kabar kabar hamurcuk,
 
-56
+55
 00:03:45,025 --> 00:03:47,075
 uyu biraz yumurcuk!
 
-57
+56
 00:03:47,125 --> 00:03:51,675
 Biz sayarken: bir, iki, üç, dört,
 beş, altı, yedi, sekiz, dokuz!
 
-58
+57
 00:03:55,825 --> 00:03:57,975
 Kabar kabar hamurcuk,
 
-59
+58
 00:03:58,025 --> 00:04:00,175
 sabret biraz yumurcuk!
 
-60
+59
 00:04:00,225 --> 00:04:02,475
 Az kaldı az, bekle biraz,
 
-61
+60
 00:04:02,525 --> 00:04:05,675
 en güzel simit sen olacaksın!
 
-62
+61
 00:04:13,473 --> 00:04:15,783
 Vay! Kocaman olmuş!
 
-63
+62
 00:04:16,993 --> 00:04:18,883
 İşte bu! Tam kıvamında.
 
-64
+63
 00:04:18,933 --> 00:04:20,643
 Şimdi fırına verebiliriz.
 
-65
+64
 00:04:31,787 --> 00:04:34,757
 Sürpriz! İyi ki doğdun Dede!
 
-66
+65
 00:04:37,603 --> 00:04:41,643
 Hımm! Hayatımda yediğim en güzel simit bu!
 
-67
+66
 00:04:41,693 --> 00:04:44,031
 Çünkü bu sefer bekledik Dede!
 
-68
+67
 00:04:44,081 --> 00:04:45,931
 Ve beklerken çok eğlendik.
 
-69
+68
 00:04:47,075 --> 00:04:49,625
 Bir sonraki maceramızda görüşmek üzere.
 
-70
+69
 00:04:50,235 --> 00:04:51,435
 Hoşça kal!
 

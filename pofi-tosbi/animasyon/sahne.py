@@ -184,6 +184,7 @@ class Cekim:
         if self.arka:
             self.arka(ctx, t)
         eller = {}
+        self.kafalar = {}
         for o in sorted(self.oyuncular, key=lambda o: o.katman):
             p = self.otomatik(o, t)
             if p.get('gizli'):
@@ -191,6 +192,7 @@ class Cekim:
             el = KARAKTER[o.tip](ctx, o.deger(o.x, t), o.deger(o.y, t),
                                  o.deger(o.s, t), p)
             eller[o.ad] = {k: ctx.device_to_user(*v) for k, v in el.items()}
+            self.kafalar[o.ad] = (el.get('bas'), el.get('cene'))
         if self.on:
             self.on(ctx, t, eller)
         ctx.restore()

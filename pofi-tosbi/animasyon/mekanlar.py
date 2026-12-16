@@ -19,8 +19,8 @@ def _dikdortgen(x, y, w, h):
 
 
 ISIK = {
-    'sabah': ('#9ED4F0', '#E8F4E4', None),
-    'ogle': ('#8CCBEE', '#F4EED2', (1.0, 0.85, 0.5, 0.07)),
+    'sabah': ('#5CC6F5', '#D9F3FF', None),
+    'ogle': ('#4FBDF2', '#E6F7FF', (1.0, 0.85, 0.5, 0.05)),
     'aksam': ('#F5A26B', '#FCE3B0', (1.0, 0.55, 0.3, 0.16)),
 }
 
@@ -152,7 +152,7 @@ def bahce(ctx, t=0.0, isik='sabah', sus=False):
                kalin=3, boyut=30)
 
     # zemin: çim şeridi + taş yol
-    _b(ctx, _dikdortgen(-20, 760, 1960, 340), '#86BD55', golge=False)
+    _b(ctx, _dikdortgen(-20, 760, 1960, 340), '#6CCB3C', golge=False)
     _b(ctx, lambda c: yol(c, [(-20, 860), (500, 800), (1400, 790), (1940, 830),
                               (1940, 1100), (-20, 1100)]), '#E4CFA4',
        golge=False)
@@ -205,13 +205,13 @@ def firin(ctx, t=0.0, kapak=0.0, ates=1.0):
     from esyalar import simit, duvar_saati, telefon
     rnd = random.Random(3)
     # duvar
-    _b(ctx, _dikdortgen(-20, -20, W + 40, 860), '#F6DDB0', golge=False)
+    _b(ctx, _dikdortgen(-20, -20, W + 40, 860), '#BDEFF0', golge=False)
     # alt fayans kuşağı
     for x in range(0, W + 60, 60):
         for y in (560, 620, 680, 740):
             ctx.rectangle(x + (30 if (y // 60) % 2 else 0) - 30, y, 58, 58)
-            ctx.set_source_rgb(*hex2rgb('#E9C48A' if (x // 60 + y // 60) % 2
-                                        else '#F1D19C'))
+            ctx.set_source_rgb(*hex2rgb('#86DEDF' if (x // 60 + y // 60) % 2
+                                        else '#D6F6F6'))
             ctx.fill()
     cizgi(ctx, [(-20, 558), (W + 20, 558)], kalin=6, yumusak=False)
     # zemin

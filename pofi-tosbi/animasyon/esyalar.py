@@ -467,10 +467,25 @@ def cakil(ctx, x, y, r=14):
          kalin=3.5, boyut=r * 2)
 
 
+GOKKUSAGI = ['#FF4F6D', '#FFB627', '#3EC1F3', '#7BD94A', '#B66DFF', '#FF8A3D']
+
+
+def buyuk_harf(m):
+    """Türkçe büyük harf (i -> İ, ı -> I)."""
+    return m.replace('i', 'İ').replace('ı', 'I').upper()
+
+
 def yazi(ctx, metin, x, y, boyut=120, renk='#FFD93B', kontur='#3B2314',
-         kalin=None, agirlik='Baloo 2', olcek=1.0, aci=0.0, hiza='orta'):
-    """Kalın konturlu çizgi film yazısı (Baloo 2)."""
+         kalin=None, agirlik='Luckiest Guy', olcek=1.0, aci=0.0, hiza='orta',
+         renkli=False, t=None, beyaz=None):
+    """Çizgi film yazısı: koyu dış kenar, beyaz iç kenar, dolgu.
+
+    renkli=True: her harf ayrı renk (gökkuşağı). t verilirse harfler hafifçe zıplar.
+    Luckiest Guy yalnız büyük harf olduğundan metin Türkçe kurallarla büyütülür.
+    """
     import cairo
+    if agirlik == 'Luckiest Guy':
+        metin = buyuk_harf(metin)
     ctx.save()
     ctx.translate(x, y)
     ctx.rotate(aci)
@@ -480,14 +495,44 @@ def yazi(ctx, metin, x, y, boyut=120, renk='#FFD93B', kontur='#3B2314',
     ctx.set_font_size(boyut)
     xb, yb, w, h, xa, ya = ctx.text_extents(metin)
     ox = {'orta': -w / 2 - xb, 'sol': -xb, 'sag': -w - xb}[hiza]
-    ctx.move_to(ox, -yb - h / 2)
-    ctx.text_path(metin)
-    ctx.set_source_rgb(*hex2rgb(kontur))
-    ctx.set_line_width(kalin or boyut * 0.16)
-    ctx.set_line_join(1)
-    ctx.stroke_preserve()
-    ctx.set_source_rgb(*hex2rgb(renk))
-    ctx.fill()
+    taban = -yb - h / 2
+    harfler, cx = [], ox
+    for k, ch in enumerate(metin):
+        dy = 0.0
+        if t is not None and ch.strip():
+            dy = -abs(math.sin(t * 5 + k * 0.55)) * boyut * 0.07
+        harfler.append((ch, cx, taban + dy, k))
+        cx += ctx.text_extents(ch)[4]
+    if beyaz is None:
+        beyaz = boyut >= 100          # küçük yazıda beyaz iç kenar okunmayı bozar
+    kalin = kalin or boyut * (0.16 if beyaz else 0.22)
+
+    def yol_(ch, hx, hy):
+        ctx.new_path()
+        ctx.move_to(hx, hy)
+        ctx.text_path(ch)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    # 1) koyu dış kenar  2) beyaz iç kenar  3) dolgu (üst üste binmesin diye ayrı geçişler)
+    for ch, hx, hy, k in harfler:
+        yol_(ch, hx, hy)
+        ctx.set_source_rgb(*hex2rgb(kontur))
+        ctx.set_line_width(kalin * (1.7 if beyaz else 1.0))
+        ctx.stroke()
+    if beyaz:
+        for ch, hx, hy, k in harfler:
+            yol_(ch, hx, hy)
+            ctx.set_source_rgb(1, 1, 1)
+            ctx.set_line_width(kalin * 0.75)
+            ctx.stroke()
+    n = 0
+    for ch, hx, hy, k in harfler:
+        yol_(ch, hx, hy)
+        r = renk
+        if renkli and ch.strip():
+            r = GOKKUSAGI[n % len(GOKKUSAGI)]
+            n += 1
+        ctx.set_source_rgb(*hex2rgb(r))
+        ctx.fill()
     ctx.restore()
 
 

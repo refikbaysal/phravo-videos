@@ -422,11 +422,13 @@ def panda(ctx, x, y, olcek, poz=None, tip='pofi'):
     ctx.scale(k['bas'], k['bas'])
     ctx.translate(0, -150)
     _panda_bas(ctx, p, k)
+    el['bas'] = _cihaz(ctx, 0, 0)
+    el['cene'] = _cihaz(ctx, 0, 150)
     ctx.restore()
 
     ctx.restore()
     if p['yon'] < 0:
-        el = {'sol': el['sag'], 'sag': el['sol']}
+        el = dict(el, sol=el['sag'], sag=el['sol'])
     return el
 
 
@@ -596,6 +598,8 @@ def tosbi(ctx, x, y, olcek, poz=None):
     ctx.rotate(p['bas_egim'])
     ctx.translate(0, -150)
     _tosbi_bas(ctx, p)
+    el['bas'] = _cihaz(ctx, 0, 0)
+    el['cene'] = _cihaz(ctx, 0, 148)
     ctx.restore()
 
     if g > 0.35:
@@ -608,7 +612,7 @@ def tosbi(ctx, x, y, olcek, poz=None):
     el['sag'] = _cihaz(ctx, *hg)
     ctx.restore()
     if p['yon'] < 0:
-        el = {'sol': el['sag'], 'sag': el['sol']}
+        el = dict(el, sol=el['sag'], sag=el['sol'])
     return el
 
 

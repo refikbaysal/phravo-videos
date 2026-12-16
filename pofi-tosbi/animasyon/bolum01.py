@@ -18,7 +18,7 @@ from esyalar import (simit, kase, kum_saati, duvar_saati, telefon, tezgah,
                      tepsi, cay_bardagi, masa, un_bulutu, buhar, duman,
                      yildizlar, hayal_balonu, domates_dali, sulama_kabi,
                      konfeti, kuslar, cakil, yazi, malzeme)
-from cizim import lerp, elips, dolgu, cizgi, boya, hex2rgb
+from cizim import lerp, elips, dolgu, cizgi, boya, hex2rgb, KONTUR
 
 KELIME = json.load(open(os.path.join(BOLUM, 'kelimeler.json')))
 
@@ -124,12 +124,12 @@ def e01():
         if t > 0.6:
             f = min(1, (t - 0.6) / 0.6)
             s = 1 + 0.25 * math.sin(f * math.pi) if f < 1 else 1 + 0.03 * math.sin(t * 3)
-            yazi(ctx, 'Pofi ve Tosbi', 960, 360, 170, olcek=s * f,
-                 aci=-0.03)
+            yazi(ctx, 'Pofi ve Tosbi', 960, 350, 190, olcek=s * f,
+                 aci=-0.03, renkli=True, t=t)
         if t > 2.0:
             f = min(1, (t - 2.0) / 0.5)
-            yazi(ctx, "Pofi'nin Aceleci Simidi", 960, 520, 74, renk='#FFFFFF',
-                 olcek=f)
+            yazi(ctx, "Pofi'nin Aceleci Simidi", 960, 530, 84, renk='#FFFFFF',
+                 olcek=f, kontur='#E8432E', kalin=16)
 
     c = Cekim('e01', 7.0, bahce_m('sabah'), kaydir(0, 7, (820, 560, 1.12), (1100, 560, 1.12)),
               arka=lambda ctx, t: kuslar(ctx, t, -200, 200),
@@ -451,8 +451,8 @@ def c10():
     bb = 2.5
     c.replik('baba', 'c10_baba.mp3', bb)
     bir_saat = bb + KELIME['c10_baba'][-3][1]
-    c.kamera = kameralar([(0, (TOSBI_FX - 60, 560, 1.6)), (2.3, (BABA_X + 40, 500, 1.5)),
-                          (bir_saat - 0.2, (BABA_X, 470, 1.85))])
+    c.kamera = kameralar([(0, (TOSBI_FX - 60, 740, 1.6)), (2.3, (BABA_X + 40, 560, 1.5)),
+                          (bir_saat - 0.2, (BABA_X, 520, 1.85))])
 
     def bpoz(t):
         parmak = zarf(t, bb + 0.3, 99, 0.3, 0.1)
@@ -581,7 +581,7 @@ def c13():
 def e03():
     """Pofi undan hapşırır, yüzü bembeyaz olur, kıkırdar."""
     hap = 1.15
-    c = Cekim('e03', 4.4, firin_m(), sabit(PX4 + 40, 470, 1.75))
+    c = Cekim('e03', 4.4, firin_m(), sabit(PX4 + 40, 676, 1.75))
     c.efekt('hapsirik', hap - 0.55, 0.8)
     c.efekt('un_puf', hap, 0.7)
 
@@ -630,8 +630,8 @@ def c15():
     c.replik('tosbi', 'c15_tosbi.mp3', 0.4)
     c.efekt('tik_tak', 1.2, 0.6)
     c.mekan = firin_m(saat_dk=lambda t: ak(t, [(1.4, 0.0), (2.0, 1.0)]))
-    c.kamera = kameralar([(0, (TX4 - 40, 520, 1.55)), (1.2, (1000, 205, 3.0)),
-                          (2.5, (TX4 - 40, 520, 1.55))])
+    c.kamera = kameralar([(0, (TX4 - 40, 620, 1.55)), (1.2, (1000, 205, 3.0)),
+                          (2.5, (TX4 - 40, 620, 1.55))])
 
     def poz(t):
         return dict(yuz=-0.35, bak=(-0.6, -0.9) if t < 2.5 else (-0.8, 0.0),
@@ -742,7 +742,7 @@ def c18():
 
 def e04():
     """Fırının içinden: Pofi ve Tosbi camdan bakar; turuncu ışık."""
-    c = Cekim('e04', 4.2, firin_m(), sabit(960, 470, 1.6))
+    c = Cekim('e04', 4.2, firin_m(), sabit(960, 742, 1.6))
     c.efekt('tik_tak', 0.0, 0.5)
 
     def ppoz(t):
@@ -815,7 +815,7 @@ def c19():
 
 def c20():
     """Pofi sert simidi ısırır: "Ay! Dişim!" """
-    c = Cekim('c20', 3.6, firin_m(), sabit(PX4 + 20, 450, 1.9))
+    c = Cekim('c20', 3.6, firin_m(), sabit(PX4 + 20, 673, 1.9))
     isir = 0.6
     c.efekt('kirt', isir, 0.9)
     c.replik('pofi', 'c20_pofi.mp3', 1.1)
@@ -837,7 +837,7 @@ def c20():
         if t > 1.0:
             yildizlar(ctx, PX4 + 20, 240, t, 170, 5, s=1.1)
         if isir < t < isir + 0.25:
-            yazi(ctx, 'KIRT!', PX4 + 300, 300, 80, renk='#FFFFFF', aci=0.15)
+            yazi(ctx, 'KIRT!', PX4 + 300, 300, 90, renk='#FFD93B', aci=0.15)
     c.oyuncular = [Oyuncu('pofi', PX4, TEZ_AYAK, 0.82,
                           poz=lambda t: {k: v for k, v in poz(t).items() if v is not None})]
     c.on = birlestir(lambda ctx, t, el: tezgah(ctx, 180, 1560, TEZ_Y), on)
@@ -862,8 +862,8 @@ def c21():
         simit(ctx, TX4 - 320, TEZ_Y - 14, 60, 'yassi')
         for v in (0.45, 0.85):
             if v < t < v + 0.3:
-                yazi(ctx, 'TOK', TX4 - 340 + (v - 0.45) * 160, TEZ_Y - 140, 56,
-                     renk='#FFFFFF', aci=-0.1)
+                yazi(ctx, 'TOK', TX4 - 340 + (v - 0.45) * 160, TEZ_Y - 140, 64,
+                     renk='#FF8A3D', aci=-0.1)
     c.oyuncular = [Oyuncu('tosbi', TX4, TEZ_AYAK, 0.82, poz=poz),
                    Oyuncu('pofi', PX4, TEZ_AYAK, 0.82,
                           poz=lambda t: dict(POFI_BAK, un=UN, kas=-0.6, gulum=-0.4))]
@@ -1054,7 +1054,7 @@ def c25():
 def c26():
     """Dede yakın plan: "Güzel şeyler zaman ister…" """
     c = Cekim('c26', 10.8, bahce_m('ogle'),
-              kaydir(0, 10.8, (DEDE_X - 60, 430, 1.75), (DEDE_X - 60, 420, 1.95)),
+              kaydir(0, 10.8, (DEDE_X - 60, 585, 1.75), (DEDE_X - 60, 585, 1.95)),
               ust=ust_isik('ogle'))
     b = 0.4
     c.replik('dede', 'c26_dede.mp3', b)
@@ -1481,31 +1481,137 @@ def c34():
     return c
 
 
+def abone_butonu(ctx, x, y, s, abone, t):
+    """Abone ol butonu (kanal logosu tarzında oynat simgesi) ve zil."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    w, h, r = 600, 140, 40
+    renk = '#9AA0A6' if abone else '#FF1E1E'
+
+    def kutu(c):
+        c.new_sub_path()
+        c.arc(-w / 2 + r, -h / 2 + r, r, math.pi, 1.5 * math.pi)
+        c.arc(w / 2 - r, -h / 2 + r, r, 1.5 * math.pi, 2 * math.pi)
+        c.arc(w / 2 - r, h / 2 - r, r, 0, 0.5 * math.pi)
+        c.arc(-w / 2 + r, h / 2 - r, r, 0.5 * math.pi, math.pi)
+        c.close_path()
+    boya(ctx, kutu, renk, boyut=w, kalin=9)
+    # oynat simgesi
+    def simge(c):
+        c.new_sub_path()
+        c.arc(-190, 0, 46, 0, 2 * math.pi)
+    def beyaz_kutu(c):
+        c.new_sub_path()
+        c.arc(-218, -26, 14, math.pi, 1.5 * math.pi)
+        c.arc(-162, -26, 14, 1.5 * math.pi, 2 * math.pi)
+        c.arc(-162, 26, 14, 0, 0.5 * math.pi)
+        c.arc(-218, 26, 14, 0.5 * math.pi, math.pi)
+        c.close_path()
+    boya(ctx, beyaz_kutu, '#FFFFFF', golge=False, kalin=5)
+    ctx.move_to(-202, -22)
+    ctx.line_to(-170, 0)
+    ctx.line_to(-202, 22)
+    ctx.close_path()
+    ctx.set_source_rgb(*hex2rgb(renk))
+    ctx.fill()
+    yazi(ctx, 'Abone oldun!' if abone else 'Abone ol', 60, 4, 60 if abone else 76,
+         renk='#FFFFFF', beyaz=False, kalin=10)
+    ctx.restore()
+
+
+def zil(ctx, x, y, s, salla):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(0.35 * math.sin(salla * 30) * max(0, 1 - salla))
+    ctx.scale(s, s)
+
+    def govde(c):
+        c.move_to(-60, 40)
+        c.curve_to(-50, 20, -55, -60, 0, -65)
+        c.curve_to(55, -60, 50, 20, 60, 40)
+        c.close_path()
+    boya(ctx, govde, '#FFC928', boyut=140)
+    boya(ctx, lambda c: elips(c, 0, 52, 16, 14), '#FFC928', boyut=40)
+    boya(ctx, lambda c: elips(c, 0, -70, 10, 10), '#FFC928', boyut=30)
+    ctx.restore()
+    if 0 < salla < 1:
+        for k in (-1, 1):
+            for j in range(2):
+                rr = 95 + j * 30
+                ctx.new_path()
+                ctx.arc(x, y, rr * s, (-0.3 if k > 0 else math.pi - 0.3),
+                        (0.3 if k > 0 else math.pi + 0.3))
+                ctx.set_source_rgba(*KONTUR, 1 - salla)
+                ctx.set_line_width(8)
+                ctx.stroke()
+
+
+def imlec(ctx, x, y, bas):
+    """Basan el imleci."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(1 - 0.15 * bas, 1 - 0.15 * bas)
+    def el(c):
+        c.move_to(0, 0)
+        c.curve_to(-4, -20, -4, -60, 12, -62)
+        c.curve_to(28, -62, 26, -30, 26, -10)
+        c.line_to(70, -2)
+        c.curve_to(95, 4, 92, 40, 80, 70)
+        c.line_to(20, 75)
+        c.curve_to(0, 60, -30, 30, -32, 12)
+        c.curve_to(-30, 0, -14, -2, 0, 14)
+        c.close_path()
+    boya(ctx, el, '#FFFFFF', boyut=120, kalin=7)
+    ctx.restore()
+
+
 def son():
-    """Bitiş kartı."""
+    """Bitiş kartı: abone ol butonu ve zil."""
+    SURE = 8.0
+    TIK = 3.4
+
     def mekan(ctx, t):
-        ctx.set_source_rgb(*hex2rgb('#FFE08A'))
+        ctx.set_source_rgb(*hex2rgb('#FFD45C'))
         ctx.paint()
         for i in range(14):
             a = i * 2 * math.pi / 14 + t * 0.2
             ctx.move_to(960, 560)
             ctx.arc(960, 560, 1600, a, a + math.pi / 14)
             ctx.close_path()
-            ctx.set_source_rgba(1, 1, 1, 0.25)
+            ctx.set_source_rgba(1, 1, 1, 0.3)
             ctx.fill()
 
     def ust(ctx, t):
-        yazi(ctx, 'Pofi ve Tosbi', 960, 180, 150, aci=-0.03,
-             olcek=1 + 0.03 * math.sin(t * 3))
-        yazi(ctx, 'Bir sonraki bölümde görüşmek üzere!', 960, 330, 64, renk='#FFFFFF')
+        yazi(ctx, 'Pofi ve Tosbi', 960, 150, 160, aci=-0.03,
+             olcek=1 + 0.03 * math.sin(t * 3), renkli=True, t=t)
+        yazi(ctx, 'Bir sonraki bölümde görüşmek üzere!', 960, 285, 62,
+             renk='#FFFFFF', kontur='#E8432E', kalin=13)
+        if t > 0.8:
+            f = min(1, (t - 0.8) / 0.35)
+            pop = 1 + 0.3 * math.sin(f * math.pi) if f < 1 else 1 + 0.04 * math.sin(t * 5)
+            tik = zarf(t, TIK - 0.05, TIK + 0.2, 0.05, 0.1)
+            abone_butonu(ctx, 940, 450, f * pop * (1 - 0.1 * tik), t > TIK, t)
+            zil(ctx, 1330, 445, f * 0.8, (t - TIK - 0.6) / 1.2 if t > TIK + 0.6 else -1)
+        if 2.2 < t < TIK + 1.2:
+            hx, hy = ak(t, [(2.2, (1500, 1000)), (TIK - 0.1, (990, 470))])
+            imlec(ctx, hx, hy, zarf(t, TIK - 0.1, TIK + 0.15, 0.05, 0.1))
 
     def p(ad):
-        return lambda t: dict(gulum=0.95, kas=0.5,
-                              kol_sag=(2.4 + 0.35 * math.sin(t * 9 + (ad == 'tosbi')), 0.4),
-                              bob_ek=-12 * abs(math.sin(t * 4 + (ad == 'tosbi'))))
-    c = Cekim('son', 5.0, mekan, sabit(), ust=ust, solma=(0.3, 0.8))
-    c.oyuncular = [Oyuncu('pofi', 700, 1030, 0.85, poz=p('pofi')),
-                   Oyuncu('tosbi', 1220, 1030, 0.85, poz=p('tosbi'))]
+        def f(t):
+            d = dict(gulum=0.95, kas=0.5, bob_ek=-12 * abs(math.sin(t * 4 + (ad == 'tosbi'))))
+            if ad == 'pofi' and 1.2 < t < TIK:
+                d['sag_hedef'] = (330, -470)      # butonu gösterir
+            else:
+                d['kol_sag'] = (2.4 + 0.35 * math.sin(t * 9 + (ad == 'tosbi')), 0.4)
+            return d
+        return f
+    c = Cekim('son', SURE, mekan, sabit(), ust=ust, solma=(0.3, 0.8))
+    c.efekt('pop', 0.8, 0.7)
+    c.efekt('pop', TIK, 0.9)
+    c.efekt('fikir', TIK + 0.6, 0.8)
+    c.oyuncular = [Oyuncu('pofi', 470, 1130, 0.8, poz=p('pofi')),
+                   Oyuncu('tosbi', 1500, 1130, 0.8, poz=p('tosbi'))]
     return c
 
 
