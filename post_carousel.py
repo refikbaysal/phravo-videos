@@ -9,7 +9,7 @@ from datetime import datetime, timezone, timedelta
 
 IG_USER = "17841480300895781"
 API = "https://graph.facebook.com/v21.0"
-RAW = "https://raw.githubusercontent.com/refikbaysal/phravo-videos/main/instagram_ingilizce_kalip"
+RAW = "https://raw.githubusercontent.com/refikbaysal/phravo-videos/main"
 TR = timezone(timedelta(hours=3))
 
 def call(method, path, params):
@@ -35,7 +35,6 @@ def wait_ready(cid, label):
     raise RuntimeError(f"{label} zaman aşımı")
 
 def main():
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))  # dosyalar bu klasörde
     num = sys.argv[1]
     folder = f"carousel/{num}"
     slides = sorted(glob.glob(f"{folder}/*.jpg"))
