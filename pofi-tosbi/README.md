@@ -38,3 +38,9 @@ Aile: Dede (gri ağız çevresi, örgü yelek, baston), Baba (fırıncı önlü�
 1. Gemini: kartları ve mekan görselini yükle, kareyi üret. İstemin sonuna "Pofi kesinlikle pofi_on kartındaki gibi olsun" ekle.
 2. Kling (Higgsfield web): kareden 5 saniyelik video; istem sonuna `Single continuous shot, no cuts, no zoom, static camera.` Konuşmalı çekimlerde kimin kaç saniye konuştuğunu yaz.
 3. Kling'in sesi atılır, ElevenLabs replikleri ağız hareketine göre yerleştirilir.
+
+## Tarz değişikliği (16 Aralık 2026)
+- Kanal 3D Pixar tarzından **2B çizgi film tarzına** geçti (düz canlı renkler, temiz kalın konturlar, hafif gölge).
+- 1. bölüm de 2B olarak yeniden üretilecek. Mevcut 3D videolar `bolum01/video/` altında arşiv olarak duruyor.
+- Bütün seslendirmeler ve şarkılar 2B'de de aynen kullanılıyor.
+- İlk adım: Pofi, Tosbi ve aile kartlarını Gemini'de 3D kartlardan 2B'ye dönüştürmek.
