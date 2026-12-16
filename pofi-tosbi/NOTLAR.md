@@ -4,7 +4,7 @@
 - Kanal **2B çizgi film tarzına** geçti. 1. bölüm 2B olarak yeniden üretilecek.
 - 3D'de üretilen her şey arşivde: `kartlar/3d/`, `bolum01/arsiv_3d/`.
 - 3D'de bitenler: Sahne 1–2'nin tamamı (e01, c01–c07, e02) ve c09 karesi.
-- **Sıradaki adım:** 2B kartlar (Pofi → Tosbi → aile), sonra 2B mekanlar (bahçe, fırın), sonra Sahne 1–2'nin 2B çekimleri.
+- **Sıradaki adım:** 2B kartlar (Pofi → Tosbi → aile; istemler `kartlar/2b_kart_istemleri.md`), sonra 2B mekanlar (bahçe, fırın), sonra Sahne 1–2'nin 2B çekimleri.
 - Araştırma raporu (kapak, başlık, konu, Shorts): https://claude.ai/artifact/NhCK8kL4M71myTmMwJFU5r
 
 ## Hazır olan ve aynen kullanılacak sesler (`bolum01/ses/`, `bolum01/sarki/`)
