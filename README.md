@@ -1,9 +1,4 @@
-# Phravo videoları
+# Phravo
 
-Phravo Instagram sayfası (@phravo) için "İngilizce Kalıp" serisinin Reels videoları ve kapakları.
-
-- `videos/`: Reels videoları (1080x1920)
-- `covers/`: kapak görselleri
-- `captions.json`: her bölümün Instagram açıklaması
-- `state.json`: hangi bölümlerin paylaşıldığının kaydı
-- `post.py`: sıradaki bölümü Instagram Graph API ile paylaşan betik (erişim anahtarı depoda yer almaz)
+- `animasyon/`: **ana iş**: hikâyeli 2D animasyon üretimi.
+- `instagram_ingilizce_kalip/`: eski Instagram "İngilizce Kalıp" Reels serisi ve paylaşım betikleri (ayrı proje).

@@ -5,12 +5,12 @@ Erişim anahtarı kodda YOK: ortamın ağ vekili graph.facebook.com isteklerine 
 Kullanım:  python3 post.py            (sıradaki bölüm)
            python3 post.py --dry-run  (paylaşmadan kontrol)
 """
-import json, subprocess, sys, time, urllib.parse
+import json, os, subprocess, sys, time, urllib.parse
 from datetime import datetime, timezone, timedelta
 
 IG_USER = "17841480300895781"
 API = "https://graph.facebook.com/v21.0"
-PAGES = "https://raw.githubusercontent.com/refikbaysal/phravo-videos/main"
+PAGES = "https://raw.githubusercontent.com/refikbaysal/phravo-videos/main/instagram_ingilizce_kalip"
 TR = timezone(timedelta(hours=3))
 
 def call(method, path, params=None):
@@ -49,6 +49,7 @@ def posted_on_instagram(caps):
     return done, today_reel
 
 def main():
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))  # dosyalar bu klasörde
     dry = "--dry-run" in sys.argv
     state = json.load(open("state.json"))
     caps = json.load(open("captions.json"))
