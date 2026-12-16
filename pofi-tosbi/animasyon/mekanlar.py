@@ -18,12 +18,19 @@ def _dikdortgen(x, y, w, h):
     return lambda c: c.rectangle(x, y, w, h)
 
 
-def bahce(ctx, t=0.0):
+ISIK = {
+    'sabah': ('#9ED4F0', '#E8F4E4', None),
+    'ogle': ('#8CCBEE', '#F4EED2', (1.0, 0.85, 0.5, 0.07)),
+    'aksam': ('#F5A26B', '#FCE3B0', (1.0, 0.55, 0.3, 0.16)),
+}
+
+
+def bahce(ctx, t=0.0, isik='sabah', sus=False):
     rnd = random.Random(7)
-    # gökyüzü
+    ust, alt, _ = ISIK[isik]
     g = cairo.LinearGradient(0, 0, 0, 620)
-    g.add_color_stop_rgb(0, *hex2rgb('#9ED4F0'))
-    g.add_color_stop_rgb(1, *hex2rgb('#E8F4E4'))
+    g.add_color_stop_rgb(0, *hex2rgb(ust))
+    g.add_color_stop_rgb(1, *hex2rgb(alt))
     ctx.set_source(g)
     ctx.rectangle(0, 0, W, H)
     ctx.fill()
@@ -176,6 +183,111 @@ def bahce(ctx, t=0.0):
         y = rnd.uniform(10, 70)
         _b(ctx, lambda c, x=x, y=y: elips(c, x, y, 34, 24, aci=rnd.uniform(-0.5, 0.5)),
            '#6DAA48', boyut=50, kalin=3)
+    if isik == 'aksam':
+        # batan güneş tepelerin arkasında
+        dolgu(ctx, lambda c: elips(c, 1500, 470, 90, 90), '#FFD27A', 0.9)
+    if sus:
+        from esyalar import ampuller
+        ampuller(ctx, 560, 1960, 70, t, sarkma=70)
+        ampuller(ctx, -20, 720, 120, t + 1, sarkma=50)
+
+
+def isik_ortusu(ctx, isik):
+    o = ISIK[isik][2]
+    if o:
+        ctx.set_source_rgba(*o)
+        ctx.rectangle(-200, -200, W + 400, H + 400)
+        ctx.fill()
+
+
+def firin(ctx, t=0.0, kapak=0.0, ates=1.0):
+    """Baba'nın fırını. kapak: taş fırının demir kapağı (0 kapalı, 1 açık)."""
+    from esyalar import simit, duvar_saati, telefon
+    rnd = random.Random(3)
+    # duvar
+    _b(ctx, _dikdortgen(-20, -20, W + 40, 860), '#F6DDB0', golge=False)
+    # alt fayans kuşağı
+    for x in range(0, W + 60, 60):
+        for y in (560, 620, 680, 740):
+            ctx.rectangle(x + (30 if (y // 60) % 2 else 0) - 30, y, 58, 58)
+            ctx.set_source_rgb(*hex2rgb('#E9C48A' if (x // 60 + y // 60) % 2
+                                        else '#F1D19C'))
+            ctx.fill()
+    cizgi(ctx, [(-20, 558), (W + 20, 558)], kalin=6, yumusak=False)
+    # zemin
+    _b(ctx, _dikdortgen(-20, 800, W + 40, 300), '#B9875A', golge=False)
+    for x in range(-60, W + 100, 120):
+        cizgi(ctx, [(x, 800), (x - 80, 1100)], kalin=3, renk='#946640',
+              yumusak=False)
+    # kapı (solda)
+    _b(ctx, _dikdortgen(70, 300, 230, 500), '#7A4E2C', boyut=260)
+    _b(ctx, _dikdortgen(105, 340, 160, 150), '#CFEAF5', golge=False)
+    cizgi(ctx, [(185, 340), (185, 490)], kalin=4, yumusak=False)
+    dolgu(ctx, lambda c: elips(c, 270, 560, 9, 9), '#E2B23C')
+    # raflar ve simitler
+    for ry in (300, 430, 560):
+        _b(ctx, _dikdortgen(380, ry, 480, 22), '#9A6536', golge=False)
+        for i in range(5):
+            sx = 425 + i * 95
+            if ry < 560:
+                simit(ctx, sx, ry - 22, 40, 'altin')
+            else:
+                # ekmek somunları
+                _b(ctx, lambda c, sx=sx, ry=ry: elips(c, sx, ry - 26, 44, 26),
+                   '#C98A45', boyut=90)
+                for k in (-1, 0, 1):
+                    cizgi(ctx, [(sx + k * 16 - 8, ry - 40), (sx + k * 16 + 8, ry - 18)],
+                          kalin=3, renk='#8A5A2A')
+    # saat ve telefon
+    duvar_saati(ctx, 1000, 200, 78, dakika=0, saat=10)
+    telefon(ctx, 1060, 440, 0.8)
+    # taş fırın (sağda)
+    _b(ctx, lambda c: yol(c, [(1150, 800), (1150, 330), (1240, 190), (1400, 140),
+                              (1560, 190), (1650, 330), (1650, 800)]),
+       '#B8A390', boyut=500, gx=-0.04, gy=-0.02)
+    for _ in range(26):
+        x, y = rnd.uniform(1180, 1620), rnd.uniform(200, 780)
+        _b(ctx, lambda c, x=x, y=y: elips(c, x, y, rnd.uniform(26, 40),
+                                          rnd.uniform(16, 24)), '#A8927E',
+           golge=False, kalin=2.5)
+    # ağız ve ateş
+    def agiz_s(c):
+        c.new_sub_path()
+        c.move_to(1260, 700)
+        c.line_to(1260, 520)
+        c.curve_to(1260, 420, 1540, 420, 1540, 520)
+        c.line_to(1540, 700)
+        c.close_path()
+    _b(ctx, agiz_s, '#2B1A12', golge=False, kalin=6)
+    if ates > 0:
+        ctx.save()
+        kirp(ctx, agiz_s)
+        g = cairo.RadialGradient(1400, 700, 20, 1400, 650, 260)
+        g.add_color_stop_rgba(0, 1.0, 0.85, 0.3, 0.95 * ates)
+        g.add_color_stop_rgba(1, 1.0, 0.35, 0.05, 0.0)
+        ctx.set_source(g)
+        ctx.paint()
+        for i in range(7):
+            fx = 1300 + i * 33
+            h = 70 + 35 * math.sin(t * 9 + i * 1.3)
+            ctx.new_path()
+            ctx.move_to(fx - 22, 700)
+            ctx.curve_to(fx - 18, 700 - h * 0.6, fx + 4, 700 - h * 0.8, fx, 700 - h)
+            ctx.curve_to(fx + 10, 700 - h * 0.6, fx + 22, 700 - h * 0.4, fx + 22, 700)
+            ctx.set_source_rgba(1.0, 0.62 + 0.2 * (i % 2), 0.15, 0.9 * ates)
+            ctx.fill()
+        ctx.restore()
+    # demir kapak: kapalıyken ağzı örter, açılırken aşağı yatar
+    if kapak < 0.98:
+        h = 280 * (1 - kapak)
+        _b(ctx, lambda c: c.rectangle(1250, 700 - h, 300, h), '#4A4E54',
+           boyut=300)
+        if h > 60:
+            boya(ctx, lambda c: c.rectangle(1330, 700 - h * 0.75, 140, h * 0.4),
+                 '#F5A33A' if ates > 0 else '#3A2A20', golge=False, kalin=4)
+            boya(ctx, lambda c: c.rectangle(1360, 700 - h + 18, 80, 16),
+                 '#9AA0A6', golge=False, kalin=4)
+    _b(ctx, _dikdortgen(1230, 700, 340, 30), '#8C7A6A', golge=False)
 
 
 def golge(ctx, x, y, w):

@@ -4,7 +4,8 @@
 - Kanal **2B çizgi film tarzına** geçti. 1. bölüm 2B olarak yeniden üretilecek.
 - 3D'de üretilen her şey arşivde: `kartlar/3d/`, `bolum01/arsiv_3d/`.
 - 3D'de bitenler: Sahne 1–2'nin tamamı (e01, c01–c07, e02) ve c09 karesi.
-- **Sıradaki adım:** 2B kartlar (Pofi → Tosbi → aile; istemler `kartlar/2b_kart_istemleri.md`), sonra 2B mekanlar (bahçe, fırın), sonra Sahne 1–2'nin 2B çekimleri.
+- **Durum (16 Aralık 2026):** Bölüm 1 kodla 2B olarak tamamlandı: `bolum01/video2b/pofi_ve_tosbi_b01.mp4` (4:57) + `.srt` + kapak + 3 Shorts. YouTube metni `bolum01/youtube.md`.
+- **Sıradaki adım:** kullanıcı geri bildirimi; sonra Bölüm 2 senaryosu.
 - Araştırma raporu (kapak, başlık, konu, Shorts): https://claude.ai/artifact/NhCK8kL4M71myTmMwJFU5r
 
 ## Hazır olan ve aynen kullanılacak sesler (`bolum01/ses/`, `bolum01/sarki/`)
@@ -68,10 +69,24 @@
 - `araclar/hf.py`: Higgsfield API. API kredisi 0; web denemesi API'de geçmiyor.
 
 ## 2B yöntem: kodla animasyon (16 Aralık 2026)
-- Karakterler ve mekanlar `animasyon/` altında pycairo ile kodla çiziliyor; Kling/Higgsfield/Gemini gerekmiyor.
-- `animasyon/karakterler.py`: Pofi ve Tosbi kuklaları (poz sözlüğüyle: ağız, göz, kaş, kollar, baş eğimi, nefes...).
-- `animasyon/mekanlar.py`: bahçe arka planı, gölge, kelebek.
-- `animasyon/dudak.py`: replik sesinden kare kare ağız açıklığı (RMS) ve genişliği.
-- `animasyon/cekim.py`: replikleri yerleştirir, sesi karıştırır, kareleri ffmpeg'e akıtır.
-- Çekim betikleri `animasyon/cekimler/cXX.py`; çıktı `bolum01/video2b/cXX.mp4`. Çalıştırma: `python3 animasyon/cekimler/c03.py` (pip: pycairo, numpy).
-- İlk deneme: c03 (6,7 sn, 1920x1080, 24 fps).
+Her şey pycairo ile kodla çiziliyor; görsel üretim aracı (Kling/Higgsfield/Gemini) gerekmiyor. pip: pycairo, numpy, fonttools; ffmpeg.
+
+| Dosya | Görevi |
+| --- | --- |
+| `animasyon/cizim.py` | çizim yardımcıları (eğri, kontur + tek basamak gölge) |
+| `animasyon/karakterler.py` | Pofi, Tosbi, Baba, Anne, Dede kuklaları (poz sözlüğü, kol IK, yürüme) |
+| `animasyon/mekanlar.py` | bahçe (sabah/öğle/akşam, doğum günü süsü), fırın |
+| `animasyon/esyalar.py` | simit, kâse, kum saati, saat, telefon, yazı (Baloo 2 font), malzemeler… |
+| `animasyon/dudak.py` | replik sesinden kare kare ağız açıklığı |
+| `animasyon/sahne.py` | `Cekim` / `Oyuncu`: replik, efekt, kamera, otomatik göz kırpma/nefes/konuşma |
+| `animasyon/bolum01.py` | 43 çekimin tamamı (`SIRA`) ve müzik ipuçları (`MUZIK`); `python3 bolum01.py c05` önizleme |
+| `animasyon/kurgu.py` | tüm çekimleri çizer, diyalog + efekt + müzik (diyalogda kısılır), -14 LUFS, `.srt` |
+| `animasyon/kucuk_resim.py` | kapak 1280x720 |
+| `animasyon/shorts.py` | 3 dikey Shorts (konuşana kayan kamera; şarkıda geniş kare + bulanık arka plan) |
+| `araclar/muzik_efekt.py` | ElevenLabs müzik (`bolum01/muzik/`) ve efektler (`bolum01/efekt/`) |
+| `araclar/kelime_zamanlari.py` | ElevenLabs STT ile kelime zamanları → `bolum01/kelimeler.json` (altyazı, ekrandaki sayılar) |
+
+- Tam bölüm: `cd animasyon && python3 kurgu.py` (4 çekirdekte ~3 dk). Yalnız değişen çekim: `python3 kurgu.py c05`.
+- Fredoka fontunda ş/ğ/İ yok; yazılar Baloo 2 (OFL) ile: `animasyon/font/Baloo2-800.ttf` → `~/.fonts/`.
+- Şarkının 2. dizesi "güç güç güç" yerine 1'den 9'a sayma olarak söylendi; altyazı söylenene göre. İstenirse `muzik_efekt.py` ile yeniden üretilebilir.
+- Eski deneme: `animasyon/cekim.py` + `cekimler/c03.py` (yerini `sahne.py` / `bolum01.py` aldı).
