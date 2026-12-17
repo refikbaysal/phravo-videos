@@ -13,7 +13,7 @@ from cizim import lerp
 W, H = 1920, 1080
 FPS = 24
 KOK = os.path.dirname(os.path.abspath(__file__))
-BOLUM = os.path.join(KOK, '..', 'bolum01')
+BOLUM = os.path.join(KOK, '..', os.environ.get('POFI_BOLUM', 'bolum01'))
 SES = os.path.join(BOLUM, 'ses')
 EFEKT = os.path.join(BOLUM, 'efekt')
 

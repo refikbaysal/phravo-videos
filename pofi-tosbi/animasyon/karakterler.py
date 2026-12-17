@@ -15,18 +15,37 @@ Poz anahtarları:
   yon: 1 normal, -1 aynalanır
   el_gozluk (Tosbi): 0..1 gözlüğünü düzeltme
   t: zaman (titreşimler için)
+  camur (0..1): çamura bulanma; 1'de yalnız gözler seçilir
+  kopuk_sakal, kopuk_sapka (0..1): kafada köpük sakal / şapka
+  cizme (Pofi): 1 kurbağa yüzlü çizme, -1 ters giyilmiş çizme
+  kabarik (Pofi, 0..1): fönle kabarıp dev pamuk topuna dönüşme
+  saklan (Tosbi, 0..1): kabuğa çekilme; delik_goz (0..1) delikten bakan gözler,
+      kabuk_ayak (0..1) kabuktan çıkan koşan ayaklar
+  bone (Tosbi, 0..1): kepin üstüne pembe duş bonesi
+  parlak (Tosbi, 0..1): pırıl pırıl kabuk
 """
 import math
 import random
 from cizim import (boya, cizgi, dolgu, elips, kapsul, yol, kirp, hex2rgb,
                    koyu, lerp, KONTUR)
+import kopuk
 
 VARSAYILAN = dict(bob=0.0, nefes=0.0, egim=0.0, bas_egim=0.0, yuz=0.0,
                   bak=(0.0, 0.0), kirp=0.0, kas=0.0, agiz=0.0, agiz_gen=0.5,
                   gulum=0.6, mutlu=0.0, yas=0.0, un=0.0, kulak=0.0,
                   kol_sol=(0.25, 0.3), kol_sag=(0.25, 0.3), sol_hedef=None,
                   sag_hedef=None, yuru=0.0, adim=0.0, yon=1, el_gozluk=0.0,
-                  t=0.0, kirpik=False)
+                  t=0.0, kirpik=False, camur=0.0, kopuk_sakal=0.0,
+                  kopuk_sapka=0.0, cizme=0, kabarik=0.0, saklan=0.0,
+                  delik_goz=0.0, kabuk_ayak=0.0, bone=0.0, parlak=0.0)
+
+CAMUR = '#7A4A26'
+CAMUR_RGB = (0.42, 0.26, 0.13)
+
+
+def _karis(renk, f, hedef=CAMUR_RGB):
+    c = hex2rgb(renk) if isinstance(renk, str) else renk
+    return tuple(lerp(a, b, f) for a, b in zip(c, hedef))
 
 
 def _poz(p):
@@ -203,7 +222,7 @@ def kol(ctx, omuz, aci, uz1, uz2, r1, r2, yon, renk, el_renk, el_r,
     return hx, hy
 
 
-def _un_lekeleri(ctx, sekil, miktar, tohum, alan):
+def _un_lekeleri(ctx, sekil, miktar, tohum, alan, renk=(1, 1, 1)):
     if miktar <= 0:
         return
     rnd = random.Random(tohum)
@@ -214,9 +233,52 @@ def _un_lekeleri(ctx, sekil, miktar, tohum, alan):
         x, y = rnd.uniform(x1, x2), rnd.uniform(y1, y2)
         r = rnd.uniform(25, 60)
         elips(ctx, x, y, r, r * 0.8)
-        ctx.set_source_rgba(1, 1, 1, 0.9 * min(1, miktar * 1.5))
+        ctx.set_source_rgba(*renk, 0.9 * min(1, miktar * 1.5))
         ctx.fill()
     ctx.restore()
+
+
+def _camur(ctx, sekil, miktar, tohum, alan):
+    """Çamur: önce hafif kahve örtü, üstüne koyu lekeler ve damlalar."""
+    if miktar <= 0:
+        return
+    rnd = random.Random(tohum + 40)
+    x1, y1, x2, y2 = alan
+    ctx.save()
+    kirp(ctx, sekil)
+    ctx.set_source_rgba(*CAMUR_RGB, 0.55 * miktar)
+    ctx.paint()
+    for _ in range(int(8 + 26 * miktar)):
+        x, y = rnd.uniform(x1, x2), rnd.uniform(y1, y2)
+        r = rnd.uniform(22, 58)
+        elips(ctx, x, y, r, r * 0.8, aci=rnd.uniform(-1, 1))
+        ctx.set_source_rgba(0.36, 0.21, 0.10, 0.85 * min(1, miktar * 1.3))
+        ctx.fill()
+    for _ in range(int(3 + 6 * miktar)):
+        x, y = rnd.uniform(x1, x2), rnd.uniform(y1, y2)
+        elips(ctx, x - 6, y - 6, 7, 5)
+        ctx.set_source_rgba(0.75, 0.6, 0.45, 0.7 * miktar)
+        ctx.fill()
+    ctx.restore()
+
+
+def _cizme(ctx, x, y, ayak, r, yon_x, ters):
+    """Sarı kurbağa yüzlü yağmur çizmesi. Normalde burun dışa bakar;
+    ters giyilince burunlar içe, birbirine döner."""
+    ser = '#FFC928'
+    d = -yon_x if ters else yon_x
+    boya(ctx, lambda c: kapsul(c, x, y - 78, x, y - 18, r + 7, r + 7), ser,
+         boyut=120)
+    boya(ctx, lambda c: yol(c, [(x - d * (ayak - 6), y + 6), (x - d * (ayak - 2), y - 26),
+                                (x + d * 10, y - 34), (x + d * (ayak + 26), y - 18),
+                                (x + d * (ayak + 30), y + 4)]), ser, boyut=90)
+    cizgi(ctx, [(x - r - 6, y - 70), (x + r + 6, y - 70)], kalin=5, renk='#E89A10')
+    fx = x + d * (ayak + 4)
+    for dx in (-10, 10):
+        boya(ctx, lambda c, dx=dx: elips(c, fx + dx, y - 30, 10, 10), '#FFFFFF',
+             golge=False, kalin=3.5)
+        dolgu(ctx, lambda c, dx=dx: elips(c, fx + dx + d * 3, y - 29, 4.5, 5.5), '#2A1A14')
+    cizgi(ctx, [(fx - 10, y - 6), (fx + d * 4, y), (fx + 14, y - 8)], kalin=3.5)
 
 
 def _bacaklar(ctx, p, L, renk, gen=48, r=34, ayak=44, tirnak=None):
@@ -229,6 +291,10 @@ def _bacaklar(ctx, p, L, renk, gen=48, r=34, ayak=44, tirnak=None):
         boya(ctx, lambda c, sx=sx, k=kalk, f=ileri:
              elips(c, sx + f + 4 * (1 if sx > 0 else -1), -16 - k, ayak, 24),
              renk, boyut=90)
+        cz = p.get('cizme', 0)
+        if cz:
+            _cizme(ctx, sx + ileri, -kalk, ayak, r, 1 if sx > 0 else -1, cz < 0)
+            continue
         if tirnak:
             for tx in (-22, 0, 22):
                 dolgu(ctx, lambda c, sx=sx, tx=tx, k=kalk, f=ileri:
@@ -295,6 +361,7 @@ def panda(ctx, x, y, olcek, poz=None, tip='pofi'):
         ctx.close_path()
         ctx.set_source_rgb(*hex2rgb(kahve))
         ctx.fill()
+    _camur(ctx, kuyruk, p['camur'], 21, (-210 * s, -L - 80, -50 * s, -L + 80))
     ctx.restore()
     ctx.new_path()
     kuyruk(ctx)
@@ -346,6 +413,7 @@ def panda(ctx, x, y, olcek, poz=None, tip='pofi'):
         boya(ctx, yaprak, '#4F9E3B', golge=False, kalin=4)
         cizgi(ctx, [(-4, Y(-193)), (40, Y(-205))], kalin=2.5, renk='#2F6B22')
         _un_lekeleri(ctx, tulum, p['un'], 3, (-120, Y(-230), 120, Y(-60)))
+        _camur(ctx, tulum, p['camur'], 3, (-120, Y(-230), 120, Y(-60)))
     elif giysi == 'onluk':
         def onluk(c):
             yol(c, [(X(-62), Y(-252)), (X(62), Y(-252)), (X(70), Y(-178)),
@@ -426,10 +494,61 @@ def panda(ctx, x, y, olcek, poz=None, tip='pofi'):
     el['cene'] = _cihaz(ctx, 0, 150)
     ctx.restore()
 
+    if p['kabarik'] > 0.02:
+        el.update(_kabarik(ctx, p, k))
     ctx.restore()
     if p['yon'] < 0:
         el = dict(el, sol=el['sag'], sag=el['sol'])
     return el
+
+
+def _kabarik(ctx, p, k):
+    """Fönle kabaran Pofi: dev turuncu pamuk topu, yalnız gözler ve burun."""
+    f = p['kabarik']
+    R = lerp(250, 400, f)
+    cy = -30 - R
+    t = p['t']
+    if f < 0.3:
+        ctx.push_group()
+
+    def top(c):
+        n = 40
+        pts = []
+        for i in range(n):
+            a = i * 2 * math.pi / n
+            rr = R * (1.0 if i % 2 == 0 else 0.92) * (1 + 0.015 * math.sin(t * 9 + i))
+            pts.append((math.cos(a) * rr, cy + math.sin(a) * rr * 0.97))
+        yol(c, pts)
+    for sx in (-1, 1):   # kulak uçları
+        boya(ctx, lambda c, sx=sx: yol(c, [(sx * R * 0.45, cy - R * 0.80),
+                                           (sx * R * 0.62, cy - R * 1.12),
+                                           (sx * R * 0.80, cy - R * 0.62)]),
+             k['krem'], boyut=120)
+    boya(ctx, top, k['kurk'], boyut=2 * R)
+    ctx.save()
+    kirp(ctx, top)
+    rnd = random.Random(8)
+    for _ in range(26):
+        a = rnd.uniform(0, 2 * math.pi)
+        d = rnd.uniform(0.2, 0.9) * R
+        x, y = math.cos(a) * d, cy + math.sin(a) * d
+        cizgi(ctx, [(x - 18, y + 6), (x, y - 8), (x + 18, y + 6)], kalin=4,
+              renk=koyu(hex2rgb(k['kurk']), 0.8))
+    elips(ctx, 0, cy + R * 0.05, R * 0.55, R * 0.42)
+    ctx.set_source_rgba(*hex2rgb(k['krem']), 0.9)
+    ctx.fill()
+    ctx.restore()
+    gy = cy - R * 0.08
+    for sx in (-1, 1):
+        goz(ctx, sx * R * 0.2, gy, 44, p, '#7B4321', k['kurk'])
+    boya(ctx, lambda c: yol(c, [(-22, gy + 62), (22, gy + 62), (13, gy + 82),
+                                (0, gy + 87), (-13, gy + 82)]), '#2A1A14',
+         golge=False, kalin=4)
+    agiz(ctx, 0, gy + 118, 56, p)
+    if f < 0.3:
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(f / 0.3)
+    return {'bas': _cihaz(ctx, 0, gy), 'cene': _cihaz(ctx, 0, cy + R)}
 
 
 def pofi(ctx, x, y, olcek, poz=None):
@@ -496,6 +615,7 @@ def _panda_bas(ctx, p, k):
                                                        -62 - max(kas, 0) * 12,
                                                        32, 17, aci=aci), krem)
     _un_lekeleri(ctx, kafa, p['un'], 11, (-220, -150, 220, 150))
+    _camur(ctx, kafa, p['camur'], 11, (-220, -150, 220, 150))
     ctx.restore()
     ctx.new_path()
     kafa(ctx)
@@ -529,6 +649,18 @@ def _panda_bas(ctx, p, k):
             cizgi(ctx, [(sx * 55 + yz, 58 + dy),
                         (sx * 112 + yz * 0.5, 50 + dy * 1.6)],
                   kalin=2, renk='#FFF8EC')
+    _kopuk_bas(ctx, p, 128, -140, 250, 300)
+
+
+def _kopuk_bas(ctx, p, cene_y, tepe_y, sakal_w, sapka_w):
+    f = p['kopuk_sakal']
+    if f > 0:
+        kopuk.daireler(ctx, kopuk.sakal(p['yuz'] * 26, cene_y, sakal_w * (0.4 + 0.6 * f),
+                                        130 * f, r=22 + 6 * f), kalin=5)
+    f = p['kopuk_sapka']
+    if f > 0:
+        kopuk.daireler(ctx, kopuk.sapka(0, tepe_y, sapka_w * (0.4 + 0.6 * f),
+                                        150 * f, r=26 + 8 * f), kalin=5)
 
 
 # ---------------------------------------------------------------- Tosbi
@@ -548,7 +680,21 @@ def tosbi(ctx, x, y, olcek, poz=None):
     yuru_bob = -abs(math.sin(p['adim'])) * 8 * p['yuru']
     ctx.translate(0, p['bob'] + yuru_bob)
     ctx.rotate(p['egim'])
+    sk = p['saklan']
+    if sk >= 0.5:
+        # kabuğa çekildi: kapalı kabuk (kısa bir "fıt" büyümesiyle)
+        f = (sk - 0.5) / 0.5
+        b = 1 + 0.18 * math.sin(f * math.pi) if f < 1 else 1.0
+        ctx.scale(b, 2 - b)
+        el = _tosbi_kabuk(ctx, p)
+        ctx.restore()
+        return el
+    if sk > 0:
+        # içeri çekilirken basıklaşır
+        ctx.scale(1 + sk * 0.5, 1 - sk * 1.2)
     gs = 1 + 0.03 * p['nefes']
+    cm = p['camur']
+    yesil = _karis(T_YESIL, cm * 0.55) if cm > 0 else T_YESIL
 
     def kabuk(c):
         yol(c, [(0, -330), (120, -300), (152, -200), (140, -100), (90, -55),
@@ -557,8 +703,11 @@ def tosbi(ctx, x, y, olcek, poz=None):
     for sx in (-1, 1):
         cizgi(ctx, [(sx * 118, -290), (sx * 145, -220), (sx * 140, -140)],
               kalin=4, renk='#5E3A1A')
+    _camur(ctx, kabuk, cm, 15, (-160, -330, 160, -45))
+    if p['parlak'] > 0:
+        _parilti(ctx, p['parlak'], p['t'], [(-138, -250), (132, -180), (-120, -120)])
 
-    _bacaklar(ctx, p, 47, T_YESIL, gen=50, r=37, ayak=46, tirnak=T_KARIN)
+    _bacaklar(ctx, p, 47, yesil, gen=50, r=37, ayak=46, tirnak=T_KARIN)
 
     def karin(c):
         yol(c, [(0, -305 * gs), (82, -290 * gs), (108, -200), (98, -110),
@@ -573,6 +722,7 @@ def tosbi(ctx, x, y, olcek, poz=None):
     cizgi(ctx, [(0, -310), (0, -50)], kalin=3.5, renk='#B99A5C')
     ctx.restore()
     _un_lekeleri(ctx, karin, p['un'], 5, (-110, -310, 110, -50))
+    _camur(ctx, karin, cm, 5, (-110, -310, 110, -50))
 
     omuz_y = -268 * gs
     g = p['el_gozluk']
@@ -586,13 +736,13 @@ def tosbi(ctx, x, y, olcek, poz=None):
         sol_hedef = (lerp(bx, dx, g), lerp(by, dy, g))
     ks, kg = _yuru_kollar(p)
     el = {}
-    hs = kol(ctx, (-98, omuz_y), ks, 78, 70, 31, 27, -1, T_YESIL, T_YESIL,
+    hs = kol(ctx, (-98, omuz_y), ks, 78, 70, 31, 27, -1, yesil, yesil,
              26, hedef=sol_hedef, bukum=-1 if g > 0 else 1)
-    hg = kol(ctx, (98, omuz_y), kg, 78, 70, 31, 27, 1, T_YESIL, T_YESIL, 26,
+    hg = kol(ctx, (98, omuz_y), kg, 78, 70, 31, 27, 1, yesil, yesil, 26,
              hedef=p['sag_hedef'], bukum=-1)
 
     boya(ctx, lambda c: kapsul(c, 0, -300 * gs, 0, -340 * gs, 48, 48),
-         T_YESIL, boyut=120)
+         yesil, boyut=120)
     ctx.save()
     ctx.translate(0, -320 * gs)
     ctx.rotate(p['bas_egim'])
@@ -604,10 +754,10 @@ def tosbi(ctx, x, y, olcek, poz=None):
 
     if g > 0.35:
         hx, hy = hs
-        boya(ctx, lambda c: elips(c, hx, hy + 4, 26, 24), T_YESIL, boyut=78)
+        boya(ctx, lambda c: elips(c, hx, hy + 4, 26, 24), yesil, boyut=78)
         cizgi(ctx, [(hx + 6, hy - 14), (hx + 18, hy - 30)], kalin=12)
         cizgi(ctx, [(hx + 6, hy - 14), (hx + 18, hy - 30)], kalin=5,
-              renk=T_YESIL)
+              renk=yesil)
     el['sol'] = _cihaz(ctx, *hs)
     el['sag'] = _cihaz(ctx, *hg)
     ctx.restore()
@@ -625,6 +775,7 @@ def _tosbi_bas(ctx, p):
                 (-168, -50), (-112, -128)])
     boya(ctx, kafa, T_YESIL, boyut=360, gx=-0.05, gy=-0.05, gk=0.84)
     _un_lekeleri(ctx, kafa, p['un'], 9, (-170, -60, 170, 150))
+    _camur(ctx, kafa, p['camur'], 9, (-170, -60, 170, 150))
 
     def tepe(c):
         yol(c, [(-132, -92), (-122, -168), (-62, -222), (0, -232),
@@ -645,6 +796,8 @@ def _tosbi_bas(ctx, p):
     boya(ctx, siper, '#3E5694', boyut=160, gx=0, gy=-0.2, gk=0.70)
     cizgi(ctx, [(-100 + yz, -80), (0 + yz, -92), (100 + yz, -80)], kalin=2.5,
           renk='#22305A')
+    if p['bone'] > 0:
+        _bone(ctx, p['bone'], p['t'])
 
     for sx in (-1, 1):
         goz(ctx, sx * 62 + yz, 8, 40, p, '#8A5524', T_YESIL)
@@ -676,6 +829,111 @@ def _tosbi_bas(ctx, p):
         dolgu(ctx, lambda c, sx=sx: elips(c, sx * 9 + yz * 1.15, 72, 3.5, 4.5),
               '#3D5E22')
     agiz(ctx, yz * 1.15, 102, 70, p, ic='#5E1A1A')
+    _kopuk_bas(ctx, p, 136, -215, 230, 280)
+
+
+def _bone(ctx, f, t):
+    """Kepin üstüne giyilen pembe, büzgülü duş bonesi."""
+    s = lerp(0.3, 1.0, f)
+    ctx.save()
+    ctx.translate(0, -150)
+    ctx.scale(s, s)
+    ctx.translate(0, 150)
+
+    def kubbe(c):
+        yol(c, [(-150, -100), (-150, -185), (-90, -255), (0, -272),
+                (90, -255), (150, -185), (150, -100), (0, -118)])
+    boya(ctx, kubbe, '#FF8CC6', boyut=300)
+    ctx.save()
+    kirp(ctx, kubbe)
+    for i, (bx, by) in enumerate(((-80, -200), (10, -235), (85, -175),
+                                  (-30, -150), (60, -130))):
+        dolgu(ctx, lambda c, bx=bx, by=by: elips(c, bx, by, 14, 14), '#FFFFFF', 0.85)
+    ctx.restore()
+    # büzgülü kenar
+    pts = []
+    for i in range(15):
+        x = -158 + i * 316 / 14
+        pts.append((x, -100 + (9 if i % 2 else -5) + 2 * math.sin(t * 6 + i)))
+    for i, (x, y) in enumerate(pts):
+        boya(ctx, lambda c, x=x, y=y: elips(c, x, y, 17, 14), '#FF6FB4',
+             golge=False, kalin=4)
+    ctx.restore()
+
+
+def _parilti(ctx, f, t, yerler):
+    for i, (x, y) in enumerate(yerler):
+        k = f * (0.6 + 0.4 * math.sin(t * 7 + i * 2))
+        r = 26 * k
+        ctx.new_path()
+        ctx.move_to(x, y - r)
+        ctx.curve_to(x + r * 0.15, y - r * 0.15, x + r * 0.15, y - r * 0.15, x + r, y)
+        ctx.curve_to(x + r * 0.15, y + r * 0.15, x + r * 0.15, y + r * 0.15, x, y + r)
+        ctx.curve_to(x - r * 0.15, y + r * 0.15, x - r * 0.15, y + r * 0.15, x - r, y)
+        ctx.curve_to(x - r * 0.15, y - r * 0.15, x - r * 0.15, y - r * 0.15, x, y - r)
+        ctx.close_path()
+        ctx.set_source_rgba(1, 1, 1, min(1, f * 1.2))
+        ctx.fill()
+    cizgi(ctx, [(-128, -280), (-146, -210), (-142, -150)], kalin=9 * f,
+          renk='#FFF3D6')
+
+
+def _tosbi_kabuk(ctx, p):
+    """Kabuğuna çekilmiş Tosbi: kapalı kabuk, önde karanlık delik."""
+    t = p['t']
+    ay = p['kabuk_ayak']
+    if ay > 0:
+        ctx.save()
+        ctx.translate(0, 30 * (1 - ay))
+        _bacaklar(ctx, dict(p, cizme=0), 4, T_YESIL, gen=105, r=24, ayak=30,
+                  tirnak=T_KARIN)
+        ctx.restore()
+        ctx.translate(0, -34 * ay)
+
+    def kabuk(c):
+        yol(c, [(-185, -40), (-175, -150), (-120, -250), (0, -290),
+                (120, -250), (175, -150), (185, -40), (0, -28)])
+    boya(ctx, kabuk, T_KABUK, boyut=360)
+    ctx.save()
+    kirp(ctx, kabuk)
+    for cx, cy in ((0, -200), (-105, -150), (105, -150), (-60, -250),
+                   (60, -250), (-150, -70), (150, -70)):
+        boya(ctx, lambda c, cx=cx, cy=cy: yol(c, [(cx - 40, cy), (cx - 20, cy - 34),
+                                                  (cx + 20, cy - 34), (cx + 40, cy),
+                                                  (cx + 20, cy + 34), (cx - 20, cy + 34)]),
+             '#A26C38', golge=False, kalin=4)
+    ctx.restore()
+    _camur(ctx, kabuk, p['camur'], 31, (-190, -300, 190, -30))
+    if p['parlak'] > 0:
+        _parilti(ctx, p['parlak'], t, [(-130, -220), (120, -160)])
+    boya(ctx, lambda c: yol(c, [(-188, -55), (0, -70), (188, -55), (186, -25),
+                                (0, -18), (-186, -25)]), '#C9955C', golge=False,
+         kalin=5)
+    # delik
+    boya(ctx, lambda c: elips(c, 0, -112, 82, 46), '#2B1A10', golge=False, kalin=5)
+    el = {'bas': _cihaz(ctx, 0, -112), 'cene': _cihaz(ctx, 0, -40)}
+    g = p['delik_goz']
+    if g > 0:
+        ctx.save()
+        kirp(ctx, lambda c: elips(c, 0, -112, 80, 44))
+        yy = -112 + 30 * (1 - g)
+        bx = p['bak'][0]
+        for sx in (-1, 1):
+            elips(ctx, sx * 26, yy, 17, 17 * (1 - p['kirp'] * 0.9))
+            ctx.set_source_rgb(1, 1, 1)
+            ctx.fill()
+            elips(ctx, sx * 26 + bx * 6, yy + 2, 8, 8 * (1 - p['kirp'] * 0.9))
+            ctx.set_source_rgb(0.1, 0.06, 0.04)
+            ctx.fill()
+            ctx.new_path()
+            ctx.arc(sx * 26, yy, 24, 0, 2 * math.pi)
+            ctx.set_source_rgb(*hex2rgb(T_GOZLUK))
+            ctx.set_line_width(4)
+            ctx.stroke()
+        ctx.restore()
+    el['sol'] = _cihaz(ctx, -150, -60)
+    el['sag'] = _cihaz(ctx, 150, -60)
+    return el
 
 
 KARAKTER = {'pofi': pofi, 'tosbi': tosbi, 'baba': baba, 'anne': anne,

@@ -1,14 +1,15 @@
-"""Bölüm 1 kurgusu: tüm çekimleri çizer, sesi/müziği karıştırır, altyazıyı yazar.
+"""Bölüm kurgusu: tüm çekimleri çizer, sesi/müziği karıştırır, altyazıyı yazar.
 
-Kullanım:
+Kullanım (bölüm POFI_BOLUM ile seçilir, varsayılan bolum01):
+    POFI_BOLUM=bolum02 python3 kurgu.py
     python3 kurgu.py            # eksik çekimleri çizer, bölümü birleştirir
     python3 kurgu.py --yeniden  # tüm çekimleri baştan çizer
     python3 kurgu.py c05 c06    # yalnız bu çekimleri yeniden çizer, sonra birleştirir
 
-Çıktılar (bolum01/video2b/):
-    pofi_ve_tosbi_b01.mp4   bitmiş bölüm (1920x1080, 24 fps, AAC, ~-14 LUFS)
-    pofi_ve_tosbi_b01.srt   Türkçe altyazı (YouTube'a ayrı yüklenir)
-Ara dosyalar bolum01/yapim/ altında tutulur (git'e girmez).
+Çıktılar (bolumNN/video2b/):
+    pofi_ve_tosbi_bNN.mp4   bitmiş bölüm (1920x1080, 24 fps, AAC, ~-14 LUFS, gömülü altyazı)
+    pofi_ve_tosbi_bNN.srt   Türkçe altyazı
+Ara dosyalar bolumNN/yapim/ altında tutulur (git'e girmez).
 """
 import importlib.util
 import json
@@ -21,15 +22,16 @@ from multiprocessing import Pool
 BURASI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BURASI)
 
-import bolum01  # noqa: E402
+BOLUM_AD = os.environ.setdefault('POFI_BOLUM', 'bolum01')
+bolum = importlib.import_module(BOLUM_AD)
 from sahne import FPS, metin_temizle  # noqa: E402
 
 KOK = os.path.dirname(BURASI)
-BOLUM = os.path.join(KOK, 'bolum01')
+BOLUM = os.path.join(KOK, BOLUM_AD)
 YAPIM = os.path.join(BOLUM, 'yapim')
 CIKTI = os.path.join(BOLUM, 'video2b')
 MUZIK = os.path.join(BOLUM, 'muzik')
-AD = 'pofi_ve_tosbi_b01'
+AD = 'pofi_ve_tosbi_b' + BOLUM_AD[-2:]
 
 
 def ff(*args):
@@ -38,7 +40,7 @@ def ff(*args):
 
 # ------------------------------------------------------------ çekimler
 def cekim_ciz(ad):
-    c = {f.__name__: f for f in bolum01.SIRA}[ad]()
+    c = {f.__name__: f for f in bolum.SIRA}[ad]()
     v = os.path.join(YAPIM, f'{ad}.mp4')
     a = os.path.join(YAPIM, f'{ad}.wav')
     c.video_cikti(v + '.tmp.mp4')
@@ -51,7 +53,7 @@ def cekim_bilgisi():
     """Her çekimin gerçek süresi (kare sayısına göre) ve replikleri."""
     bilgi = []
     t = 0.0
-    for f in bolum01.SIRA:
+    for f in bolum.SIRA:
         c = f()
         sure = int(round(c.sure * FPS)) / FPS
         bilgi.append(dict(ad=f.__name__, bas=t, sure=sure,
@@ -86,7 +88,7 @@ def goruntu_ve_diyalog(bilgi):
 def muzik_yatagi(bilgi):
     bas = {b['ad']: b['bas'] for b in bilgi}
     toplam = bilgi[-1]['bas'] + bilgi[-1]['sure']
-    ipuclari = [(bas[ad], parca, ses) for ad, parca, ses in bolum01.MUZIK]
+    ipuclari = [(bas[ad], parca, ses) for ad, parca, ses in bolum.MUZIK]
     girdi, filtre, n = [], [], 0
     for i, (t0, parca, ses) in enumerate(ipuclari):
         t1 = ipuclari[i + 1][0] if i + 1 < len(ipuclari) else toplam
@@ -138,17 +140,18 @@ def birlestir():
 # ------------------------------------------------------------ altyazı
 def replik_metinleri():
     spec = importlib.util.spec_from_file_location(
-        'lines', os.path.join(KOK, 'araclar', 'lines.py'))
+        'satirlar', os.path.join(KOK, 'araclar', getattr(bolum, 'SATIR_DOSYASI', 'lines.py')))
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     metin = {}
     for anahtar, _, m_ in m.L:
         metin.setdefault(anahtar.split('__')[0], metin_temizle(m_))
-    metin.update({
-        'c02_pofi': 'Günaydııın… Tosbiii!',
-        'e02_pofi': 'Hadi Tosbi, hadi! Çabuk ol, geç kalıyoruz!',
-        'c04_tosbi': 'Ne sürprizi? Hadi söyle!',
-    })
+    if BOLUM_AD == 'bolum01':
+        metin.update({
+            'c02_pofi': 'Günaydııın… Tosbiii!',
+            'e02_pofi': 'Hadi Tosbi, hadi! Çabuk ol, geç kalıyoruz!',
+            'c04_tosbi': 'Ne sürprizi? Hadi söyle!',
+        })
     return metin
 
 
@@ -201,7 +204,9 @@ KISI_RENK = {'pofi': '#FFA53A', 'tosbi': '#93EE5E', 'baba': '#6FD6FF',
              'dede': '#FFE45C', 'anne': '#FF9AD5'}
 SARKI_RENK = '#FFE94D'
 # Ekranda zaten yazıyla gösterilen replikler (altyazı üst üste binmesin)
-ALTYAZISIZ = {'c29_ikisi'}
+ALTYAZISIZ = getattr(bolum, 'ALTYAZISIZ', {'c29_ikisi'})
+# Şarkı dosyası adı → [(baş, son, söz)] (şarkının başına göre)
+SARKILAR = getattr(bolum, 'SARKILAR', {'sarki': SARKI})
 
 
 def replik_altyazilari(replikler):
@@ -212,8 +217,8 @@ def replik_altyazilari(replikler):
     for r in replikler:
         anahtar = os.path.splitext(r['dosya'])[0]
         t0 = r['bas']
-        if anahtar == 'sarki':
-            girdiler += [(t0 + s, t0 + e, m, 'sarki') for s, e, m in SARKI]
+        if anahtar in SARKILAR:
+            girdiler += [(t0 + s, t0 + e, m, 'sarki') for s, e, m in SARKILAR[anahtar]]
             continue
         if anahtar in ALTYAZISIZ:
             continue
@@ -325,7 +330,7 @@ def altyazi(bilgi):
 # ------------------------------------------------------------ ana akış
 if __name__ == '__main__':
     os.makedirs(YAPIM, exist_ok=True)
-    adlar = [f.__name__ for f in bolum01.SIRA]
+    adlar = [f.__name__ for f in bolum.SIRA]
     secilen = [a for a in sys.argv[1:] if a in adlar]
     if '--yeniden' in sys.argv:
         ciz = adlar

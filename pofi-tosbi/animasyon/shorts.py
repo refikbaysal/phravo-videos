@@ -1,11 +1,11 @@
-"""Bölüm 1'den 3 dikey Shorts (1080x1920).
+"""Bölümden dikey Shorts (1080x1920). Bölüm POFI_BOLUM ile seçilir (varsayılan bolum01).
 
 Kareler vektörden yeniden çizilir; kamera o an konuşan karaktere yumuşakça kayar.
-Ses, kurgu.py'nin bolum01/yapim/ altına yazdığı çekim seslerinden alınır
+Ses, kurgu.py'nin bolumNN/yapim/ altına yazdığı çekim seslerinden alınır
 (önce kurgu.py çalışmış olmalı).
-    python3 shorts.py          # üçünü de üretir
-    python3 shorts.py 2        # yalnız 2. Shorts
-Çıktı: bolum01/video2b/shorts_1_tas_gibi.mp4 ...
+    python3 shorts.py                          # 1. bölümün hepsi
+    POFI_BOLUM=bolum02 python3 shorts.py 2     # 2. bölümün 2. Shorts'u
+Çıktı: bolumNN/video2b/shorts_*.mp4
 """
 import os
 import subprocess
@@ -14,11 +14,10 @@ import sys
 import cairo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import bolum01  # noqa: E402
+from kurgu import (YAPIM, CIKTI, MUZIK, FONT, ff, replik_altyazilari,  # noqa: E402
+                   duzelt, ass_yaz, bolum, BOLUM_AD)
 from esyalar import yazi  # noqa: E402
 from sahne import FPS, W, H  # noqa: E402
-from kurgu import (YAPIM, CIKTI, MUZIK, FONT, ff, replik_altyazilari,  # noqa: E402
-                   duzelt, ass_yaz)
 
 SW, SH = 1080, 1920
 OLCEK = SH / H                      # dünya -> dikey ekran
@@ -27,7 +26,7 @@ GORUS = (SW / OLCEK, H)             # z=1'de görünen dünya alanı
 # (dosya adı, ekran yazısı, müzik, müzik sesi, [(çekim, baş, son[, 'genis']), ...])
 # 'genis': yatay kare olduğu gibi ortada, arkada bulanık büyütülmüş kopyası
 # (konuşanı olmayan, iki karakterin birlikte göründüğü çekimler için)
-SHORTS = [
+SHORTS_B01 = [
     ('shorts_1_tas_gibi', 'TAŞ GİBİ\nSİMİT!', 'acele', 0.28,
      [('c20', 0.3, 2.3), ('c16', 0, None), ('c17', 0, None), ('c19', 0, None),
       ('c20', 0, None), ('c21', 0, None)]),
@@ -36,6 +35,18 @@ SHORTS = [
     ('shorts_3_kabardi_mi', 'Sence\nkabardı mı?', 'firin', 0.2,
      [('c14', 0, None), ('c15', 0, None), ('c28', 0, None), ('c31', 0, None)]),
 ]
+SHORTS_B02 = [
+    ('shorts_1_tosbi_nerede', 'Sence\nnerede?', 'kovalamaca', 0.25,
+     [('c15', 0, None), ('c21', 0, None), ('c22', 0, None)]),
+    ('shorts_2_butun_sise', 'Her yer\nköpük!', 'banyo', 0.22,
+     [('c29', 0, None), ('c30', 0, None), ('c31', 0, None), ('c32', 0, None, 'genis'),
+      ('c36', 0, None)]),
+    ('shorts_3_kopuk_kopuk', 'Köpük\nköpük!', None, 0,
+     [('c43', 0, None, 'genis'), ('c47', 0, None, 'genis')]),
+    ('shorts_4_pofi_bulutu', 'Bu bir\nbulut mu?', 'banyo', 0.2,
+     [('c48', 0, None), ('c49', 0, None)]),
+]
+SHORTS = {'bolum01': SHORTS_B01, 'bolum02': SHORTS_B02}[BOLUM_AD]
 
 
 def odak_x(c, t, onceki, asil):
@@ -135,7 +146,7 @@ def uret(ad, metin, muzik, muzik_ses, parcalar):
          '-s', f'{SW}x{SH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264',
          '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', gecici],
         stdin=subprocess.PIPE)
-    fabrika = {f.__name__: f for f in bolum01.SIRA}
+    fabrika = {f.__name__: f for f in bolum.SIRA}
     toplam, ses_parca, alt = 0.0, [], []
     for cekim, t0, t1, *kip in parcalar:
         c = fabrika[cekim]()
@@ -182,7 +193,7 @@ def uret(ad, metin, muzik, muzik_ses, parcalar):
 
 
 if __name__ == '__main__':
-    sec = [int(a) for a in sys.argv[1:]] or [1, 2, 3]
+    sec = [int(a) for a in sys.argv[1:]] or list(range(1, len(SHORTS) + 1))
     from multiprocessing import Pool
-    with Pool(3) as p:
+    with Pool(min(4, len(sec))) as p:
         p.starmap(uret, [SHORTS[i - 1] for i in sec])

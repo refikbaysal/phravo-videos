@@ -95,3 +95,19 @@ Her şey pycairo ile kodla çiziliyor; görsel üretim aracı (Kling/Higgsfield/
 - ElevenLabs müziği "instrumental" istense de bazen vokal üretebiliyor (ilk `acele` bozuktu): yeni müzikleri STT ile kontrol edin.
 - Şarkının 2. dizesi "güç güç güç" yerine 1'den 9'a sayma olarak söylendi; altyazı söylenene göre. İstenirse `muzik_efekt.py` ile yeniden üretilebilir.
 - Eski deneme: `animasyon/cekim.py` + `cekimler/c03.py` (yerini `sahne.py` / `bolum01.py` aldı).
+
+## 2. Bölüm: "Her Yer Köpük Oldu!" (16 Aralık 2026)
+Senaryo: Claude Docs "Pofi ve Tosbi 2. Bölüm: Her Yer Köpük Oldu!". Çıktı `bolum02/video2b/`.
+
+- Bölüm seçimi `POFI_BOLUM` ortam değişkeniyle (varsayılan `bolum01`): `sahne.BOLUM`, `kurgu.py`, `shorts.py` buna göre `bolumXX/` klasörünü ve `animasyon/bolumXX.py` modülünü kullanır.
+  - Tam bölüm: `cd animasyon && POFI_BOLUM=bolum02 python3 kurgu.py`
+  - Shorts: `POFI_BOLUM=bolum02 python3 shorts.py`
+  - Önizleme: `python3 bolum02.py c09` (tek kare: `python3 bolum02.py c09 2.5`)
+  - Kapak: `python3 kucuk_resim_b02.py`
+- Sesler: `araclar/ses_b02.py` (64 replik → `bolum02/ses/`), `araclar/muzik_efekt_b02.py` (müzik + efekt → `bolum02/muzik/`, `bolum02/efekt/`), `araclar/kelime_zamanlari.py bolum02`.
+- `animasyon/kopuk.py`: köpük tepeleri, şeritler, köpük sakal/şapka, baloncuklar (yalnız dış kontur görünür).
+- Yeni poz anahtarları (`karakterler.py`): `camur`, `kopuk_sakal`, `kopuk_sapka`, `cizme`, `kabarik` (Pofi köpük topu), `saklan` (Tosbi kabukta), `delik_goz`, `kabuk_ayak`, `bone`, `parlak`. Tosbi'nin şapkası hiç çıkmaz; bone şapkanın üstüne gelir.
+- Mekanlar: `banyo` (+ `banyo_on` küvet ön yüzü; yerdeki çekimlerde `banyo_m(kuvet_on=True)` ile küvet arkada kalır), `koridor`, bahçe `yagmur` ışığı.
+- Köpük şarkısı tek parça üretildi (`kopuk_sarkisi`), `SARKI_PARCA` ile c43–c47'ye kesilir (`bolum02/muzik/kopuk_1..5.mp3`), sözler STT zamanlarıyla `SARKI_SOZ`'de. Orta nakaratta "Banyo zamanı" söylenmedi, altyazı söylenene göre.
+- `kurgu.py` bölüm modülünden `SIRA`, `MUZIK`, `SATIR_DOSYASI`, `ALTYAZISIZ`, `SARKILAR` okur.
+- Tam bölüm 100 MB'ı geçerse GitHub kabul etmez: `bolum02` videosu iki geçişli kodlamayla (`-preset slow -tune animation -b:v 1550k`, ses 160k) 95 MB'a indirildi; görüntü farkı yok.

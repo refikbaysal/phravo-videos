@@ -1,7 +1,7 @@
 """Her replik için ElevenLabs konuşmadan yazıya ile kelime zamanlarını çıkarır.
-Çıktı: bolum01/kelimeler.json  {dosya: [[kelime, baş, son], ...]}"""
-import glob, json, os, subprocess, time
-KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bolum01')
+Çıktı: bolumNN/kelimeler.json   kullanım: python3 kelime_zamanlari.py [bolum02]  {dosya: [[kelime, baş, son], ...]}"""
+import glob, json, os, subprocess, sys, time
+KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', sys.argv[1] if len(sys.argv) > 1 else 'bolum01')
 cikti = os.path.join(KOK, 'kelimeler.json')
 veri = json.load(open(cikti)) if os.path.exists(cikti) else {}
 for yol in sorted(glob.glob(os.path.join(KOK, 'ses', '*.mp3'))):
