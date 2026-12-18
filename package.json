@@ -4,7 +4,7 @@
   "description": "Phravo Instagram sayfası (@phravo) için \"İngilizce Kalıp\" serisinin Reels videoları ve kapakları.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "video": "node animasyon/render.js"
   },
   "repository": {
     "type": "git",

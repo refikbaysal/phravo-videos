@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Phravo – İngilizce Kalıp (GSAP şablonu)</title>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../node_modules/gsap/dist/SplitText.min.js"></script>
+<style>
+  :root {
+    --bg1: #141c2e; --bg2: #1f2a44; --yellow: #ffc94a; --yellow-d: #e8a91f;
+    --text: #f5f6fa; --muted: #9aa4bd; --red: #ff6b6b; --green: #4ee0a0;
+    --card: rgba(36, 48, 74, .78);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg1); }
+  body { font-family: "Inter", "Noto Color Emoji", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: linear-gradient(165deg, var(--bg1) 0%, #18223a 45%, var(--bg2) 100%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .55; }
+  #blob1 { width: 760px; height: 760px; background: #4a4a3a; left: -260px; top: 120px; }
+  #blob2 { width: 820px; height: 820px; background: #2d4a72; right: -300px; bottom: 120px; }
+  #grain { position: absolute; inset: 0; opacity: .05; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"); }
+
+  /* bölüm çubuğu */
+  #progress { position: absolute; top: 112px; left: 60px; right: 60px; display: flex; gap: 12px; z-index: 5; }
+  #progress .seg { flex: var(--w); height: 9px; border-radius: 9px; background: rgba(255,255,255,.14); overflow: hidden; }
+  #progress .fill { width: 100%; height: 100%; background: var(--yellow); transform-origin: left; transform: scaleX(0); border-radius: 9px; }
+
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 80px; text-align: center; visibility: hidden; }
+
+  .pill { display: inline-flex; align-items: center; gap: 18px; padding: 22px 44px; border-radius: 999px;
+    background: var(--yellow); color: #1a1f2e; font-weight: 800; font-size: 44px; letter-spacing: .5px; }
+  .pill .dot { width: 12px; height: 12px; border-radius: 50%; background: #1a1f2e; }
+
+  .quote { font-family: "Inter Display", "Inter", sans-serif; font-weight: 800; font-size: 128px; line-height: 1.08; letter-spacing: -2px; margin-top: 70px; perspective: 900px; }
+  .quote .l2 { color: var(--yellow); }
+  .sub { font-weight: 700; font-size: 62px; margin-top: 56px; }
+  .muted { color: var(--muted); font-weight: 600; font-size: 54px; }
+
+  .qbox { position: relative; margin-top: 90px; width: 880px; height: 250px; border-radius: 40px;
+    border: 5px solid var(--yellow); background: rgba(40, 52, 82, .7); display: flex; align-items: center; justify-content: center; }
+  .qbox .blurred { font-weight: 800; font-size: 76px; filter: blur(16px); opacity: .55; }
+  .qbox .qmark { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: var(--yellow); color: #1a1f2e;
+    font-weight: 900; font-size: 76px; display: flex; align-items: center; justify-content: center; }
+
+  .card { display: flex; align-items: center; gap: 36px; width: 940px; padding: 52px 56px; border-radius: 34px;
+    background: var(--card); position: relative; overflow: hidden; text-align: left; }
+  .card .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; }
+  .card.bad .bar { background: var(--red); }
+  .ico { flex: none; width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 52px; font-weight: 900; }
+  .bad .ico { border: 5px solid var(--red); color: var(--red); background: rgba(255,107,107,.15); }
+  .card .en { font-weight: 700; font-size: 60px; line-height: 1.2; }
+
+  .hl { position: relative; display: inline-block; padding: 0 18px; margin: 0 6px; color: #0f2a20; }
+  .hl::before { content: ""; position: absolute; inset: 4px 0; background: var(--green); border-radius: 12px; z-index: -1;
+    transform: scaleX(var(--s, 0)); transform-origin: left; }
+
+  .big { font-family: "Inter Display", "Inter", sans-serif; font-weight: 900; font-size: 196px; letter-spacing: -5px; color: var(--yellow); line-height: 1; position: relative; }
+  .underline { display: block; width: 100%; height: 40px; margin-top: 12px; }
+  .meaning { font-weight: 700; font-size: 72px; margin-top: 70px; }
+  .meaning b { color: var(--yellow); }
+  .formula { margin-top: 70px; display: flex; gap: 22px; align-items: center; font-weight: 800; font-size: 52px; }
+  .formula span { padding: 20px 34px; border-radius: 24px; background: rgba(255,255,255,.08); border: 3px solid rgba(255,255,255,.15); }
+  .formula .plus { background: none; border: none; color: var(--yellow); padding: 0; font-size: 64px; }
+
+  .ex { width: 940px; padding: 54px 60px; border-radius: 36px; background: var(--card); text-align: left; margin: 26px 0; border: 3px solid rgba(255,201,74,.18); }
+  .ex .num { font-weight: 800; font-size: 34px; color: var(--muted); letter-spacing: 3px; margin-bottom: 20px; }
+  .ex .en { font-weight: 800; font-size: 68px; line-height: 1.15; }
+  .ex .en .pat { color: var(--yellow); }
+  .ex .tr { display: flex; align-items: center; gap: 22px; margin-top: 26px; font-weight: 600; font-size: 52px; color: #d7dceb; }
+  .ex .tr svg { flex: none; }
+
+  .ring { position: relative; width: 300px; height: 300px; margin-top: 70px; }
+  .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .ring .n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 130px; color: var(--yellow); }
+  .ring .n span { position: absolute; }
+  .cta { margin-top: 70px; font-weight: 700; font-size: 58px; }
+  .follow { margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="blob1"></div>
+  <div class="blob" id="blob2"></div>
+  <div id="grain"></div>
+  <div id="progress"></div>
+  <div id="flash" style="position:absolute;inset:0;background:#ffc94a;opacity:0;z-index:4;pointer-events:none"></div>
+
+  <!-- 1. Kanca -->
+  <section class="scene" id="s1">
+    <div class="pill" id="badge">İNGİLİZCE KALIP <i class="dot"></i> <span>#<span data-k="no"></span></span></div>
+    <h1 class="quote"><div class="l1" data-k="q1"></div><div class="l2" data-k="q2"></div></h1>
+    <p class="sub" id="how">İngilizce nasıl denir?</p>
+    <div class="qbox" id="qbox"><span class="blurred" data-k="pattern"></span><span class="qmark">?</span></div>
+  </section>
+
+  <!-- 2. Yaygın kullanım -->
+  <section class="scene" id="s2">
+    <p class="muted" id="most">Çoğu kişi böyle der:</p>
+    <div class="card bad" id="badcard" style="margin-top:60px"><i class="bar"></i><div class="ico">✕</div><div class="en" data-k="alt"></div></div>
+    <p class="sub" id="notwrong" style="margin-top:110px;font-size:76px">Yanlış değil…</p>
+    <p class="sub" id="natural" style="margin-top:36px;font-size:56px;white-space:nowrap">ama daha <span class="hl" id="hl">DOĞAL</span> bir hali var!</p>
+  </section>
+
+  <!-- 3. Kalıp -->
+  <section class="scene" id="s3">
+    <div class="big" id="big"><span data-k="pattern"></span>
+      <svg class="underline" viewBox="0 0 800 40" preserveAspectRatio="none"><path id="ul" d="M10 26 C 200 8, 420 36, 790 14" stroke="#ffc94a" stroke-width="12" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <p class="meaning" id="meaning">= <b data-k="meaning"></b></p>
+    <div class="formula" id="formula"><span data-k="pattern"></span><span class="plus">+</span><span>fiil</span></div>
+  </section>
+
+  <!-- 4. Örnekler -->
+  <section class="scene" id="s4">
+    <p class="muted" id="exhead" style="margin-bottom:40px">Örneklerle 👇</p>
+    <div class="ex" id="ex1"><div class="num">ÖRNEK 1</div><div class="en"></div><div class="tr"><svg width="64" height="40" viewBox="0 0 64 40"><path d="M4 20 H56 M42 6 L58 20 L42 34" stroke="#ffc94a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div></div>
+    <div class="ex" id="ex2"><div class="num">ÖRNEK 2</div><div class="en"></div><div class="tr"><svg width="64" height="40" viewBox="0 0 64 40"><path d="M4 20 H56 M42 6 L58 20 L42 34" stroke="#ffc94a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div></div>
+  </section>
+
+  <!-- 5. Mini test -->
+  <section class="scene" id="s5">
+    <div class="pill" id="testpill">🎯 MİNİ TEST</div>
+    <h2 class="quote" id="testq" style="font-size:104px" data-k="test"></h2>
+    <p class="muted" id="testsub" style="margin-top:40px">İngilizce nasıl olur?</p>
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="130" stroke="rgba(255,255,255,.12)" stroke-width="18" fill="none"/>
+        <circle id="ringfg" cx="150" cy="150" r="130" stroke="#ffc94a" stroke-width="18" fill="none" stroke-linecap="round"/></svg>
+      <div class="n"><span>3</span><span>2</span><span>1</span></div>
+    </div>
+    <p class="cta" id="cta">Cevabını yorumlara yaz 👇</p>
+    <div class="pill follow" id="follow">🔔 @phravo — takipte kal</div>
+  </section>
+</div>
+
+<script>
+gsap.registerPlugin(SplitText);
+
+// Bölüm verisi: render.js window.EPISODE'u sayfa yüklenmeden önce koyar.
+const EP = window.EPISODE || {
+  no: 6, pattern: "I'd rather", q1: "Evde kalmayı", q2: "tercih ederim", meaning: "…yı tercih ederim",
+  alt: "I prefer to stay at home.",
+  examples: [["I'd rather stay home.", "Evde kalmayı tercih ederim."], ["I'd rather not say.", "Söylemesem daha iyi."]],
+  test: "“Çay içmeyi tercih ederim.”"
+};
+
+function fill() {
+  document.querySelectorAll("[data-k]").forEach(el => { el.textContent = EP[el.dataset.k] ?? ""; });
+  EP.examples.forEach(([en, tr], i) => {
+    const box = document.querySelector(`#ex${i + 1}`);
+    const idx = en.toLowerCase().indexOf(EP.pattern.toLowerCase());
+    box.querySelector(".en").innerHTML = idx < 0 ? esc(en)
+      : esc(en.slice(0, idx)) + `<span class="pat">${esc(en.slice(idx, idx + EP.pattern.length))}</span>` + esc(en.slice(idx + EP.pattern.length));
+    box.querySelector(".tr span").textContent = tr;
+  });
+}
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+function build() {
+  // Sahne süreleri (saniye)
+  const D = { s1: 5.2, s2: 5.4, s3: 5.0, s4: 6.4, s5: 7.0 };
+  const total = Object.values(D).reduce((a, b) => a + b, 0);
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+
+  // Bölüm çubuğu
+  const prog = document.getElementById("progress");
+  Object.values(D).forEach(d => { const s = document.createElement("div"); s.className = "seg"; s.style.setProperty("--w", d); s.innerHTML = '<div class="fill"></div>'; prog.appendChild(s); });
+  let t0 = 0;
+  [...prog.querySelectorAll(".fill")].forEach((f, i) => { const d = Object.values(D)[i]; tl.to(f, { scaleX: 1, duration: d, ease: "none" }, t0); t0 += d; });
+
+  // Arka plan: sürekli hafif hareket
+  tl.to("#blob1", { x: 380, y: 520, scale: 1.25, duration: total, ease: "sine.inOut" }, 0)
+    .to("#blob2", { x: -320, y: -700, scale: .85, duration: total, ease: "sine.inOut" }, 0);
+
+  const show = (id, at) => tl.set(id, { visibility: "visible" }, at);
+  const exit = (id, at) => tl.to(`${id} > *`, { y: -60, opacity: 0, filter: "blur(10px)", duration: .45, stagger: .05, ease: "power2.in" }, at)
+                             .set(id, { visibility: "hidden" }, at + .7);
+
+  // ── 1. Kanca
+  let T = 0;
+  show("#s1", T);
+  const qWords = new SplitText("#s1 .quote > div", { type: "words" }).words;
+  tl.from("#badge", { scale: 0, rotation: -8, duration: .7, ease: "back.out(2.2)" }, T + .15)
+    .from(qWords, { y: 140, rotationX: -80, opacity: 0, filter: "blur(12px)", duration: .8, stagger: .12, transformOrigin: "50% 100%" }, T + .45)
+    .from("#how", { y: 40, opacity: 0, duration: .6 }, T + 1.5)
+    .from("#qbox", { scaleY: 0, opacity: 0, duration: .7, ease: "back.out(1.6)" }, T + 1.9)
+    .from("#qbox .qmark", { scale: 0, rotation: 180, duration: .7, ease: "back.out(2.5)" }, T + 2.3)
+    .to("#qbox .qmark", { scale: 1.18, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut" }, T + 3.0);
+  exit("#s1", T + D.s1 - .5);
+
+  // ── 2. Yaygın kullanım
+  T += D.s1;
+  show("#s2", T);
+  tl.from("#most", { y: 40, opacity: 0, duration: .6 }, T + .1)
+    .from("#badcard", { x: -1100, duration: .8, ease: "expo.out" }, T + .5)
+    .from("#badcard .ico", { scale: 0, rotation: -180, duration: .6, ease: "back.out(2)" }, T + 1.0)
+    .to("#badcard", { x: 14, duration: .06, repeat: 5, yoyo: true, ease: "none" }, T + 1.6)
+    .from("#notwrong", { opacity: 0, scale: .7, duration: .6, ease: "back.out(2)" }, T + 2.2)
+    .from("#natural", { y: 40, opacity: 0, duration: .6 }, T + 3.0)
+    .to("#hl", { "--s": 1, duration: .5, ease: "power2.inOut" }, T + 3.5)
+    .from("#hl", { scale: .6, duration: .6, ease: "elastic.out(1, .5)" }, T + 3.55);
+  exit("#s2", T + D.s2 - .5);
+
+  // ── 3. Kalıp
+  T += D.s2;
+  show("#s3", T);
+  const chars = new SplitText("#big > span", { type: "chars" }).chars;
+  const ul = document.getElementById("ul"), len = ul.getTotalLength();
+  gsap.set(ul, { strokeDasharray: len, strokeDashoffset: len });
+  tl.fromTo("#flash", { opacity: .9 }, { opacity: 0, duration: .55, ease: "power2.out", immediateRender: false }, T)
+    .from(chars, { y: -260, opacity: 0, scale: 1.6, duration: .7, stagger: { each: .05, from: "center" }, ease: "bounce.out" }, T + .2)
+    .to(ul, { strokeDashoffset: 0, duration: .6, ease: "power2.inOut" }, T + 1.1)
+    .from("#meaning", { y: 50, opacity: 0, duration: .6 }, T + 1.6)
+    .from("#formula > *", { y: 60, opacity: 0, scale: .8, duration: .5, stagger: .15, ease: "back.out(2)" }, T + 2.4)
+    .to(chars, { y: -18, duration: .25, stagger: { each: .04, yoyo: true, repeat: 1 }, ease: "sine.inOut" }, T + 3.4);
+  exit("#s3", T + D.s3 - .5);
+
+  // ── 4. Örnekler
+  T += D.s3;
+  show("#s4", T);
+  tl.from("#exhead", { y: 30, opacity: 0, duration: .5 }, T + .1);
+  ["#ex1", "#ex2"].forEach((id, i) => {
+    const at = T + .4 + i * 2.6;
+    const words = new SplitText(`${id} .en`, { type: "words" }).words;
+    const arrow = document.querySelector(`${id} .tr path`), al = arrow.getTotalLength();
+    gsap.set(arrow, { strokeDasharray: al, strokeDashoffset: al });
+    tl.from(id, { x: i ? 1000 : -1000, rotation: i ? 4 : -4, duration: .8, ease: "expo.out" }, at)
+      .from(`${id} .num`, { opacity: 0, duration: .4 }, at + .3)
+      .from(words, { y: 50, opacity: 0, duration: .45, stagger: .08, ease: "back.out(2)" }, at + .5)
+      .to(arrow, { strokeDashoffset: 0, duration: .4 }, at + 1.2)
+      .from(`${id} .tr span`, { x: -30, opacity: 0, duration: .5 }, at + 1.4)
+      .fromTo(`${id}`, { borderColor: "rgba(255,201,74,.18)" }, { borderColor: "rgba(255,201,74,.85)", duration: .3, yoyo: true, repeat: 1 }, at + 1.5);
+  });
+  exit("#s4", T + D.s4 - .5);
+
+  // ── 5. Mini test
+  T += D.s4;
+  show("#s5", T);
+  const tWords = new SplitText("#testq", { type: "words" }).words;
+  const rc = document.getElementById("ringfg"), rl = 2 * Math.PI * 130;
+  gsap.set(rc, { strokeDasharray: rl, strokeDashoffset: 0 });
+  const nums = gsap.utils.toArray("#ring .n span");
+  gsap.set(nums, { opacity: 0 });
+  tl.from("#testpill", { scale: 0, duration: .6, ease: "back.out(2.2)" }, T + .1)
+    .from(tWords, { y: 90, opacity: 0, filter: "blur(10px)", duration: .6, stagger: .1 }, T + .4)
+    .from("#testsub", { opacity: 0, duration: .5 }, T + 1.1)
+    .from("#ring", { scale: 0, duration: .6, ease: "back.out(1.8)" }, T + 1.4)
+    .to(rc, { strokeDashoffset: rl, duration: 3, ease: "none" }, T + 1.8);
+  nums.forEach((n, i) => tl.fromTo(n, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" }, T + 1.8 + i)
+                           .to(n, { opacity: 0, scale: .5, duration: .25, ease: "power2.in" }, T + 2.55 + i));
+  tl.to("#ring", { scale: 0, opacity: 0, duration: .4, ease: "back.in(2)" }, T + 4.8)
+    .to("#ring", { height: 0, marginTop: 0, duration: .5, ease: "power2.inOut" }, T + 5.0)
+    .from("#cta", { y: 50, opacity: 0, duration: .6 }, T + 4.9)
+    .from("#follow", { scale: 0, duration: .6, ease: "back.out(2.2)" }, T + 5.4)
+    .to("#follow", { y: -12, duration: .3, yoyo: true, repeat: 1, ease: "sine.inOut" }, T + 6.2);
+
+  tl.set({}, {}, total);
+  return tl;
+}
+
+window.ready = document.fonts.ready.then(() => {
+  fill();
+  window.tl = build();
+  window.DURATION = window.tl.duration();
+  if (!window.RENDER) window.tl.play();   // tarayıcıda açınca doğrudan oynar
+});
+</script>
+</body>
+</html>
