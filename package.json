@@ -1,0 +1,23 @@
+{
+  "name": "phravo-videos",
+  "version": "1.0.0",
+  "description": "Phravo Instagram sayfası (@phravo) için \"İngilizce Kalıp\" serisinin Reels videoları ve kapakları.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/refikbaysal/phravo-videos.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/refikbaysal/phravo-videos/issues"
+  },
+  "homepage": "https://github.com/refikbaysal/phravo-videos#readme",
+  "dependencies": {
+    "gsap": "^3.15.1"
+  }
+}
