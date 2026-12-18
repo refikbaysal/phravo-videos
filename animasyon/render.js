@@ -1,13 +1,16 @@
-// GSAP şablonunu kare kare kaydedip 1080x1920 mp4 üretir.
-// Kullanım: node animasyon/render.js <bölüm_no> [çıktı.mp4]
+// GSAP şablonunu kare kare kaydedip seslendirmeli 1080x1920 mp4 üretir.
+// Kullanım: node animasyon/render.js <bölüm_no> [çıktı.mp4] [--sessiz]
 const { chromium } = require("playwright");
-const { spawn } = require("child_process");
+const { spawn, execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
+const ses = require("./ses");
 
 const FPS = 30;
 const root = path.join(__dirname, "..");
-const no = process.argv[2] || "6";
+const args = process.argv.slice(2).filter(a => !a.startsWith("--"));
+const silent = process.argv.includes("--sessiz");
+const no = args[0] || "6";
 
 function episode(no) {
   const all = JSON.parse(fs.readFileSync(path.join(root, "captions.json"), "utf8"));
@@ -24,19 +27,79 @@ function episode(no) {
   const test = (lines.find(l => l.includes("Mini test")) || "").match(/“(.+?)”/);
 
   if (!extra.alt) throw new Error(`ekstra.json içinde ${no}. bölüm için "alt" (yaygın ama daha az doğal kullanım) yok`);
+  const [y0, y1] = extra.yapi || [];
   return {
-    no: Number(no), pattern: ep.pattern, meaning, examples, alt: extra.alt,
+    no: Number(no), pattern: ep.pattern, meaning, examples, alt: extra.alt, y0, y1,
     q1: w.slice(0, cut).join(" "), q2: w.slice(cut).join(" "),
-    test: test ? `“${test[1]}”` : "",
-    slug: ep.slug,
+    test: test ? `“${test[1]}”` : "", hook, slug: ep.slug,
+    anlamSes: extra.anlam_ses || `Anlamı: ${meaning.replace(/…/g, "")}.`,
   };
 }
 
-module.exports = { episode };
+// Seslendirme metni: sahne sırasıyla [anahtar, metin]
+function script(ep) {
+  return [
+    ["hook", `“${ep.hook}.”`],
+    ["how", "İngilizce nasıl denir?"],
+    ["most", "Çoğu kişi şöyle der:"],
+    ["alt", ep.alt],
+    ["notwrong", "Yanlış değil..."],
+    ["natural", "ama daha doğal bir hali var!"],
+    ["pattern", `${ep.pattern}!`],
+    ["meaning", ep.anlamSes],
+    ...(ep.y0 ? [["formula", `Kullanımı: ${ep.y0}, ardından ${ep.y1}.`]] : []),
+    ["ex1en", ep.examples[0][0]], ["ex1tr", ep.examples[0][1]],
+    ["ex2en", ep.examples[1][0]], ["ex2tr", ep.examples[1][1]],
+    ["test", `Şimdi sıra sende! ${ep.test} İngilizce nasıl olur?`],
+    ["cta", "Cevabını yorumlara yaz!"],
+    ["cta6", "Faydalı bulduysan beğen, kaydet ve bir arkadaşına gönder!"],
+    ["follow", "Her gün yeni bir kalıp için takipte kal!"],
+  ];
+}
+
+async function voice(ep) {
+  const L = script(ep), dir = path.join(__dirname, "ses", String(ep.no).padStart(2, "0"));
+  const lines = {};
+  for (let i = 0; i < L.length; i++) {
+    const [k, t] = L[i];
+    lines[k] = await ses.line(dir, k, t, (L[i - 1] || [])[1], (L[i + 1] || [])[1]);
+    process.stdout.write(`\rseslendirme ${i + 1}/${L.length}`);
+  }
+  const sfx = {};
+  for (const n of ses.SFX) sfx[n] = await ses.sfx(n);
+  console.log("");
+  return { lines, sfx, music: await ses.music() };
+}
+
+// Konuşma + efektler + (konuşmada kısılan) müzik → videoya ekle
+function mix(video, events, music, dur, out) {
+  const inputs = ["-i", video, "-stream_loop", "-1", "-i", path.join(root, music)];
+  events.forEach(e => inputs.push("-i", path.join(root, e.file)));
+  const f = [], vox = [], fx = [];
+  events.forEach((e, i) => {
+    const ms = Math.round(e.t * 1000), lbl = `e${i}`;
+    f.push(`[${i + 2}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=${e.vol},adelay=${ms}|${ms}[${lbl}]`);
+    (e.voice ? vox : fx).push(`[${lbl}]`);
+  });
+  f.push(`${vox.join("")}amix=inputs=${vox.length}:normalize=0,apad[vox]`);
+  f.push(`[vox]asplit=2[v1][vkey]`);
+  f.push(`${fx.join("")}amix=inputs=${fx.length}:normalize=0,apad[fx]`);
+  f.push(`[1:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.16,afade=t=in:d=0.6,afade=t=out:st=${(dur - 1.5).toFixed(2)}:d=1.5[m0]`);
+  f.push(`[m0][vkey]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=450[m]`);
+  f.push(`[v1][fx][m]amix=inputs=3:normalize=0,atrim=0:${dur.toFixed(3)},loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
+  execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", f.join(";"),
+    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
+    "-movflags", "+faststart", "-t", dur.toFixed(3), out]);
+}
+
+module.exports = { episode, script, voice };
+
 if (require.main === module) (async () => {
   const ep = episode(no);
-  const out = process.argv[3] || path.join(__dirname, "cikti", `gsap_${String(no).padStart(2, "0")}_${ep.slug}.mp4`);
+  const out = args[1] || path.join(__dirname, "cikti", `gsap_${String(no).padStart(2, "0")}_${ep.slug}.mp4`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
+  let music = null;
+  if (!silent) { const v = await voice(ep); ep.lines = v.lines; ep.sfx = v.sfx; music = v.music; }
 
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -44,23 +107,29 @@ if (require.main === module) (async () => {
   await page.goto("file://" + path.join(__dirname, "sablon.html"));
   await page.evaluate(() => window.ready);
   const dur = await page.evaluate(() => window.DURATION);
+  const events = await page.evaluate(() => window.AUDIO);
   const frames = Math.ceil(dur * FPS);
-  console.log(`${no}. bölüm "${ep.pattern}": ${dur.toFixed(1)} sn, ${frames} kare`);
+  console.log(`${no}. bölüm "${ep.pattern}": ${dur.toFixed(1)} sn, ${frames} kare, ${events.length} ses olayı`);
 
-  const ff = spawn("ffmpeg", ["-v", "error", "-y",
-    "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
-    "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-    "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium",
-    "-c:a", "aac", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
+  const raw = silent ? out : out.replace(/\.mp4$/, ".video.mp4");
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium", "-movflags", "+faststart", raw],
+    { stdio: ["pipe", "inherit", "inherit"] });
 
   for (let i = 0; i < frames; i++) {
     await page.evaluate(t => { window.tl.seek(t, false); }, i / FPS);
     const buf = await page.screenshot({ type: "jpeg", quality: 95 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once("drain", r));
-    if (i % 60 === 0) process.stdout.write(`\r${Math.round(i / frames * 100)}%`);
+    if (i % 60 === 0) process.stdout.write(`\rkayıt ${Math.round(i / frames * 100)}%`);
   }
   ff.stdin.end();
   await new Promise((res, rej) => ff.on("close", c => c ? rej(new Error("ffmpeg " + c)) : res()));
   await browser.close();
+
+  if (!silent) {
+    process.stdout.write("\rses miksajı...      ");
+    mix(raw, events, music, frames / FPS, out);
+    fs.unlinkSync(raw);
+  }
   console.log(`\rHazır: ${out}`);
-})().catch(e => { console.error(e.message); process.exit(1); });
+})().catch(e => { console.error("\n" + e.message); process.exit(1); });

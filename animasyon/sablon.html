@@ -78,7 +78,16 @@
   .ring .n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 130px; color: var(--yellow); }
   .ring .n span { position: absolute; }
   .cta { margin-top: 70px; font-weight: 700; font-size: 58px; }
-  .follow { margin-top: 40px; }
+  .follow { margin-top: 150px; font-size: 50px; }
+  .acts { display: flex; gap: 70px; margin-top: 110px; }
+  .act { display: flex; flex-direction: column; align-items: center; gap: 28px; font-weight: 800; font-size: 46px; }
+  .act .btn { position: relative; width: 230px; height: 230px; border-radius: 50%; background: rgba(255,255,255,.07);
+    border: 4px solid rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; }
+  .act svg { width: 120px; height: 120px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; overflow: visible; }
+  .act .burst { position: absolute; inset: 0; pointer-events: none; }
+  .act .burst i { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; }
+  .finger { position: absolute; font-size: 150px; left: 0; top: 0; z-index: 6; filter: drop-shadow(0 12px 20px rgba(0,0,0,.45)); }
+  .ripple { position: absolute; inset: -4px; border-radius: 50%; border: 6px solid #fff; opacity: 0; }
 </style>
 </head>
 <body>
@@ -111,7 +120,7 @@
       <svg class="underline" viewBox="0 0 800 40" preserveAspectRatio="none"><path id="ul" d="M10 26 C 200 8, 420 36, 790 14" stroke="#ffc94a" stroke-width="12" fill="none" stroke-linecap="round"/></svg>
     </div>
     <p class="meaning" id="meaning">= <b data-k="meaning"></b></p>
-    <div class="formula" id="formula"><span data-k="pattern"></span><span class="plus">+</span><span>fiil</span></div>
+    <div class="formula" id="formula"><span data-k="y0"></span><span class="plus">+</span><span data-k="y1"></span></div>
   </section>
 
   <!-- 4. Örnekler -->
@@ -132,23 +141,37 @@
       <div class="n"><span>3</span><span>2</span><span>1</span></div>
     </div>
     <p class="cta" id="cta">Cevabını yorumlara yaz 👇</p>
-    <div class="pill follow" id="follow">🔔 @phravo — takipte kal</div>
+  </section>
+
+  <!-- 6. Beğen / Kaydet / Gönder -->
+  <section class="scene" id="s6">
+    <p class="sub" id="cta6" style="margin-top:0;font-size:68px">Faydalı bulduysan…</p>
+    <div class="acts">
+      <div class="act" id="a-like"><div class="btn"><svg viewBox="0 0 24 24"><path d="M12 20.6l-1.3-1.2C5.6 14.8 2.5 12 2.5 8.6 2.5 5.8 4.7 3.6 7.4 3.6c1.6 0 3.4.8 4.6 2.2 1.2-1.4 3-2.2 4.6-2.2 2.7 0 4.9 2.2 4.9 5 0 3.4-3.1 6.2-8.2 10.8L12 20.6z"/></svg><div class="burst"></div></div><span>Beğen</span></div>
+      <div class="act" id="a-save"><div class="btn"><svg viewBox="0 0 24 24"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.6L5.5 21V4a1 1 0 0 1 1-1z"/></svg></div><span>Kaydet</span></div>
+      <div class="act" id="a-send"><div class="btn"><svg viewBox="0 0 24 24"><path d="M21.5 2.5L10.6 13.4M21.5 2.5l-7 19-3.9-8.1-8.1-3.9 19-7z"/></svg></div><span>Gönder</span></div>
+    </div>
+    <div class="finger" id="finger">👆</div>
+    <div class="pill follow" id="follow"><span id="bell" style="display:inline-block">🔔</span> @phravo — takipte kal</div>
   </section>
 </div>
+
 
 <script>
 gsap.registerPlugin(SplitText);
 
-// Bölüm verisi: render.js window.EPISODE'u sayfa yüklenmeden önce koyar.
+// Bölüm verisi: render.js window.EPISODE'u (seslendirme dahil) sayfa yüklenmeden önce koyar.
 const EP = window.EPISODE || {
   no: 6, pattern: "I'd rather", q1: "Evde kalmayı", q2: "tercih ederim", meaning: "…yı tercih ederim",
-  alt: "I prefer to stay at home.",
+  alt: "I prefer to stay at home.", y0: "I'd rather", y1: "fiil",
   examples: [["I'd rather stay home.", "Evde kalmayı tercih ederim."], ["I'd rather not say.", "Söylemesem daha iyi."]],
-  test: "“Çay içmeyi tercih ederim.”"
+  test: "“Çay içmeyi tercih ederim.”", lines: {}, sfx: {}
 };
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
 function fill() {
   document.querySelectorAll("[data-k]").forEach(el => { el.textContent = EP[el.dataset.k] ?? ""; });
+  if (!EP.y0) document.getElementById("formula").remove();
   EP.examples.forEach(([en, tr], i) => {
     const box = document.querySelector(`#ex${i + 1}`);
     const idx = en.toLowerCase().indexOf(EP.pattern.toLowerCase());
@@ -157,107 +180,215 @@ function fill() {
     box.querySelector(".tr span").textContent = tr;
   });
 }
-const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
 function build() {
-  // Sahne süreleri (saniye)
-  const D = { s1: 5.2, s2: 5.4, s3: 5.0, s4: 6.4, s5: 7.0 };
-  const total = Object.values(D).reduce((a, b) => a + b, 0);
   const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+  const AUDIO = [];                       // render.js bu listeyi sese çevirir
+  const L = EP.lines || {};
+  // Cümleyi seslendir: süresini döner. Ses yoksa (tarayıcı önizlemesi) metin uzunluğundan tahmin eder.
+  const say = (key, at) => {
+    const l = L[key];
+    if (l) { AUDIO.push({ file: l.file, t: at, vol: 1, voice: true }); return l.dur; }
+    return Object.keys(L).length ? 0 : 0.9;   // ses varsa ama bu satır seslendirilmiyorsa: 0
+  };
+  // Bir kelimenin cümle içindeki başlangıç anı (saniye)
+  const cue = (key, word) => {
+    const l = L[key]; if (!l) return 0.4;
+    const i = l.text.toLocaleLowerCase("tr").indexOf(word.toLocaleLowerCase("tr"));
+    return i < 0 ? 0 : l.starts[i];
+  };
+  const fx = (name, at, vol = .6) => EP.sfx && EP.sfx[name] && AUDIO.push({ file: EP.sfx[name], t: at, vol });
 
-  // Bölüm çubuğu
-  const prog = document.getElementById("progress");
-  Object.values(D).forEach(d => { const s = document.createElement("div"); s.className = "seg"; s.style.setProperty("--w", d); s.innerHTML = '<div class="fill"></div>'; prog.appendChild(s); });
-  let t0 = 0;
-  [...prog.querySelectorAll(".fill")].forEach((f, i) => { const d = Object.values(D)[i]; tl.to(f, { scaleX: 1, duration: d, ease: "none" }, t0); t0 += d; });
-
-  // Arka plan: sürekli hafif hareket
-  tl.to("#blob1", { x: 380, y: 520, scale: 1.25, duration: total, ease: "sine.inOut" }, 0)
-    .to("#blob2", { x: -320, y: -700, scale: .85, duration: total, ease: "sine.inOut" }, 0);
-
-  const show = (id, at) => tl.set(id, { visibility: "visible" }, at);
+  const scenes = [];
+  const show = (id, at) => { scenes.push(at); tl.set(id, { visibility: "visible" }, at); };
   const exit = (id, at) => tl.to(`${id} > *`, { y: -60, opacity: 0, filter: "blur(10px)", duration: .45, stagger: .05, ease: "power2.in" }, at)
                              .set(id, { visibility: "hidden" }, at + .7);
 
   // ── 1. Kanca
-  let T = 0;
+  let T = 0, c;
   show("#s1", T);
   const qWords = new SplitText("#s1 .quote > div", { type: "words" }).words;
-  tl.from("#badge", { scale: 0, rotation: -8, duration: .7, ease: "back.out(2.2)" }, T + .15)
-    .from(qWords, { y: 140, rotationX: -80, opacity: 0, filter: "blur(12px)", duration: .8, stagger: .12, transformOrigin: "50% 100%" }, T + .45)
-    .from("#how", { y: 40, opacity: 0, duration: .6 }, T + 1.5)
-    .from("#qbox", { scaleY: 0, opacity: 0, duration: .7, ease: "back.out(1.6)" }, T + 1.9)
-    .from("#qbox .qmark", { scale: 0, rotation: 180, duration: .7, ease: "back.out(2.5)" }, T + 2.3)
-    .to("#qbox .qmark", { scale: 1.18, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut" }, T + 3.0);
-  exit("#s1", T + D.s1 - .5);
+  fx("whoosh", .05, .4);
+  tl.from("#badge", { scale: 0, rotation: -8, duration: .7, ease: "back.out(2.2)" }, .15)
+    .from(qWords, { y: 140, rotationX: -80, opacity: 0, filter: "blur(12px)", duration: .8, stagger: .12, transformOrigin: "50% 100%" }, .45);
+  c = .45; c += say("hook", c) + .2;
+  tl.from("#how", { y: 40, opacity: 0, duration: .5 }, c - .1);
+  const qAt = c; c += say("how", c) + .2;
+  tl.from("#qbox", { scaleY: 0, opacity: 0, duration: .6, ease: "back.out(1.6)" }, qAt + .2)
+    .from("#qbox .qmark", { scale: 0, rotation: 180, duration: .6, ease: "back.out(2.5)" }, qAt + .5)
+    .to("#qbox .qmark", { scale: 1.18, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut" }, c);
+  fx("pop", qAt + .5, .5);
+  T = c + .75; exit("#s1", T - .5);
 
   // ── 2. Yaygın kullanım
-  T += D.s1;
   show("#s2", T);
-  tl.from("#most", { y: 40, opacity: 0, duration: .6 }, T + .1)
-    .from("#badcard", { x: -1100, duration: .8, ease: "expo.out" }, T + .5)
-    .from("#badcard .ico", { scale: 0, rotation: -180, duration: .6, ease: "back.out(2)" }, T + 1.0)
-    .to("#badcard", { x: 14, duration: .06, repeat: 5, yoyo: true, ease: "none" }, T + 1.6)
-    .from("#notwrong", { opacity: 0, scale: .7, duration: .6, ease: "back.out(2)" }, T + 2.2)
-    .from("#natural", { y: 40, opacity: 0, duration: .6 }, T + 3.0)
-    .to("#hl", { "--s": 1, duration: .5, ease: "power2.inOut" }, T + 3.5)
-    .from("#hl", { scale: .6, duration: .6, ease: "elastic.out(1, .5)" }, T + 3.55);
-  exit("#s2", T + D.s2 - .5);
+  tl.from("#most", { y: 40, opacity: 0, duration: .5 }, T + .05);
+  c = T + .1; c += say("most", c) + .15;
+  fx("whoosh", c - .1, .35);
+  tl.from("#badcard", { x: -1100, duration: .7, ease: "expo.out" }, c - .1);
+  c += .25; const altEnd = c + say("alt", c);
+  tl.from("#badcard .ico", { scale: 0, rotation: -180, duration: .5, ease: "back.out(2)" }, altEnd)
+    .to("#badcard", { x: 14, duration: .06, repeat: 5, yoyo: true, ease: "none" }, altEnd + .2);
+  fx("wrong", altEnd + .05, .45);
+  c = altEnd + .4;
+  tl.from("#notwrong", { opacity: 0, scale: .7, duration: .5, ease: "back.out(2)" }, c);
+  c += say("notwrong", c) + .1;
+  tl.from("#natural", { y: 40, opacity: 0, duration: .5 }, c);
+  const hlAt = c + cue("natural", "doğal");
+  c += say("natural", c);
+  tl.to("#hl", { "--s": 1, duration: .4, ease: "power2.inOut" }, hlAt)
+    .from("#hl", { scale: .6, duration: .6, ease: "elastic.out(1, .5)" }, hlAt);
+  fx("pop", hlAt, .4);
+  T = c + .65; exit("#s2", T - .5);
 
   // ── 3. Kalıp
-  T += D.s2;
   show("#s3", T);
   const chars = new SplitText("#big > span", { type: "chars" }).chars;
   const ul = document.getElementById("ul"), len = ul.getTotalLength();
   gsap.set(ul, { strokeDasharray: len, strokeDashoffset: len });
+  fx("reveal", T, .55);
   tl.fromTo("#flash", { opacity: .9 }, { opacity: 0, duration: .55, ease: "power2.out", immediateRender: false }, T)
-    .from(chars, { y: -260, opacity: 0, scale: 1.6, duration: .7, stagger: { each: .05, from: "center" }, ease: "bounce.out" }, T + .2)
-    .to(ul, { strokeDashoffset: 0, duration: .6, ease: "power2.inOut" }, T + 1.1)
-    .from("#meaning", { y: 50, opacity: 0, duration: .6 }, T + 1.6)
-    .from("#formula > *", { y: 60, opacity: 0, scale: .8, duration: .5, stagger: .15, ease: "back.out(2)" }, T + 2.4)
-    .to(chars, { y: -18, duration: .25, stagger: { each: .04, yoyo: true, repeat: 1 }, ease: "sine.inOut" }, T + 3.4);
-  exit("#s3", T + D.s3 - .5);
+    .from(chars, { y: -260, opacity: 0, scale: 1.6, duration: .7, stagger: { each: .05, from: "center" }, ease: "bounce.out" }, T + .15)
+    .to(ul, { strokeDashoffset: 0, duration: .6, ease: "power2.inOut" }, T + 1.0);
+  c = T + .35; c += say("pattern", c) + .25;
+  tl.from("#meaning", { y: 50, opacity: 0, duration: .5 }, c - .1);
+  c += say("meaning", c) + .25;
+  if (EP.y0) {
+    const fp = gsap.utils.toArray("#formula > *");
+    tl.from(fp[0], { y: 60, opacity: 0, scale: .8, duration: .45, ease: "back.out(2)" }, c + cue("formula", EP.y0) - .1)
+      .from(fp.slice(1), { y: 60, opacity: 0, scale: .8, duration: .45, stagger: .3, ease: "back.out(2)" }, c + cue("formula", "ardından") - .1);
+    c += say("formula", c) + .2;
+  }
+  tl.to(chars, { y: -18, duration: .22, stagger: { each: .04, yoyo: true, repeat: 1 }, ease: "sine.inOut" }, c);
+  T = c + .65; exit("#s3", T - .5);
 
   // ── 4. Örnekler
-  T += D.s3;
   show("#s4", T);
-  tl.from("#exhead", { y: 30, opacity: 0, duration: .5 }, T + .1);
+  tl.from("#exhead", { y: 30, opacity: 0, duration: .5 }, T + .05);
+  c = T + .1; c += say("exhead", c) + .3;
   ["#ex1", "#ex2"].forEach((id, i) => {
-    const at = T + .4 + i * 2.6;
     const words = new SplitText(`${id} .en`, { type: "words" }).words;
     const arrow = document.querySelector(`${id} .tr path`), al = arrow.getTotalLength();
     gsap.set(arrow, { strokeDasharray: al, strokeDashoffset: al });
-    tl.from(id, { x: i ? 1000 : -1000, rotation: i ? 4 : -4, duration: .8, ease: "expo.out" }, at)
-      .from(`${id} .num`, { opacity: 0, duration: .4 }, at + .3)
-      .from(words, { y: 50, opacity: 0, duration: .45, stagger: .08, ease: "back.out(2)" }, at + .5)
-      .to(arrow, { strokeDashoffset: 0, duration: .4 }, at + 1.2)
-      .from(`${id} .tr span`, { x: -30, opacity: 0, duration: .5 }, at + 1.4)
-      .fromTo(`${id}`, { borderColor: "rgba(255,201,74,.18)" }, { borderColor: "rgba(255,201,74,.85)", duration: .3, yoyo: true, repeat: 1 }, at + 1.5);
+    fx("whoosh", c, .3);
+    tl.from(id, { x: i ? 1000 : -1000, rotation: i ? 4 : -4, duration: .7, ease: "expo.out" }, c)
+      .from(`${id} .num`, { opacity: 0, duration: .4 }, c + .3);
+    const enAt = c + .35, enDur = say(`ex${i + 1}en`, enAt);
+    tl.from(words, { y: 50, opacity: 0, duration: .4, stagger: Math.min(.12, enDur / words.length), ease: "back.out(2)" }, enAt);
+    c = enAt + enDur + .15;
+    tl.to(arrow, { strokeDashoffset: 0, duration: .35 }, c - .1)
+      .from(`${id} .tr span`, { x: -30, opacity: 0, duration: .45 }, c)
+      .fromTo(id, { borderColor: "rgba(255,201,74,.18)" }, { borderColor: "rgba(255,201,74,.85)", duration: .3, yoyo: true, repeat: 1, immediateRender: false }, c);
+    c += say(`ex${i + 1}tr`, c) + .25;
   });
-  exit("#s4", T + D.s4 - .5);
+  T = c + .5; exit("#s4", T - .5);
 
   // ── 5. Mini test
-  T += D.s4;
   show("#s5", T);
   const tWords = new SplitText("#testq", { type: "words" }).words;
   const rc = document.getElementById("ringfg"), rl = 2 * Math.PI * 130;
   gsap.set(rc, { strokeDasharray: rl, strokeDashoffset: 0 });
   const nums = gsap.utils.toArray("#ring .n span");
   gsap.set(nums, { opacity: 0 });
-  tl.from("#testpill", { scale: 0, duration: .6, ease: "back.out(2.2)" }, T + .1)
-    .from(tWords, { y: 90, opacity: 0, filter: "blur(10px)", duration: .6, stagger: .1 }, T + .4)
-    .from("#testsub", { opacity: 0, duration: .5 }, T + 1.1)
-    .from("#ring", { scale: 0, duration: .6, ease: "back.out(1.8)" }, T + 1.4)
-    .to(rc, { strokeDashoffset: rl, duration: 3, ease: "none" }, T + 1.8);
-  nums.forEach((n, i) => tl.fromTo(n, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" }, T + 1.8 + i)
-                           .to(n, { opacity: 0, scale: .5, duration: .25, ease: "power2.in" }, T + 2.55 + i));
-  tl.to("#ring", { scale: 0, opacity: 0, duration: .4, ease: "back.in(2)" }, T + 4.8)
-    .to("#ring", { height: 0, marginTop: 0, duration: .5, ease: "power2.inOut" }, T + 5.0)
-    .from("#cta", { y: 50, opacity: 0, duration: .6 }, T + 4.9)
-    .from("#follow", { scale: 0, duration: .6, ease: "back.out(2.2)" }, T + 5.4)
-    .to("#follow", { y: -12, duration: .3, yoyo: true, repeat: 1, ease: "sine.inOut" }, T + 6.2);
+  fx("pop", T + .1, .5);
+  tl.from("#testpill", { scale: 0, duration: .6, ease: "back.out(2.2)" }, T + .1);
+  c = T + .35;
+  const tq = c + cue("test", EP.test.replace(/[“”"]/g, "").split(" ")[0]);
+  tl.from(tWords, { y: 90, opacity: 0, filter: "blur(10px)", duration: .55, stagger: .1 }, tq);
+  tl.from("#testsub", { opacity: 0, duration: .4 }, c + cue("test", "İngilizce"));
+  c += say("test", c) + .2;
+  tl.from("#ring", { scale: 0, duration: .5, ease: "back.out(1.8)" }, c);
+  c += .4;
+  const CD = .85;
+  tl.to(rc, { strokeDashoffset: rl, duration: 3 * CD, ease: "none" }, c);
+  nums.forEach((n, i) => {
+    tl.fromTo(n, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" }, c + i * CD)
+      .to(n, { opacity: 0, scale: .5, duration: .22, ease: "power2.in" }, c + i * CD + CD - .25);
+    fx("tick", c + i * CD, .5);
+  });
+  c += 3 * CD;
+  tl.to("#ring", { scale: 0, opacity: 0, duration: .35, ease: "back.in(2)" }, c)
+    .to("#ring", { height: 0, marginTop: 0, duration: .45, ease: "power2.inOut" }, c + .2)
+    .from("#cta", { y: 50, opacity: 0, duration: .5 }, c + .3);
+  c += .35; c += say("cta", c);
+  T = c + .6; exit("#s5", T - .5);
 
-  tl.set({}, {}, total);
+  // ── 6. Beğen / Kaydet / Gönder
+  show("#s6", T);
+  const btn = id => document.querySelector(`#${id} .btn`);
+  const center = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  const pos = {}; ["a-like", "a-save", "a-send"].forEach(id => pos[id] = center(btn(id)));  // animasyondan önce ölç
+  const fingerTo = (id, at) => {           // parmak düğmeye gider ve dokunur
+    const p = pos[id];
+    tl.to("#finger", { x: p.x - 40, y: p.y + 10, duration: .45, ease: "power2.inOut" }, at - .5)
+      .to("#finger", { scale: .82, duration: .1, yoyo: true, repeat: 1, ease: "power1.inOut" }, at - .05)
+      .to(btn(id), { scale: .88, duration: .1, yoyo: true, repeat: 1 }, at - .05);
+    const rip = document.createElement("i"); rip.className = "ripple"; btn(id).appendChild(rip);
+    tl.fromTo(rip, { scale: .9, opacity: .8 }, { scale: 1.6, opacity: 0, duration: .6, ease: "power2.out", immediateRender: false }, at);
+  };
+  tl.from("#cta6", { y: 40, opacity: 0, duration: .5 }, T + .05)
+    .from("#s6 .act", { y: 120, opacity: 0, scale: .6, duration: .6, stagger: .12, ease: "back.out(1.8)" }, T + .15);
+  gsap.set("#finger", { x: pos["a-like"].x - 40, y: 2100 });
+
+  c = T + .1;
+  const ctaLen = say("cta6", c);
+  const likeAt = c + cue("cta6", "beğen") + .1, saveAt = c + cue("cta6", "kaydet") + .1, sendAt = c + cue("cta6", "gönder") + .1;
+
+  // Beğen: kalp kırmızı dolar + parçacık patlaması
+  fingerTo("a-like", likeAt);
+  fx("heart", likeAt, .6);
+  tl.to("#a-like svg", { fill: "#ff3b5c", stroke: "#ff3b5c", duration: .15 }, likeAt)
+    .fromTo("#a-like svg", { scale: .6 }, { scale: 1, duration: .7, ease: "elastic.out(1.2, .4)", immediateRender: false }, likeAt)
+    .to("#a-like .btn", { borderColor: "rgba(255,59,92,.7)", backgroundColor: "rgba(255,59,92,.14)", duration: .3 }, likeAt);
+  const burst = document.querySelector("#a-like .burst");
+  for (let i = 0; i < 12; i++) {
+    const d = document.createElement("i"), a = i / 12 * Math.PI * 2;
+    d.style.background = ["#ff3b5c", "#ffc94a", "#ff8aa0", "#4ee0a0"][i % 4]; burst.appendChild(d);
+    tl.fromTo(d, { x: 0, y: 0, scale: 1, opacity: 1 },
+      { x: Math.cos(a) * 190, y: Math.sin(a) * 190, scale: .2, opacity: 0, duration: .75, ease: "power3.out", immediateRender: false }, likeAt + .03);
+  }
+  gsap.set(burst.children, { opacity: 0 });
+
+  // Kaydet: işaret dolar ve aşağı sekip yerine oturur
+  fingerTo("a-save", saveAt);
+  fx("save", saveAt, .6);
+  tl.to("#a-save svg", { fill: "#ffc94a", stroke: "#ffc94a", duration: .15 }, saveAt)
+    .fromTo("#a-save svg", { y: -40 }, { y: 0, duration: .6, ease: "bounce.out", immediateRender: false }, saveAt)
+    .to("#a-save .btn", { borderColor: "rgba(255,201,74,.7)", backgroundColor: "rgba(255,201,74,.12)", duration: .3 }, saveAt);
+
+  // Gönder: uçak sağ üstten uçup soldan geri gelir
+  fingerTo("a-send", sendAt);
+  fx("send", sendAt, .6);
+  tl.to("#a-send svg", { x: 260, y: -260, rotation: 20, opacity: 0, duration: .4, ease: "power2.in" }, sendAt)
+    .set("#a-send svg", { x: -220, y: 160, rotation: -10 }, sendAt + .4)
+    .to("#a-send svg", { x: 0, y: 0, rotation: 0, opacity: 1, fill: "#4ee0a0", stroke: "#4ee0a0", duration: .5, ease: "back.out(1.6)" }, sendAt + .45)
+    .to("#a-send .btn", { borderColor: "rgba(78,224,160,.7)", backgroundColor: "rgba(78,224,160,.12)", duration: .3 }, sendAt + .45)
+    .to("#finger", { y: 2100, duration: .5, ease: "power2.in" }, sendAt + .5);
+
+  // Takip et
+  c = Math.max(c + ctaLen, sendAt + .6) + .15;
+  tl.from("#follow", { scale: 0, duration: .55, ease: "back.out(2.2)" }, c);
+  fx("ding", c + .1, .5);
+  tl.fromTo("#bell", { rotation: 0 }, { keyframes: { rotation: [0, -25, 22, -16, 10, -5, 0] }, duration: .9, ease: "none", transformOrigin: "50% 10%", immediateRender: false }, c + .1);
+  c += say("follow", c + .05) + .05;
+  const total = c + 1.0;
+
+  // Bölüm çubuğu: sahne sürelerine göre
+  const prog = document.getElementById("progress");
+  scenes.push(total);
+  scenes.slice(0, -1).forEach((s, i) => {
+    const d = scenes[i + 1] - s, seg = document.createElement("div");
+    seg.className = "seg"; seg.style.setProperty("--w", d); seg.innerHTML = '<div class="fill"></div>'; prog.appendChild(seg);
+    tl.to(seg.firstChild, { scaleX: 1, duration: d, ease: "none" }, s);
+  });
+  // Arka plan: sürekli hafif hareket
+  tl.to("#blob1", { x: 380, y: 520, scale: 1.25, duration: total, ease: "sine.inOut" }, 0)
+    .to("#blob2", { x: -320, y: -700, scale: .85, duration: total, ease: "sine.inOut" }, 0)
+    .set({}, {}, total);
+
+  // Tarayıcı önizlemesinde sesleri de çal
+  if (!window.RENDER) AUDIO.forEach(a => tl.call(() => { const au = new Audio("../" + a.file); au.volume = Math.min(1, a.vol); au.play().catch(() => {}); }, null, a.t));
+  window.AUDIO = AUDIO;
   return tl;
 }
 
@@ -265,7 +396,7 @@ window.ready = document.fonts.ready.then(() => {
   fill();
   window.tl = build();
   window.DURATION = window.tl.duration();
-  if (!window.RENDER) window.tl.play();   // tarayıcıda açınca doğrudan oynar
+  if (!window.RENDER) window.tl.play();
 });
 </script>
 </body>

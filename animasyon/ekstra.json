@@ -1,3 +1,10 @@
 {
-  "6": { "alt": "I prefer to stay at home." }
+  "6": {
+    "alt": "I prefer to stay at home.",
+    "anlam_ses": "Bir şeyi tercih ettiğini söylemenin en doğal yolu.",
+    "yapi": [
+      "I'd rather",
+      "fiil"
+    ]
+  }
 }
