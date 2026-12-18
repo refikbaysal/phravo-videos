@@ -62,7 +62,7 @@ def main():
         return 0
     n = remaining[0]
     ep = caps[str(n)]
-    video = f"{PAGES}/videos/ingilizce_kalip_{n:02d}_{ep['slug']}.mp4"
+    video = f"{PAGES}/" + ep.get("video", f"videos/ingilizce_kalip_{n:02d}_{ep['slug']}.mp4")
     cover = f"{PAGES}/covers/kapak_{n:02d}_{ep['slug']}.jpg"
     for u in (video, cover):
         rel = u[len(PAGES) + 1:]
