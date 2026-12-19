@@ -1,5 +1,5 @@
 {
-  "next": 7,
+  "next": 8,
   "posted": [
     {
       "episode": 1,
@@ -35,6 +35,13 @@
       "media_id": "18163786819505749",
       "permalink": "https://www.instagram.com/reel/DhFyp71h-L2/",
       "posted_at_tr": "2026-12-18 15:50"
+    },
+    {
+      "episode": 7,
+      "pattern": "It's up to you",
+      "media_id": "18137379286793593",
+      "permalink": "https://www.instagram.com/reel/DhI1_R-omG5/",
+      "posted_at_tr": "2026-12-19 20:17"
     }
   ]
 }
