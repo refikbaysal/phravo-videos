@@ -6,5 +6,21 @@
       "I'd rather",
       "fiil"
     ]
+  },
+  "7": {
+    "alt": "It stays to you.",
+    "v1": "Kelime kelime çeviri olmaz!",
+    "v2": {
+      "pre": "Doğrusu ",
+      "hl": "BAMBAŞKA",
+      "post": ":"
+    },
+    "v2_ses": "Doğrusu bambaşka:",
+    "anlam_ses": "Kararın karşındakine kaldığını söylemenin en doğal yolu.",
+    "yapi": [
+      "It's up to",
+      "kişi"
+    ],
+    "vurgu": "It's up to"
   }
 }

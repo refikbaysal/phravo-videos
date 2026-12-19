@@ -110,8 +110,8 @@
   <section class="scene" id="s2">
     <p class="muted" id="most">Çoğu kişi böyle der:</p>
     <div class="card bad" id="badcard" style="margin-top:60px"><i class="bar"></i><div class="ico">✕</div><div class="en" data-k="alt"></div></div>
-    <p class="sub" id="notwrong" style="margin-top:110px;font-size:76px">Yanlış değil…</p>
-    <p class="sub" id="natural" style="margin-top:36px;font-size:56px;white-space:nowrap">ama daha <span class="hl" id="hl">DOĞAL</span> bir hali var!</p>
+    <p class="sub" id="notwrong" style="margin-top:110px;font-size:76px"></p>
+    <p class="sub" id="natural" style="margin-top:36px;font-size:56px;white-space:nowrap"></p>
   </section>
 
   <!-- 3. Kalıp -->
@@ -172,11 +172,21 @@ const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&g
 function fill() {
   document.querySelectorAll("[data-k]").forEach(el => { el.textContent = EP[el.dataset.k] ?? ""; });
   if (!EP.y0) document.getElementById("formula").remove();
+  // Uzun kalıplar (örn. "It's up to you") büyük başlıkta kelime ortasından bölünmesin: sığana kadar küçült
+  const big = document.getElementById("big");
+  big.style.whiteSpace = "nowrap";
+  const maxW = Math.min(980, big.parentElement.clientWidth || 980);
+  for (let fs = 196; big.scrollWidth > maxW && fs > 90; fs -= 6) big.style.fontSize = fs - 6 + "px";
+  // "Yanlış değil… ama daha DOĞAL bir hali var!" varsayılan; bölüm kendi karar satırlarını verebilir
+  const v2 = EP.v2 || { pre: "ama daha ", hl: "DOĞAL", post: " bir hali var!" };
+  document.getElementById("notwrong").textContent = EP.v1 || "Yanlış değil…";
+  document.getElementById("natural").innerHTML = esc(v2.pre) + `<span class="hl" id="hl">${esc(v2.hl)}</span>` + esc(v2.post);
   EP.examples.forEach(([en, tr], i) => {
     const box = document.querySelector(`#ex${i + 1}`);
-    const idx = en.toLowerCase().indexOf(EP.pattern.toLowerCase());
+    const pat = EP.vurgu || EP.pattern;      // örneklerde vurgulanacak kısım
+    const idx = en.toLowerCase().indexOf(pat.toLowerCase());
     box.querySelector(".en").innerHTML = idx < 0 ? esc(en)
-      : esc(en.slice(0, idx)) + `<span class="pat">${esc(en.slice(idx, idx + EP.pattern.length))}</span>` + esc(en.slice(idx + EP.pattern.length));
+      : esc(en.slice(0, idx)) + `<span class="pat">${esc(en.slice(idx, idx + pat.length))}</span>` + esc(en.slice(idx + pat.length));
     box.querySelector(".tr span").textContent = tr;
   });
 }
@@ -234,7 +244,7 @@ function build() {
   tl.from("#notwrong", { opacity: 0, scale: .7, duration: .5, ease: "back.out(2)" }, c);
   c += say("notwrong", c) + .1;
   tl.from("#natural", { y: 40, opacity: 0, duration: .5 }, c);
-  const hlAt = c + cue("natural", "doğal");
+  const hlAt = c + cue("natural", (EP.v2 && EP.v2.hl) || "doğal");
   c += say("natural", c);
   tl.to("#hl", { "--s": 1, duration: .4, ease: "power2.inOut" }, hlAt)
     .from("#hl", { scale: .6, duration: .6, ease: "elastic.out(1, .5)" }, hlAt);

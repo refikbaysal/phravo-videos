@@ -33,6 +33,9 @@ function episode(no) {
     q1: w.slice(0, cut).join(" "), q2: w.slice(cut).join(" "),
     test: test ? `“${test[1]}”` : "", hook, slug: ep.slug,
     anlamSes: extra.anlam_ses || `Anlamı: ${meaning.replace(/…/g, "")}.`,
+    v1: extra.v1, v2: extra.v2, vurgu: extra.vurgu,
+    v1Ses: extra.v1_ses || extra.v1 || "Yanlış değil...",
+    v2Ses: extra.v2_ses || "ama daha doğal bir hali var!",
   };
 }
 
@@ -43,8 +46,8 @@ function script(ep) {
     ["how", "İngilizce nasıl denir?"],
     ["most", "Çoğu kişi şöyle der:"],
     ["alt", ep.alt],
-    ["notwrong", "Yanlış değil..."],
-    ["natural", "ama daha doğal bir hali var!"],
+    ["notwrong", ep.v1Ses],
+    ["natural", ep.v2Ses],
     ["pattern", `${ep.pattern}!`],
     ["meaning", ep.anlamSes],
     ...(ep.y0 ? [["formula", `Kullanımı: ${ep.y0}, ardından ${ep.y1}.`]] : []),
