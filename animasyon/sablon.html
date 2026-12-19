@@ -180,6 +180,7 @@ function fill() {
   // "Yanlış değil… ama daha DOĞAL bir hali var!" varsayılan; bölüm kendi karar satırlarını verebilir
   const v2 = EP.v2 || { pre: "ama daha ", hl: "DOĞAL", post: " bir hali var!" };
   document.getElementById("notwrong").textContent = EP.v1 || "Yanlış değil…";
+  if (EP.altIkon) document.querySelector("#badcard .ico").textContent = EP.altIkon;   // örn. "?" (yanlış değil ama doğal değil)
   document.getElementById("natural").innerHTML = esc(v2.pre) + `<span class="hl" id="hl">${esc(v2.hl)}</span>` + esc(v2.post);
   EP.examples.forEach(([en, tr], i) => {
     const box = document.querySelector(`#ex${i + 1}`);

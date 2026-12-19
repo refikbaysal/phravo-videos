@@ -22,5 +22,61 @@
       "kişi"
     ],
     "vurgu": "It's up to"
+  },
+  "8": {
+    "alt": "I used to wake up early.",
+    "v1": "Dikkat! Bu “eskiden kalkardım” demek!",
+    "v1_ses": "Dikkat! Bu, eskiden erken kalkardım demek!",
+    "v2": {
+      "pre": "Doğrusu ",
+      "hl": "BU KALIP",
+      "post": ":"
+    },
+    "v2_ses": "Doğrusu bu kalıp:",
+    "anlam_ses": "Bir şeye alışkın olduğunu söylemenin en doğal yolu.",
+    "yapi": [
+      "I'm used to",
+      "isim / fiil-ing"
+    ],
+    "vurgu": "used to",
+    "formul_ses": "Kullanımı: I'm used to, ardından isim ya da fiilin ing'li hali."
+  },
+  "9": {
+    "alt": "What is the meaning of waiting?",
+    "v1": "“Meaning” burada olmaz!",
+    "v1_ses": "Burada meaning kelimesi olmaz!",
+    "v2": {
+      "pre": "Doğru kelime ",
+      "hl": "BAŞKA",
+      "post": ":"
+    },
+    "v2_ses": "Doğru kelime başka:",
+    "anlam_ses": "Bir şeyin boşuna olduğunu söylemenin en doğal yolu.",
+    "yapi": [
+      "What's the point of",
+      "fiil-ing"
+    ],
+    "vurgu": "What's the point of",
+    "pattern_ses": "What's the point of…?",
+    "formul_ses": "Kullanımı: What's the point of, ardından fiilin ing'li hali."
+  },
+  "10": {
+    "alt": "Finally, I stayed at home.",
+    "alt_ikon": "?",
+    "v1": "“Finally” burada tam oturmuyor…",
+    "v1_ses": "Finally, burada tam oturmuyor...",
+    "v2": {
+      "pre": "ama daha ",
+      "hl": "DOĞAL",
+      "post": " bir kalıp var!"
+    },
+    "v2_ses": "ama daha doğal bir kalıp var!",
+    "anlam_ses": "Planlamadığın bir sonuca vardığını söylemenin en doğal yolu.",
+    "yapi": [
+      "I ended up",
+      "fiil-ing"
+    ],
+    "vurgu": "ended up",
+    "formul_ses": "Kullanımı: I ended up, ardından fiilin ing'li hali."
   }
 }
