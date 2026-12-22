@@ -1,0 +1,22 @@
+"""EXR -> isilti + ton esleme + vinyet -> PNG. Kullanim: python3 post.py EXR_KLASORU PNG_KLASORU [genislik]"""
+import os, OpenEXR
+import cv2, sys, glob, numpy as np
+from multiprocessing import Pool
+A, B = sys.argv[1:3]; W = int(sys.argv[3]) if len(sys.argv) > 3 else 0; os.makedirs(B, exist_ok=True)
+def aces(x): return np.clip(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14), 0, 1)
+def oku(p):
+    with OpenEXR.File(p) as e: return next(iter(e.channels().values())).pixels[..., 2::-1].astype(np.float32)
+def go(p):
+    cv2.setNumThreads(1); f = int(os.path.basename(p)[:4]); x = np.nan_to_num(oku(p))
+    h, w = x.shape[:2]; hi = np.minimum(np.maximum(x-.85, 0), 6)
+    bl = sum(cv2.GaussianBlur(hi, (0, 0), w*s)*k for s, k in ((.006, .35), (.02, .30), (.06, .28)))
+    x = x+bl
+    fade = 1. if f < 189 or f > 200 else (max(0, 1-(f-189)/5) if f < 197 else (f-196)/4)
+    x = aces(x*1.05*fade); x = np.where(x <= .0031308, x*12.92, 1.055*np.power(np.maximum(x, 1e-8), 1/2.4)-.055)
+    l = x.mean(-1, keepdims=True); x = l+(x-l)*1.10
+    if W and W != w: x = cv2.resize(x, (W, W*16//9), interpolation=cv2.INTER_LANCZOS4); s = cv2.GaussianBlur(x, (0, 0), 1.2); x = x+(x-s)*.35; h, w = x.shape[:2]
+    yy, xx = np.mgrid[-1:1:h*1j, -1:1:w*1j]; x = x*(1-.24*np.clip((xx**2*.6+yy**2)/1.5, 0, 1)**1.6)[..., None]
+    x = x+np.random.default_rng(f).normal(0, .008, (h, w, 1)); cv2.imwrite(f'{B}/{f:04d}.png', (np.clip(x, 0, 1)*255+.5).astype(np.uint8))
+if __name__ == '__main__':
+    fs = [p for p in sorted(glob.glob(A+'/*.exr')) if not os.path.exists(f"{B}/{os.path.basename(p)[:4]}.png") or W == 0]
+    with Pool(4) as q: q.map(go, fs)
