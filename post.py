@@ -32,6 +32,11 @@ def local_ok(rel):
     import os
     return os.path.isfile(rel) and os.path.getsize(rel) > 0
 
+def first_line(text):
+    """Açıklamanın ilk satırını tırnak, emoji ve boşluk farklarından arındırır (elle paylaşımlarda bunlar değişebiliyor)."""
+    line = (text or "").strip().split("\n")[0].lower()
+    return " ".join("".join(ch if ch.isalnum() else " " for ch in line).split())
+
 def posted_on_instagram(caps):
     """Instagram'daki gönderilerden hangi bölümlerin paylaşıldığını ve bugün Reels paylaşılıp paylaşılmadığını bulur.
     (Kaydın tek doğru kaynağı Instagram'ın kendisi; GitHub'a yazmaya gerek yok.)"""
@@ -39,12 +44,14 @@ def posted_on_instagram(caps):
     done, today_reel = set(), None
     today = datetime.now(TR).date()
     for m in data:
-        cap = m.get("caption") or ""
+        if m.get("media_type") != "VIDEO":   # kaydırmalı gönderiler aynı soruyla başlar; Reels sayılmaz
+            continue
+        cap = first_line(m.get("caption"))
         for k, ep in caps.items():
-            if ep["caption"].split("\n")[0] in cap:
+            if cap.startswith(first_line(ep["caption"])):
                 done.add(int(k))
                 ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(TR)
-                if m.get("media_type") == "VIDEO" and ts.date() == today:
+                if ts.date() == today:
                     today_reel = (int(k), m.get("permalink"))
     return done, today_reel
 
