@@ -568,7 +568,7 @@ def apply(f, d):
         fw = np.array(d['fishp'])+np.array([0, -3.2, 5.1]); tilt = st+np.array([0, .02, .17])
         settube(stalk, bez([tilt, tilt+np.array([1.0, .3, 2.2]), fw+np.array([5.0, -3.0, 4.6]), fw], 40), np.linspace(.022, .26, 40)); m_in.node_tree.nodes['G'].outputs[0].default_value = d['inG']; mw.energy = d['mw_e']
 
-if __name__ == '__main__':
+def calistir(pose):
     out, fr = sys.argv[1], sys.argv[2]; W = int(sys.argv[3]) if len(sys.argv) > 3 else 360; sm_ = int(sys.argv[4]) if len(sys.argv) > 4 else 16
     os.makedirs(out, exist_ok=True); fs = []
     for p in fr.split(','):
@@ -582,3 +582,5 @@ if __name__ == '__main__':
         p = os.path.join(out, f'{f:04d}.exr')
         if os.path.exists(p): continue
         t = time.time(); pose(f); r.filepath = p; bpy.ops.render.render(write_still=True); print('KARE', f, round(time.time()-t, 1), flush=True)
+
+if __name__ == '__main__': calistir(pose)

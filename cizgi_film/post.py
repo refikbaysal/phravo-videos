@@ -2,7 +2,7 @@
 import os, OpenEXR
 import cv2, sys, glob, numpy as np
 from multiprocessing import Pool
-A, B = sys.argv[1:3]; W = int(sys.argv[3]) if len(sys.argv) > 3 else 0; os.makedirs(B, exist_ok=True)
+A, B = sys.argv[1:3]; W = int(sys.argv[3]) if len(sys.argv) > 3 else 0; FILM = sys.argv[4] if len(sys.argv) > 4 else 'yem'; os.makedirs(B, exist_ok=True)
 def aces(x): return np.clip(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14), 0, 1)
 def oku(p):
     with OpenEXR.File(p) as e: return next(iter(e.channels().values())).pixels[..., 2::-1].astype(np.float32)
@@ -12,6 +12,7 @@ def go(p):
     bl = sum(cv2.GaussianBlur(hi, (0, 0), w*s)*k for s, k in ((.006, .35), (.02, .30), (.06, .28)))
     x = x+bl
     fade = 1. if f < 189 or f > 200 else (max(0, 1-(f-189)/5) if f < 197 else (f-196)/4)
+    if FILM == 'hapsu': fade = min(1., f/6, max(0, (476-f)/3))
     x = aces(x*1.05*fade); x = np.where(x <= .0031308, x*12.92, 1.055*np.power(np.maximum(x, 1e-8), 1/2.4)-.055)
     l = x.mean(-1, keepdims=True); x = l+(x-l)*1.10
     if W and W != w: x = cv2.resize(x, (W, W*16//9), interpolation=cv2.INTER_LANCZOS4); s = cv2.GaussianBlur(x, (0, 0), 1.2); x = x+(x-s)*.35; h, w = x.shape[:2]
