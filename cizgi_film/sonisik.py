@@ -227,7 +227,7 @@ def pose(f):
         sw = sn(g*.75)*k_((42, 0), (48, 1)); fl = 1-.65*bl(72, 2)-.8*bl(78, 2.5); ml = .85*fl
         up = k_((74, 0), (82, 1))
         W, H = robot(f, at=(x, -.75), yaw=.95*walk+.30*(1-walk), h=.24+.022*abs(sn(ph))*walk-.05*k_((40, 0), (48, 1), (74, 1), (80, 0)), lean=.08*walk+.30*k_((40, 0), (48, 1), (74, 1), (80, 0)), roll=.06*st*walk, hr=.10*sn(ph)*walk+.10*sw*(1-up), hp=-.05+.12*k_((40, 0), (48, 1))*(1-up), hy=-.75*walk*k_((14, 0), (22, 1), (34, 1), (40, 0))-.2*(1-walk)*up,
-                     fL=(-.10, -.11*st*walk, .07*max(0, cs(ph))*walk), fR=(.10, .11*st*walk, .07*max(0, -cs(ph))*walk), L=(-.34, -.10+.10*st*walk, .04), R=(.30+.13*sw, -.30, .08-.24*k_((40, 0), (48, 1), (74, 1), (80, 0))), eye='a' if f < 73 else 'o', es=(1.05, 1.15), mc=1. if f < 73 else .0, mw=1. if f < 73 else .5)
+                     fL=(-.10, -.11*st*walk, .07*max(0, cs(ph))*walk), fR=(.10, .11*st*walk, .07*max(0, -cs(ph))*walk), L=(-.34, -.10+.10*st*walk, .04), R=(.30+.13*sw, -.30, .08-.13*k_((40, 0), (48, 1), (74, 1), (80, 0))), eye='a' if f < 73 else 'o', es=(1.05, 1.15), mc=1. if f < 73 else .0, mw=1. if f < 73 else .5)
         clothp = H[1]; u = g/83; camera((-.5+.4*u, -10.2+1.3*u, 4.3-.1*u), (-.15, 0, 3.05+.15*u), 34, 9.5-1.2*u, 1.6)
     elif sh == 2:     # titreyen isik, karanlik
         off = f >= 121; fl = 1. if f < 96 else (.25 if f in (97, 98, 104, 105, 106, 112, 113, 116) else (.8 if f < 121 else 0.)); ml = .85*fl
@@ -305,7 +305,7 @@ def pose(f):
     show([q for q in tree(heart) if q.type != 'EMPTY'], True); show(BST, starOn); sL_.hide_render = not starOn; setglow(m_star, 5.)
     if starOn: sL_.location = bstar.matrix_basis @ Vector((0, -.22, 0)); sL_.data.energy = 3.4
     cloth.hide_render = clothp is None
-    if clothp is not None: cloth.location = clothp+Vector((0, -.04, -.05)); cloth.rotation_euler = (0, 0, f*.1)
+    if clothp is not None: cloth.location = clothp+Vector((.01, -.075, -.015)); cloth.rotation_euler = (0, 0, f*.1)
     show(MOON, True); show([cord, cap_], sh in (7, 10)); show(ROOM, False); show(ROOM if sh in (7, 10) else (BG_ if sh > 7 else BG0), True); plug.hide_render = sh > 6; show(CAT, catv and True)
     if catv:     # gface'in gizlediklerini koru
         lv = G[lid[1]].rotation_euler[0]; show([G[h] for h in hls], lv < -.12); show(LASH.values(), lv > .70)
