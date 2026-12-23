@@ -3,6 +3,7 @@
 const { chromium } = require("playwright");
 const { spawn, execFileSync } = require("child_process");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const ses = require("./ses");
 
@@ -29,7 +30,7 @@ function episode(no) {
   if (!extra.alt) throw new Error(`ekstra.json içinde ${no}. bölüm için "alt" (yaygın ama daha az doğal kullanım) yok`);
   const [y0, y1] = extra.yapi || [];
   return {
-    no: Number(no), pattern: ep.pattern, meaning, examples, alt: extra.alt, y0, y1,
+    no: Number(no), pattern: ep.pattern, meaning: extra.anlam || meaning, examples, alt: extra.alt, y0, y1,
     q1: w.slice(0, cut).join(" "), q2: w.slice(cut).join(" "),
     test: test ? `“${test[1]}”` : "", hook, slug: ep.slug,
     anlamSes: extra.anlam_ses || `Anlamı: ${meaning.replace(/…/g, "")}.`,
@@ -42,7 +43,7 @@ function episode(no) {
 // Seslendirme metni: sahne sırasıyla [anahtar, metin]
 function script(ep) {
   return [
-    ["hook", `“${ep.hook}.”`],
+    ["hook", `“${ep.hook}${ep.hook.endsWith("!") ? "" : "."}”`],
     ["how", "İngilizce nasıl denir?"],
     ["most", "Çoğu kişi şöyle der:"],
     ["alt", ep.alt],
@@ -104,30 +105,54 @@ if (require.main === module) (async () => {
   let music = null;
   if (!silent) { const v = await voice(ep); ep.lines = v.lines; ep.sfx = v.sfx; music = v.music; }
 
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  await page.addInitScript(e => { window.EPISODE = e; window.RENDER = true; }, ep);
-  await page.goto("file://" + path.join(__dirname, "sablon.html"));
-  await page.evaluate(() => window.ready);
-  const dur = await page.evaluate(() => window.DURATION);
-  const events = await page.evaluate(() => window.AUDIO);
+  const browsers = [];
+  const open = async () => {
+    const b = await chromium.launch(); browsers.push(b);
+    const page = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+    await page.addInitScript(e => { window.EPISODE = e; window.RENDER = true; }, ep);
+    await page.goto("file://" + path.join(__dirname, "sablon.html"));
+    await page.evaluate(() => window.ready);
+    return page;
+  };
+  const first = await open();
+  const dur = await first.evaluate(() => window.DURATION);
+  const events = await first.evaluate(() => window.AUDIO);
   const frames = Math.ceil(dur * FPS);
   console.log(`${no}. bölüm "${ep.pattern}": ${dur.toFixed(1)} sn, ${frames} kare, ${events.length} ses olayı`);
+  const at = process.argv.find(a => a.startsWith("--kare="));   // önizleme: --kare=2,8,15 (saniye)
+  if (at) {
+    for (let i = 0, S = at.slice(7).split(",").map(Number); i < frames; i++) {
+      await first.evaluate(t => { window.tl.seek(t, false); }, i / FPS);
+      if (S.some(x => Math.round(x * FPS) === i)) await first.screenshot({ path: `${out}.${String(i).padStart(5, "0")}.jpg`, type: "jpeg", quality: 85 });
+    }
+    return browsers[0].close();
+  }
 
   const raw = silent ? out : out.replace(/\.mp4$/, ".video.mp4");
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium", "-movflags", "+faststart", raw],
     { stdio: ["pipe", "inherit", "inherit"] });
 
-  for (let i = 0; i < frames; i++) {
-    await page.evaluate(t => { window.tl.seek(t, false); }, i / FPS);
-    const buf = await page.screenshot({ type: "jpeg", quality: 95 });
-    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once("drain", r));
-    if (i % 60 === 0) process.stdout.write(`\rkayıt ${Math.round(i / frames * 100)}%`);
-  }
+  // Kareler birkaç tarayıcıda paralel çekilir. Her işçi kendi aralığından önceki kareleri
+  // (ekran görüntüsü almadan) sırayla geçer; böylece GSAP başlangıç değerleri sıralı kayıtla aynı olur.
+  const N = Math.max(1, Math.min(4, os.cpus().length));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "phravo-")), name = i => path.join(dir, `${i}.jpg`);
+  const pages = [first, ...await Promise.all(Array.from({ length: N - 1 }, open))];
+  let done = 0;
+  await Promise.all(pages.map(async (page, w) => {
+    const a = Math.floor(frames * w / N), b = Math.floor(frames * (w + 1) / N);
+    await page.evaluate(([a, fps]) => { for (let i = 0; i < a; i++) window.tl.seek(i / fps, false); }, [a, FPS]);
+    for (let i = a; i < b; i++) {
+      await page.evaluate(t => { window.tl.seek(t, false); }, i / FPS);
+      await page.screenshot({ path: name(i), type: "jpeg", quality: 95 });
+      if (++done % 60 === 0) process.stdout.write(`\rkayıt ${Math.round(done / frames * 100)}%`);
+    }
+  }));
+  for (let i = 0; i < frames; i++) if (!ff.stdin.write(fs.readFileSync(name(i)))) await new Promise(r => ff.stdin.once("drain", r));
   ff.stdin.end();
   await new Promise((res, rej) => ff.on("close", c => c ? rej(new Error("ffmpeg " + c)) : res()));
-  await browser.close();
+  await Promise.all(browsers.map(b => b.close()));
+  fs.rmSync(dir, { recursive: true });
 
   if (!silent) {
     process.stdout.write("\rses miksajı...      ");

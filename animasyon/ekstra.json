@@ -78,5 +78,24 @@
     ],
     "vurgu": "ended up",
     "formul_ses": "Kullanımı: I ended up, ardından fiilin ing'li hali."
+  },
+  "11": {
+    "alt": "Don't forget to lock the door.",
+    "alt_ikon": "?",
+    "v1": "Yanlış değil ama hep aynı kalıp!",
+    "v1_ses": "Yanlış değil, ama hep aynı kalıp!",
+    "v2": {
+      "pre": "Bir de ",
+      "hl": "BUNU",
+      "post": " dene:"
+    },
+    "v2_ses": "Bir de bunu dene:",
+    "anlam_ses": "Birine bir şeyi hatırlatmanın çok doğal bir yolu.",
+    "yapi": [
+      "Make sure to",
+      "fiil"
+    ],
+    "vurgu": "Make sure to",
+    "anlam": "…yı unutma!"
   }
 }
