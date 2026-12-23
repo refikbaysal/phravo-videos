@@ -14,7 +14,7 @@ def go(p):
     fade = 1. if f < 189 or f > 200 else (max(0, 1-(f-189)/5) if f < 197 else (f-196)/4)
     if FILM == 'hapsu': fade = min(1., f/6, max(0, (476-f)/3))
     if FILM == 'sonisik': fade = min(1., f/10, max(0, (799-f)/14))
-    if FILM == 'kahvalti': fade = min(1., f/6) if f < 609 else 0.
+    if FILM == 'kahvalti': fade = .55 if f <= 76 else 1. if f < 609 else 0.   # acilis plani sabit, kisik pozlama
     x = aces(x*1.05*fade); x = np.where(x <= .0031308, x*12.92, 1.055*np.power(np.maximum(x, 1e-8), 1/2.4)-.055)
     l = x.mean(-1, keepdims=True); x = l+(x-l)*1.10
     if W and W != w: x = cv2.resize(x, (W, W*16//9), interpolation=cv2.INTER_LANCZOS4); s = cv2.GaussianBlur(x, (0, 0), 1.2); x = x+(x-s)*.35; h, w = x.shape[:2]
