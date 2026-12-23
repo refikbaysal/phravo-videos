@@ -4,7 +4,7 @@ os.environ.setdefault("HF_KEY", "proxy-injected")
 import higgsfield_client as hc
 from higgsfield_client.http.client import SyncClient
 C = SyncClient()
-CACHE = "/tmp/claude-0/s/692782851177/scratchpad/hf_uploads.json"
+CACHE = "/tmp/claude-0/s/748871960340/scratchpad/hf_uploads.json"
 
 def up(path):
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
