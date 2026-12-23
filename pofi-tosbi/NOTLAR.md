@@ -111,3 +111,11 @@ Senaryo: Claude Docs "Pofi ve Tosbi 2. Bölüm: Her Yer Köpük Oldu!". Çıktı
 - Köpük şarkısı tek parça üretildi (`kopuk_sarkisi`), `SARKI_PARCA` ile c43–c47'ye kesilir (`bolum02/muzik/kopuk_1..5.mp3`), sözler STT zamanlarıyla `SARKI_SOZ`'de. Orta nakaratta "Banyo zamanı" söylenmedi, altyazı söylenene göre.
 - `kurgu.py` bölüm modülünden `SIRA`, `MUZIK`, `SATIR_DOSYASI`, `ALTYAZISIZ`, `SARKILAR` okur.
 - Tam bölüm 100 MB'ı geçerse GitHub kabul etmez: `bolum02` videosu iki geçişli kodlamayla (`-preset slow -tune animation -b:v 1550k`, ses 160k) 95 MB'a indirildi; görüntü farkı yok.
+
+## 3D Shorts: kodla 3D (Blender bpy) — "Tosbi Saklanıyor" (23 Aralık 2026)
+Higgsfield/Kling yerine her şey kodla 3D: `animasyon3d/`.
+- Kurulum: `python3.11 -m venv /opt/b3d && /opt/b3d/bin/pip install bpy==4.5.0 numpy`; Eevee için `apt-get install libegl1 libgl1-mesa-dri libegl-mesa0`.
+- `animasyon3d/sahne3d.py`: malzemeler (tüy hissi: sheen + kabartma), elipsoitlerden Pofi ve Tosbi kuklaları (pivotlar: kok/govde/bas/kol/bacak/kuyruk, göz kırpma = göz pivotunun z ölçeği, bebek = bakış), saklanmış kabuk, bahçe, ışık, dikey kamera.
+- `animasyon3d/saklambac.py`: zaman çizelgesi, poz fonksiyonları, kamera. `kare 12.6,15.5 40` önizleme, `tum` bütün kareler (`shorts3d/saklambac/kareler/`, gitte yok).
+- Ayar: Eevee, 8 örnek, ışın izleme kapalı, %67 (720x1280) → ~7 sn/kare; ffmpeg lanczos ile 1080x1920. İki süreç paralel daha yavaş.
+- `animasyon3d/kurgu_saklambac.py`: replikler (`araclar/ses_saklambac.py`), efektler/müzik (ElevenLabs), ASS altyazı + başlık, -14 LUFS.
