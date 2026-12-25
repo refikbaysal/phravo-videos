@@ -176,7 +176,11 @@ function fill() {
   const big = document.getElementById("big");
   big.style.whiteSpace = "nowrap";
   const maxW = Math.min(980, big.parentElement.clientWidth || 980);
+  big.style.letterSpacing = "-.0255em";   // küçülen başlıkta harf aralığı da orantılı kalsın
   for (let fs = 196; big.scrollWidth > maxW && fs > 90; fs -= 6) big.style.fontSize = fs - 6 + "px";
+  // Formül tek satıra sığsın
+  const fm = document.getElementById("formula");
+  if (fm) { fm.style.whiteSpace = "nowrap"; for (let fs = 52; fm.scrollWidth > Math.min(960, fm.parentElement.clientWidth) && fs > 34; fs -= 2) fm.style.fontSize = fs - 2 + "px"; }
   // "Yanlış değil… ama daha DOĞAL bir hali var!" varsayılan; bölüm kendi karar satırlarını verebilir
   const v2 = EP.v2 || { pre: "ama daha ", hl: "DOĞAL", post: " bir hali var!" };
   document.getElementById("notwrong").textContent = EP.v1 || "Yanlış değil…";

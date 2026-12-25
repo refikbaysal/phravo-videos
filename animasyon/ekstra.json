@@ -97,5 +97,24 @@
     ],
     "vurgu": "Make sure to",
     "anlam": "…yı unutma!"
+  },
+  "12": {
+    "alt": "I'm looking forward to see you.",
+    "v1": "“to see” değil!",
+    "v1_ses": "Dikkat! To see değil!",
+    "v2": {
+      "pre": "Doğrusu biraz ",
+      "hl": "FARKLI",
+      "post": ":"
+    },
+    "v2_ses": "Doğrusu biraz farklı:",
+    "anlam_ses": "Bir şeyi heyecanla beklediğini söylemenin en doğal yolu.",
+    "yapi": [
+      "looking forward to",
+      "isim / fiil-ing"
+    ],
+    "vurgu": "looking forward to",
+    "formul_ses": "Kullanımı: I'm looking forward to, ardından isim ya da fiilin ing'li hali.",
+    "bol": 2
   }
 }

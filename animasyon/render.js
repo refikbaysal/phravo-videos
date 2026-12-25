@@ -21,7 +21,7 @@ function episode(no) {
   const lines = ep.caption.split("\n");
 
   const hook = (lines[0].match(/“(.+?)”/) || [])[1] || ep.pattern;
-  const w = hook.split(" "), cut = Math.ceil(w.length / 2);
+  const w = hook.split(" "), cut = extra.bol || Math.ceil(w.length / 2);   // bol: başlığın kaçıncı kelimeden sonra renk değiştireceği
   const meaning = (lines.find(l => l.startsWith("✅")) || "").split("= ").slice(1).join("= ").trim();
   const examples = lines.filter(l => l.startsWith("🗣️"))
     .map(l => l.replace("🗣️", "").split("→").map(s => s.trim())).slice(0, 2);
