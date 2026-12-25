@@ -87,7 +87,7 @@ class Sock:
         i = IF; M = Matrix((X[i], Nn[i], T[i])).transposed(); s.f.location = C[i]; s.f.rotation_quaternion = M.to_quaternion(); fs = (1-.45*sq)*st**-.15; s.f.scale = (fs, fs, fs*(1+.6*sq))
         for k in (-1, 1):
             s.eye[k].rotation_euler = (-gz*.6, 0, gx*.6); u = lid; s.lid[k].rotation_euler = (-1.12+u*2, k*.1*(1-u), 0); s.lidb[k].rotation_euler = (pi+1.2-.62*u, 0, 0)
-            t = np.linspace(-1, 1, 9); x = k*.128+t*.072; z = .200+.055*bh+.014*(1-t*t)-k*t*.036*brow; settube(s.brow[k], np.c_[x, -np.sqrt(np.maximum(.262**2-x*x, .004))-.012, z], .016*(1-.4*t*t))
+            t = np.linspace(-1, 1, 9); x = k*.128+t*.072; z = .200+.055*bh+.014*(1-t*t)-k*t*.036*brow; settube(s.brow[k], np.c_[x, -np.sqrt(np.maximum((.262+.026*sst(.165, .215, z))**2-x*x, .004))-.012, z], .016*(1-.4*t*t))
         n_ = s.em.node_tree.nodes; n_['pupil'].outputs[0].default_value = pup; n_['iris'].outputs[0].default_value = .74; show(s.hl, lid < .5)
         t = np.linspace(-1, 1, 15); x = t*.075*mw; settube(s.sm, np.c_[x, -np.sqrt(.276**2-x*x)-.002, -.118-.034*mc*(1-t*t)+.012*mc], .0145); s.sm.hide_render = bool(mo > .04); show([s.to], mo > .04); show([s.mg], mo > .04 and mc > 0); show([s.mo], mo > .04 and mc <= 0)
         a = np.linspace(-1.05, 1.05, 13)

@@ -106,5 +106,5 @@ c_ = kes(load('cig'), 16/24, .005, .01); add(c_, T(605), 1.5, 0, .1); add(kes(a_
 ir = rng.normal(0, 1, (N, 2))*np.exp(-np.arange(N)/SR*3.6)[:, None]; ir[:int(.012*SR)] = 0; ir /= np.sqrt((ir**2).sum(0))
 mix += np.fft.irfft(np.fft.rfft(wet, axis=0)*np.fft.rfft(ir, axis=0), N, axis=0)*.9
 n_ = int(.02*SR); mix[:n_] *= np.linspace(0, 1, n_)[:, None]; q_ = int(.02*SR); mix[-q_:] *= np.linspace(1, 0, q_)[:, None]
-mix = np.tanh(mix*1.25)/np.tanh(1.25); mix *= .79/np.abs(mix).max()
+mix = np.tanh(mix*1.25)/np.tanh(1.25); mix *= .64/np.abs(mix).max()
 with wave.open(sys.argv[1], 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype('<i2').tobytes())
