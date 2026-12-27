@@ -37,7 +37,7 @@ def wait_ready(cid, label):
 def main():
     num = sys.argv[1]
     folder = f"carousel/{num}"
-    slides = sorted(glob.glob(f"{folder}/*.jpg"))
+    slides = sorted(glob.glob(f"{folder}/*.jpg") + glob.glob(f"{folder}/*.mp4"))   # görsel ve video karışık olabilir
     if not 2 <= len(slides) <= 20:
         raise RuntimeError(f"{folder}: 2–20 arası slayt olmalı, {len(slides)} bulundu")
     caption = open(f"{folder}/caption.txt").read().strip()
@@ -49,7 +49,9 @@ def main():
             return
     children = []
     for p in slides:
-        c = call("POST", f"{IG_USER}/media", {"image_url": f"{RAW}/{p}", "is_carousel_item": "true"})
+        c = call("POST", f"{IG_USER}/media", {
+            **({"media_type": "VIDEO", "video_url": f"{RAW}/{p}"} if p.endswith(".mp4") else {"image_url": f"{RAW}/{p}"}),
+            "is_carousel_item": "true"})
         wait_ready(c["id"], os.path.basename(p))
         children.append(c["id"])
     parent = call("POST", f"{IG_USER}/media", {"media_type": "CAROUSEL", "children": ",".join(children),
