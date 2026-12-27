@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beş kısa çizgi film</title>
+<meta name="claude:search" content="Beş kısa 3B çizgi filmin izlenip indirilebildiği video galerisi: Yem, Hapşu, Son Işık, Kahvaltı ve Tek Çorap. Her film kendi renginde bir bölümde, dikey oynatıcı ve MP4 indirme düğmesiyle durur. Üstte filmlerden beş büyük kare vardır. Film sayfası, sinema programı, animasyon portfolyosu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ff7a2a;color:#2a0f05;font:500 17px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+header{padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(16px,2vw,28px);display:flex;flex-wrap:wrap;gap:4px 40px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+header p{margin:0;max-width:40ch}
+nav{display:flex;height:min(62vh,620px);min-height:340px}
+nav a{flex:1;position:relative;overflow:hidden;color:#fff;text-decoration:none;transition:flex-grow .35s}
+nav img{width:100%;height:100%;object-fit:cover;display:block}
+nav span{position:absolute;inset:auto 0 0;padding:56px 6px 12px;text-align:center;font-weight:800;font-size:clamp(13px,2.3vw,26px);line-height:1.05;background:linear-gradient(#0000,#000b)}
+@media(hover:hover){nav a:hover,nav a:focus-visible{flex-grow:1.7}}
+section{background:var(--z);color:var(--y);padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.ic{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+section:nth-of-type(even) .ic{grid-template-columns:minmax(0,1fr) minmax(0,380px)}
+section:nth-of-type(even) video{order:2}
+video{width:100%;aspect-ratio:9/16;display:block;background:#000;border-radius:22px;object-fit:cover}
+h2{margin:0 0 10px;font-size:clamp(38px,6vw,52px);line-height:1.05;font-weight:800}
+section p{margin:0;max-width:44ch;font-size:18px}
+.bilgi{margin:18px 0 22px;font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 24px;border-radius:26px;background:var(--y);color:var(--z);font-weight:700;font-size:18px;text-decoration:none}
+.btn svg{flex:none}
+.btn[aria-busy=true]{opacity:.75}
+.cubuk{height:8px;border-radius:4px;margin-top:16px;max-width:300px;overflow:hidden;background:color-mix(in srgb,var(--y) 25%,transparent)}
+.cubuk i{display:block;height:100%;width:0;background:var(--y)}
+.durum{min-height:26px;margin-top:8px;font-size:16px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:640px){.ic,section:nth-of-type(even) .ic{grid-template-columns:minmax(0,1fr);gap:20px}section:nth-of-type(even) video{order:0}video{max-width:400px;margin:auto}nav{height:46vh}nav span{padding:40px 2px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>Beş kısa çizgi film</h1><p>Hepsi 3 boyutlu, sesli ve dikey. Bir kareye dokun, filmine git.</p></header>
+<nav aria-label="Filmler" id="serit"></nav>
+<main id="filmler"></main>
+<script>
+{
+const F=[
+ {id:'yem',ad:'Yem',sn:10,b:16530767,z:'#3a1a8c',y:'#fff',m:'Minik gezegeninde oturan astronot kedi, oltasına yıldız takıp balık bekler. Bir şey oltaya gelir, ama kim kimi avlıyor?'},
+ {id:'hapsu',ad:'Hapşu',sn:20,b:29699131,z:'#a8145f',y:'#fff',m:'Yem’in devamı. Kocaman dişli bir balığın içinde kalan kedi, elindeki tüyle dışarı çıkmanın bir yolunu arar.'},
+ {id:'son_isik',ad:'Son ışık',sn:33,b:32112246,z:'#0c1650',y:'#ffe9b0',m:'Ay’ın ampulüne bakan küçük robotun işi, ışığı hiç söndürmemektir. Bir gece ampul patlar ve yedeği yoktur.'},
+ {id:'kahvalti',ad:'Kahvaltı',sn:25.5,b:29828230,z:'#ffce3d',y:'#3b1604',m:'Kartonunda uyanan yumurta, aşçı kedinin tavayı ısıttığını görür ve tezgâh boyunca kaçmaya başlar.'},
+ {id:'tek_corap',ad:'Tek çorap',sn:26,b:32135127,z:'#7fd6f2',y:'#06283a',m:'Birbirinden ayrılmayan bir çift çorap çamaşır makinesine atlar. Yıkama bitince geriye yalnızca biri kalır.'}
+];
+const $=i=>document.getElementById(i),mb=b=>(b/1e6).toFixed(0)+' MB',tr=n=>String(n).replace('.',',');
+$('serit').innerHTML=F.map(f=>`<a href="#${f.id.replace('_','-')}"><img src="afis/${f.id}.jpg" alt=""><span>${f.ad}</span></a>`).join('');
+$('filmler').innerHTML=F.map(f=>`<section id="${f.id.replace('_','-')}" style="--z:${f.z};--y:${f.y}"><div class="ic">
+<video controls playsinline preload="none" controlslist="nodownload" poster="afis/${f.id}.jpg" aria-label="${f.ad}"><source src="izle/${f.id}.mp4" type="video/mp4"><source src="${f.id}.mp4" type="video/mp4"></video>
+<div><h2>${f.ad}</h2><p>${f.m}</p><p class="bilgi">${tr(f.sn)} saniye, 1080 × 1920</p>
+<a class="btn" id="indir-${f.id}" href="${f.id}.mp4" download="${f.id}.mp4"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5.5 8 10 12.5 14.5 8M3 17.5h14"/></svg><span>İndir (${mb(f.b)})</span></a>
+<div class="cubuk" hidden><i></i></div><p class="durum" role="status"></p></div></div></section>`).join('');
+const V=[...document.querySelectorAll('video')];
+V.forEach(v=>v.addEventListener('play',()=>V.forEach(o=>o!==v&&o.pause())));
+const NEDEN={declined:'İndirme iptal edildi. Düğmeye yeniden basabilirsin.',rate_limited:'Açık bir indirme onayı var. Birazdan yeniden dene.',host_unavailable:'Bu uygulama dosya kaydedemiyor. Sayfayı tarayıcıda aç.'};
+const hazir={};
+for(const f of F){
+ const a=$('indir-'+f.id),kutu=a.parentElement,cb=kutu.querySelector('.cubuk'),d=kutu.querySelector('.durum');
+ a.addEventListener('click',async e=>{
+  if(!window.claude?.use)return;            // sayfa bilgisayardan acildiysa tarayici indirir
+  e.preventDefault(); if(a.ariaBusy==='true')return;
+  a.ariaBusy='true';
+  try{
+   if(!hazir[f.id]){
+    cb.hidden=false;d.textContent='Hazırlanıyor';
+    const r=await fetch('indir/'+f.id+'.mp4');if(!r.ok)throw Error('ağ');
+    const ok=r.body.getReader(),p=[];let n=0;
+    for(;;){const{done,value}=await ok.read();if(done)break;p.push(value);n+=value.length;cb.firstChild.style.width=Math.min(100,n/f.b*100)+'%';d.textContent=(n/1e6).toFixed(0)+' / '+mb(f.b)}
+    hazir[f.id]=new Blob(p,{type:'video/mp4'});
+   }
+   d.textContent='Kaydetme onayı bekleniyor';
+   const s=await claude.use('downloads');
+   if(!s)throw Object.assign(Error(),{code:'unavailable'});
+   await s.save({filename:f.id+'.mp4',data:hazir[f.id]});
+   d.textContent='Kaydedildi.';
+  }catch(x){d.textContent=NEDEN[x.code]||(x.code?'Bu görünümde indirme kapalı. Sayfayı claude.ai üzerinde kendi hesabınla aç.':'Dosya alınamadı. Bağlantını kontrol edip yeniden dene.')}
+  cb.hidden=true;a.ariaBusy='false';
+ });
+}
+}
+</script>
+</body>
+</html>
