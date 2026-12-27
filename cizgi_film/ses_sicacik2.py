@@ -45,11 +45,6 @@ def bizir(t0, d, g, p=0): add(kes(np.tile(load('titreme'), 4), d, .05, .15), t0,
 def ortam(n, f0, f1, g): x = load(n); d = (f1-f0)/24; x = np.tile(x, int(d*SR/len(x))+1); add(kes(x, d, .06, .06), T(f0), g, 0, .05)
 EZ = [67, 72, 74, 76, 0, 74, 72, 69, 67]      # serinin ana ezgisi: sol-do-re-mi
 ortam('ruzgar', 1, 300, .16); ortam('ates', 49, 101, .30); ortam('ruzgar', 363, 689, .20)
-# 1) dev harfler, "2" iner
-mel([79, 84, 86, 88], T(1), .17, .30, box, .2, .5); [add(zil(), T(1)+k*.17, .10, .3, .3) for k in range(4)]; add(sweep(1900, 260, .62), T(5), .16, 0, .3)
-add(gum(1.4), T(20), 1.1, 0, .2); add(load('gumbur'), T(20), .55, 0, .2); [add(piano(m, 1.8), T(20), .22, (m-62)/20, .5) for m in (48, 55, 60, 64, 67, 72)]; add(zil(4200, .6), T(20), .30, .2, .5)
-for k in range(7): add(pat(230+45*k, .08), T(24)+k*.035, .30, -.5+.16*k)
-civ(T(22), .55, .85); add(sweep(500, 1300, .22), T(21), .14); mel([79, 76, 79, 84], T(33), .15, .26, box, .1, .4); civ(T(43), .45, 1.1)
 # 2) kaldigimiz yer: titreme, ayi atese yurur
 for k in range(6): bizir(T(49)+k*.05, 18/24, .20, -.1+.16*k)
 add(kes(load('ayi'), 1.0, .03, .1), T(50), .55, .3, .2)
@@ -104,4 +99,5 @@ ir = rng.normal(0, 1, (N, 2))*np.exp(-np.arange(N)/SR*3.6)[:, None]; ir[:int(.01
 mix += np.fft.irfft(np.fft.rfft(wet, axis=0)*np.fft.rfft(ir, axis=0), N, axis=0)*.9
 n_ = int(.02*SR); mix[:n_] *= np.linspace(0, 1, n_)[:, None]; q_ = int(.02*SR); mix[-q_:] *= np.linspace(1, 0, q_)[:, None]
 mix = np.tanh(mix*1.05); X_ = np.fft.rfft(mix, axis=0); q_ = np.fft.rfftfreq(N, 1/SR); X_ *= (1/(1+(q_/15500)**12))[:, None]; mix = np.fft.irfft(X_, N, axis=0); mix *= .67/np.abs(mix).max()      # tepe payi: AAC tasmasin
+mix = mix[2*SR:]; mix[:n_] *= np.linspace(0, 1, n_)[:, None]      # yazili acilis kesildi: film 49. kareden baslar
 with wave.open(sys.argv[1], 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype('<i2').tobytes())
