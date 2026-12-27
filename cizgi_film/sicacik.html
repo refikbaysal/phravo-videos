@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sıcacık çizgi filmi</title>
-<meta name="claude:search" content="Karda geçen 3B çizgi film serisi Sıcacık’ın üç bölümünün izlenip indirildiği sayfa. Üstte üç büyük kare, altında her bölüm kendi renginde bir bölümde dikey oynatıcı ve MP4 indirme düğmesiyle durur. Bir bölüm bitince sıradaki kendiliğinden başlar. Dizi sayfası, bölüm listesi, animasyon serisi.">
+<meta name="claude:search" content="Karda geçen 3B çizgi film serisi Sıcacık’ın dört bölümünün izlenip indirildiği sayfa. Üstte dört büyük kare, altında her bölüm kendi renginde bir bölümde dikey oynatıcı ve MP4 indirme düğmesiyle durur. Bir bölüm bitince sıradaki kendiliğinden başlar. Dizi sayfası, bölüm listesi, animasyon serisi.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light}
@@ -47,7 +47,8 @@ section p{margin:0;max-width:44ch;font-size:18px}
 const F=[
  {id:'sicacik',ad:'1. Ateş',sn:28,b:31862708,z:'#0f5a45',y:'#fff',m:'Karlı bir gecede kardan adamın burnuna donmak üzere olan minik bir kuş konar. Onu ısıtacak tek şey ateştir, ama kardan adam da kardandır.'},
  {id:'sicacik2',ad:'2. İglo',sn:27,b:30413377,z:'#c42536',y:'#fff',m:'Üşüyen dev bir ayı, yanan tek ateşin üstüne oturuverir. Herkesi yeniden ısıtmak kardan adama kalır.'},
- {id:'sicacik3',ad:'3. Havuç hırsızı',sn:27.5,b:30670402,z:'#ff8a24',y:'#2a1004',m:'Kardan adamın havuç burnu çalınır. Bütün takım hırsızın peşine düşer ve iz, karın altındaki karanlık bir yuvaya çıkar.'}
+ {id:'sicacik3',ad:'3. Havuç hırsızı',sn:27.5,b:30670402,z:'#ff8a24',y:'#2a1004',m:'Kardan adamın havuç burnu çalınır. Bütün takım hırsızın peşine düşer ve iz, karın altındaki karanlık bir yuvaya çıkar.'},
+ {id:'sicacik4',ad:'4. Dev',sn:28,b:0,z:'#3a50b4',y:'#fff',m:'Gökten kocaman bir ayak iner. Dev kızgın değildir, yalnızca tek çorabı vardır ve parmakları donmuştur. Küçükler her parmağa bir başlık bulur.'}
 ];
 const $=i=>document.getElementById(i),mb=b=>(b/1e6).toFixed(0)+' MB',tr=n=>String(n).replace('.',',');
 $('serit').innerHTML=F.map(f=>`<a href="#${f.id.replace('_','-')}"><img src="afis/${f.id}.jpg" alt=""><span>${f.ad}</span></a>`).join('');
