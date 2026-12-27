@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beş kısa çizgi film</title>
-<meta name="claude:search" content="Beş kısa 3B çizgi filmin izlenip indirilebildiği video galerisi: Yem, Hapşu, Son Işık, Kahvaltı ve Tek Çorap. Her film kendi renginde bir bölümde, dikey oynatıcı ve MP4 indirme düğmesiyle durur. Üstte filmlerden beş büyük kare vardır. Film sayfası, sinema programı, animasyon portfolyosu.">
+<title>Altı kısa çizgi film</title>
+<meta name="claude:search" content="Altı kısa 3B çizgi filmin izlenip indirilebildiği video galerisi: Yem, Hapşu, Son Işık, Kahvaltı, Tek Çorap ve Sıcacık. Her film kendi renginde bir bölümde, dikey oynatıcı ve MP4 indirme düğmesiyle durur. Üstte filmlerden altı büyük kare vardır. Film sayfası, sinema programı, animasyon portfolyosu.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light}
@@ -39,7 +39,7 @@ section p{margin:0;max-width:44ch;font-size:18px}
 </style>
 </head>
 <body>
-<header><h1>Beş kısa çizgi film</h1><p>Hepsi 3 boyutlu, sesli ve dikey. Bir kareye dokun, filmine git.</p></header>
+<header><h1>Altı kısa çizgi film</h1><p>Hepsi 3 boyutlu, sesli ve dikey. Bir kareye dokun, filmine git.</p></header>
 <nav aria-label="Filmler" id="serit"></nav>
 <main id="filmler"></main>
 <script>
@@ -49,7 +49,8 @@ const F=[
  {id:'hapsu',ad:'Hapşu',sn:20,b:29699131,z:'#a8145f',y:'#fff',m:'Yem’in devamı. Kocaman dişli bir balığın içinde kalan kedi, elindeki tüyle dışarı çıkmanın bir yolunu arar.'},
  {id:'son_isik',ad:'Son ışık',sn:33,b:32112246,z:'#0c1650',y:'#ffe9b0',m:'Ay’ın ampulüne bakan küçük robotun işi, ışığı hiç söndürmemektir. Bir gece ampul patlar ve yedeği yoktur.'},
  {id:'kahvalti',ad:'Kahvaltı',sn:25.5,b:29828230,z:'#ffce3d',y:'#3b1604',m:'Kartonunda uyanan yumurta, aşçı kedinin tavayı ısıttığını görür ve tezgâh boyunca kaçmaya başlar.'},
- {id:'tek_corap',ad:'Tek çorap',sn:26,b:32135127,z:'#7fd6f2',y:'#06283a',m:'Birbirinden ayrılmayan bir çift çorap çamaşır makinesine atlar. Yıkama bitince geriye yalnızca biri kalır.'}
+ {id:'tek_corap',ad:'Tek çorap',sn:26,b:32135127,z:'#7fd6f2',y:'#06283a',m:'Birbirinden ayrılmayan bir çift çorap çamaşır makinesine atlar. Yıkama bitince geriye yalnızca biri kalır.'},
+ {id:'sicacik',ad:'Sıcacık',sn:28,b:31862708,z:'#0f5a45',y:'#fff',m:'Karlı bir gecede kardan adamın burnuna donmak üzere olan minik bir kuş konar. Onu ısıtacak tek şey ateştir, ama kardan adam da kardandır.'}
 ];
 const $=i=>document.getElementById(i),mb=b=>(b/1e6).toFixed(0)+' MB',tr=n=>String(n).replace('.',',');
 $('serit').innerHTML=F.map(f=>`<a href="#${f.id.replace('_','-')}"><img src="afis/${f.id}.jpg" alt=""><span>${f.ad}</span></a>`).join('');
