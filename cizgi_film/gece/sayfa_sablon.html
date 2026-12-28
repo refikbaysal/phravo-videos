@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gece çizgi filmleri</title>
+<meta name="claude:search" content="Sözsüz, kısa 3B çizgi filmlerin izlenip indirildiği sayfa. Üstte bütün filmleri art arda oynatan büyük bir düğme ve afiş şeridi, altında her dizi kendi renginde bir bölümde dikey oynatıcılarla durur. Her filmin MP4 indirme düğmesi vardır. Çizgi film galerisi, animasyon dizileri, Shorts videoları.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ffcf3f;color:#2b1240;font:500 17px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0}
+header{padding:clamp(22px,3vw,44px) max(5vw,16px) 22px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+header p{margin:6px 0 0;max-width:46ch}
+.oynat{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:8px 30px;border-radius:30px;background:#2b1240;color:#fff;font-weight:700;font-size:20px}
+.serit{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;height:min(56vh,540px);min-height:300px;scrollbar-width:thin}
+.serit button{flex:1 0 clamp(150px,17vw,300px);position:relative;padding:0;scroll-snap-align:start;overflow:hidden;background:#2b1240;color:#fff}
+.serit img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.serit span{position:absolute;inset:auto 0 0;padding:60px 8px 14px;font-weight:800;font-size:20px;line-height:1.1;background:linear-gradient(#0000,#000b)}
+@media(hover:hover){.serit button:hover img{transform:scale(1.05)}}
+section{background:var(--z);color:var(--y);padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.ust,.dizi{max-width:1240px;margin:auto}
+h2{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800}
+.ust p{margin:8px 0 26px;max-width:56ch;font-size:18px}
+.dizi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 28px}
+.dizi article{max-width:380px;width:100%}
+video{width:100%;aspect-ratio:9/16;display:block;background:#000;border-radius:20px;object-fit:cover}
+h3{margin:14px 0 2px;font-size:25px;line-height:1.15;font-weight:800}
+article p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:14px;padding:6px 22px;border-radius:24px;background:var(--y);color:var(--z);font-weight:700;text-decoration:none}
+.btn[aria-busy=true]{opacity:.75}
+.durum{min-height:26px;margin-top:6px;font-size:15px}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#120620;color:#fff}
+dialog[open]{display:flex;align-items:center;justify-content:center}
+dialog video{height:100%;width:auto;max-width:100%;border-radius:0;object-fit:contain}
+.ust-cubuk{position:absolute;inset:0 0 auto;display:flex;gap:10px;align-items:center;padding:12px max(3vw,12px);background:linear-gradient(#000a,#0000);z-index:1;font-weight:700}
+.ust-cubuk b{flex:1;font-size:20px}
+.ust-cubuk button{min-width:48px;min-height:48px;padding:0 16px;border-radius:24px;background:#fff;color:#2b1240;font-weight:700}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:640px){.dizi article{margin:auto}.oynat{width:100%;justify-content:center}.serit{height:44vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.serit img{transition:none}}
+</style>
+</head>
+<body>
+<header><div><h1>Gece çizgi filmleri</h1><p id="ozet"></p></div><button class="oynat" id="hepsi"><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M2 1.5v19a1 1 0 0 0 1.5.9l15.600-9.500a1 1 0 0 0 0-1.800L3.500.6A1 1 0 0 0 2 1.500z"/></svg>Hepsini sırayla izle</button></header>
+<div class="serit" id="serit"></div>
+<main id="ana"></main>
+<dialog id="sinema" aria-label="Sırayla izleme"><div class="ust-cubuk"><b id="sad"></b><button id="onc" aria-label="Önceki film">Önceki</button><button id="son" aria-label="Sonraki film">Sonraki</button><button id="kapat">Kapat</button></div><video id="sv" controls playsinline controlslist="nodownload"></video></dialog>
+<script>
+{
+const D=/*VERI*/[];
+const F=D.flatMap(d=>d.filmler),$=i=>document.getElementById(i),mb=b=>Math.max(1,Math.round(b/1e6))+' MB';
+const dk=F.reduce((a,f)=>a+f.sn,0);
+$('ozet').textContent=`${F.length} kısa film, toplam ${Math.floor(dk/60)} dakika ${dk%60} saniye. Hepsi sözsüz, 1080 × 1920.`;
+$('serit').innerHTML=F.map((f,i)=>`<button data-i="${i}" aria-label="${f.ad} filmini oynat"><img src="afis/${f.id}.jpg" alt="" loading="lazy"><span>${f.ad}</span></button>`).join('');
+$('ana').innerHTML=D.map(d=>`<section style="--z:${d.z};--y:${d.y}"><div class="ust"><h2>${d.ad}</h2><p>${d.m}</p></div><div class="dizi">${d.filmler.map(f=>`<article id="${f.id}"><video controls playsinline preload="none" controlslist="nodownload" poster="afis/${f.id}.jpg" src="f/${f.id}.mp4" aria-label="${f.ad}"></video><h3>${f.ad}</h3><p>${f.m}</p><a class="btn" id="indir-${f.id}" href="f/${f.id}.mp4" download="${f.id}.mp4">İndir (${f.sn} sn, ${mb(f.b)})</a><p class="durum" role="status"></p></article>`).join('')}</div></section>`).join('');
+const V=[...document.querySelectorAll('main video')],sv=$('sv'),sd=$('sinema');let n=0;
+V.forEach(v=>v.addEventListener('play',()=>V.forEach(o=>o!==v&&o.pause())));
+const git=i=>{n=(i+F.length)%F.length;sv.src=`f/${F[n].id}.mp4`;sv.poster=`afis/${F[n].id}.jpg`;$('sad').textContent=`${F[n].ad} (${n+1}/${F.length})`;sv.play().catch(()=>{})};
+const ac=i=>{V.forEach(v=>v.pause());sd.showModal();git(i)};
+$('hepsi').onclick=()=>ac(0);$('onc').onclick=()=>git(n-1);$('son').onclick=()=>git(n+1);$('kapat').onclick=()=>sd.close();
+$('serit').onclick=e=>{const b=e.target.closest('button');if(b)ac(+b.dataset.i)};
+sv.onended=()=>n<F.length-1?git(n+1):sd.close();
+sd.addEventListener('close',()=>{sv.pause();sv.removeAttribute('src');sv.load()});
+sd.addEventListener('keydown',e=>{if(e.target===sv)return;if(e.key==='ArrowRight')git(n+1);if(e.key==='ArrowLeft')git(n-1)});
+const NEDEN={declined:'İndirme iptal edildi. Düğmeye yeniden basabilirsin.',rate_limited:'Açık bir indirme onayı var. Birazdan yeniden dene.',host_unavailable:'Bu uygulama dosya kaydedemiyor. Sayfayı tarayıcıda aç.'},hazir={};
+for(const f of F){
+ const a=$('indir-'+f.id),d=a.nextElementSibling;
+ a.addEventListener('click',async e=>{
+  if(!window.claude?.use)return;            // sayfa bilgisayardan acildiysa tarayici indirir
+  e.preventDefault();if(a.ariaBusy==='true')return;a.ariaBusy='true';
+  try{
+   if(!hazir[f.id]){
+    d.textContent='Hazırlanıyor';const r=await fetch('f/'+f.id+'.mp4');if(!r.ok)throw Error('ağ');
+    const ok=r.body.getReader(),p=[];let t=0;for(;;){const{done,value}=await ok.read();if(done)break;p.push(value);t+=value.length;d.textContent=Math.min(100,Math.round(t/f.b*100))+'% hazır'}
+    hazir[f.id]=new Blob(p,{type:'video/mp4'});
+   }
+   d.textContent='Kaydetme onayı bekleniyor';const s=await claude.use('downloads');if(!s)throw Object.assign(Error(),{code:'unavailable'});
+   await s.save({filename:f.id+'.mp4',data:hazir[f.id]});d.textContent='Kaydedildi.';
+  }catch(x){d.textContent=NEDEN[x.code]||(x.code?'Bu görünümde indirme kapalı. Sayfayı claude.ai üzerinde kendi hesabınla aç.':'Dosya alınamadı. Bağlantını kontrol edip yeniden dene.')}
+  a.ariaBusy='false';
+ });
+}
+}
+</script>
+</body>
+</html>
