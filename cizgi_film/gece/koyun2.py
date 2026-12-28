@@ -37,7 +37,7 @@ def trompet(ad, parent=None, sap=.55, olc=1.25):
     sp = tube(ad+'s', bez([(0, 0, .03), (0, 0, -sap*.4), (.05, 0, -sap*.7), (.02, 0, -sap)], 10), .022, mtrs, g); sphere(ad+'k', .055, mtrs, ic, (0, 0, .015), 18, (1, 1, .8))
     y = sphere(ad+'y', .13, mtrs, g, (.13, 0, -sap*.55), 18, (1, .45, .14)); y.rotation_euler = (0, -.5, 0); g.scale = (olc,)*3; return g, ic
 mtrd = dokulu('trd', '#ff4f9a', '#ff86bd', .6, 4, .2, .01, .2, .2, .12); mtri = pbr('tri', '#ffd84a', .6, Emission_Color='#ffc93c', Emission_Strength=.25); mtrs = kil('trs', '#4fc46a', '#6fdc82')
-TD = [trompet('td0', None, .60, 1.0), trompet('td1', None, .42, .8)]; TP = trompet('tp', P.bas.f, .30, 1.15); TA = trompet('ta', AY.k.f, .20, 1.7)
+TD = [trompet('td0', None, .60, 1.0), trompet('td1', None, .42, .8)]; TP = trompet('tp', P.bas.f, .30, 1.15); TA = trompet('ta', AY.k.f, .20, 1.7); TU = trompet('tu', None, .20, 1.7)      # tu: agizdan agiza ucan cicek
 TP[0].location = (.02, P.bas.yuzey(0, .16)-.05, .150); TP[0].rotation_euler = (pi/2-.35, 0, 0); TA[0].location = (0, AY.k.yuzey(0, 1.06)-.16, 1.08); TA[0].rotation_euler = (pi/2-.30, 0, 0)
 def dikili(f, u, pos=(0, 0), gor=True, acik=0., al=1.):
     """yerdeki iki trompet cicegi; u ruzgar (+ aya dogru), acik: cicek nabzi"""
@@ -84,13 +84,18 @@ def yer(x, y, z=0.): return Vector((x, y, H(x, y)+z))
 YAT = {(a, b): (0, -.15 if b < 0 else .10, .03) for a in (-1, 1) for b in (-1, 1)}
 def uyku(K, f, x, y, yaw, q=0., z=0., **k):
     d = dict(kay=-.22-(.26 if K is S else 0), ez=.03*sn(f*.105+q), ayak=YAT, begil=.14, lid=1, mutlu=False, mc=.5, kul=-.4, tor=False); d.update(k); ko(K, yer(x, y, z), yaw, **d)
+def ucur(t):
+    """cicek Pitir'in agzindan (t 0) Ay'in agzina (t 1) ucar; havada tepe uzerinden yarim takla atar"""
+    [show(q[0], True) for q in (TP, TA, TU)]; bpy.context.view_layer.update(); (l0, q0, s0), (l1, q1, s1) = [q[0].matrix_world.decompose() for q in (TP, TA)]; Z = Vector((0, 0, 1)); I = Vector((0, 0, 1)).rotation_difference(Vector((0, 0, 1))); u = Vector((0, 0, 1))
+    R0, R1 = [(q @ Z).rotation_difference(u) for q in (q0, q1)]; q = I.slerp(R0, 2*t) @ q0 if t < .5 else R1.slerp(I, 2*t-1) @ q1
+    g = TU[0]; g.rotation_mode = 'QUATERNION'; g.rotation_quaternion = q; g.location = l0.lerp(l1, t)+Vector((0, 0, .34*sn(pi*t))); g.scale = s0.lerp(s1, t)
 def pose(f):
-    sh = 1+sum(f > c for c in KESME); bulutlar(f); [k.gizle() for k in SURU]; [show(TOR[k], False) for k in SURU]; show(list(KP.values()), False); show(UP, False); AY.gizle(); dikili(f, 0, gor=False); tpg = tag = False; notalar(f, (), (0, 0, 0)); ruz_yok()
+    sh = 1+sum(f > c for c in KESME); bulutlar(f); [k.gizle() for k in SURU]; [show(TOR[k], False) for k in SURU]; show(list(KP.values()), False); show(UP, False); AY.gizle(); dikili(f, 0, gor=False); tpg = tag = False; tu = 0; notalar(f, (), (0, 0, 0)); ruz_yok()
     A0 = (.15, 7.3, -.28); AG = agiz(A0); g = kirp
     if sh == 1:
         gece((0, 5.6, 1.2), 1.45); camera((.0, -.7, 1.55), (.05, 6, 1.42), 38)
         n = k_(f, (1, .0), (6, .12), (14, 1), (27, 1), (33, -1), (50, -.9), (58, -.2)); fa = k_(f, (1, 0), (8, 0), (28, 1.25), (31, 1.25), (52, -.3)); hay(f, n, A0)
-        ruzgar(f, fa, abs(n), (0, 1.8, .9), AG)
+        ruzgar(f, fa, abs(n), (0, 1.8, .9), AG, cz=False)
         a = yum(f, 9, 27); b = ur(f, 31, 47); b = 1-(1-b)**1.7
         for K, x0, y0, yw, q in ((P, -.58, 4.75, .30, 0), (M, .62, 4.95, -.30, 1.)):
             aa = yum(f, 9+q*2, 28); x = x0*(1-.35*aa)*(1-b)+b*x0*.86; y = (y0+.75*aa)*(1-b)+b*(3.35+.25*q); z = .22*aa*(1-b)+.75*sn(pi*b)*(.8+.2*q); uy = f < 12+q*2
@@ -150,15 +155,15 @@ def pose(f):
         ko(P, yer(-.08, 4.35), .10, ruz=1.0*w, ez=nef(f)+.12*yay(f, IDE, 1., .8, .15), lid=max(.45*(1-fark), kirp(f, 356)), byan=.12*w*(1-fark), byaw=.62*fark-.25*u*(f > IDE)*(1-al)+.10*al, gx=.9*fark*(1-min(1, u)*.8*(1-al)), gz=-.15*fark, begil=.05-.12*min(1, u)+.20*al, bile=(.06*al, -.06*al, 0), pup=k_(f, (333, .36), (339, .42), (IDE, .42), (IDE+5, .72)), kas=.5*(1-fark), kasy=1.0*fark, kul=-.4+.9*w*(1-fark), kulR=-.4+1.7*back(ur(f, 332, 337)), mc=k_(f, (330, -.5), (338, -.1), (IDE, -.1), (IDE+5, 1.)), mo=.55*min(1, u)*(1-yum(f, 354, 358)), mw=1.05, dis=.4, can=.5*yay(f, IDE, 1., .9, .1), kuyr=.7*sn(f*1.3)*min(1, u))
         ruzgar(f, k_(f, (322, 1), (345, 0)), w, (0, 2.0, .8), (.1, 7, 1.2), .9)
     elif sh == 8:
-        gece((-.3, 5.3, 1.1), 1.35); TK = 408; A8 = (.35, 7.3, -.28); u = yum(f, 392, 412); camera((-4.0, 3.2, 1.15), (.0, k_(f, (369, 4.42), (396, 4.88)), 1.02), 43); M8 = agiz(A8)
-        n = k_(f, (369, -.8), (372, -1), (392, -1), (398, .2), (402, 1), (TK, .9), (TK+4, .10), (424, .12)); hay(f, n, A8, **(dict(mo=.26, mw=.52, kasy=.5*yay(f, TK, 1., .6, .1)+.1, ez=-.03*yay(f, TK, 1., .8, .15)) if f >= TK else {})); fa = k_(f, (369, 2.2), (395, .6), (398, .6), (TK, 1.4)); ruzgar(f, fa, abs(n) if f < TK else 0, (-.4, 2.2, .8), M8, .8)
+        gece((-.3, 5.3, 1.1), 1.35); TK = 408; A8 = (.35, 7.3, -.28); u = yum(f, 392, 412); camera((-4.0, 3.2, 1.15), (.0, k_(f, (369, 4.42), (396, 4.88)), 1.02), k_(f, (392, 43), (408, 46))); M8 = agiz(A8)
+        n = k_(f, (369, -.8), (372, -1), (392, -1), (398, .2), (402, 1), (TK, .9), (TK+4, .10), (424, .12)); kp_ = yum(f, 403, 410); i8 = max(0, n); hay(f, n, A8, **(dict(mo=(.16+1.15*i8)*(1-kp_)+.26*kp_, mw=(.50+.55*i8)*(1-kp_)+.52*kp_, kasy=.7*i8*(1-kp_)+kp_*(.5*yay(f, TK, 1., .6, .1)*(f >= TK)+.1), ez=.055*i8*(1-kp_)-.03*yay(f, TK, 1., .8, .15)*(f >= TK)) if f >= 403 else {})); fa = k_(f, (369, 2.2), (395, .6), (398, .6), (TK, 1.4)); ruzgar(f, fa, abs(n) if f < TK else 0, (-.4, 2.2, .8), M8, .8)
         # yurur: ruzgara karsi agir agir, sonra nefesle ileri firlar
-        y = k_(f, (369, 3.80), (394, 4.35)); at = ur(f, 398, TK)**1.6; hd = Vector((M8.x-.02, M8.y-1.12, M8.z-.62)); p = yer(-.28, y).lerp(hd, at); p.z += .12*sn(pi*at); v = max(0, -n); yw = pi-.25*(1-at)-.05
+        y = k_(f, (369, 3.80), (394, 4.35)); at = ur(f, 398, TK)**1.6; hd = Vector((M8.x-.02, M8.y-1.27-.45*yum(f, 400, 407), M8.z-.62)); p = yer(-.28, y).lerp(hd, at); p.z += .12*sn(pi*at); v = max(0, -n); yw = pi-.25*(1-at)-.05
         if f >= TK+3: ge = yum(f, TK+3, 419); p = hd.lerp(yer(-.34, 4.22), ge); p.z += .18*sn(pi*ge)
         a = yuruyus(f, .75, .9) if f < 396 else {}; a.update(egil=.20*v-.12*sn(pi*at)) if f < 400 else a.update(egil=-.10*at*(1-yum(f, TK+5, 420)))
         if f >= 398: a['ayak'] = {(s_, b_): (0, .12*b_*sn(pi*min(1, at))+.03*sn(f*1.8+s_+b_)*(f < TK+4), .06*(f < TK+8)) for s_ in (-1, 1) for b_ in (-1, 1)}
-        ge = yum(f, TK+4, 422); ko(P, p, yw+(-.0)*ge, ruz=-0+1.1*v-.8*max(0, n)*(f < TK), **a, begil=.10*v-.15*at, byaw=.62*(1-.6*at)+.75*ge, byan=.05*sn(f*1.9)*v, kas=-1. if f < 398 else .2, lid=.30*v, pup=.45, mc=.1 if f < TK else 1., mo=0, kul=1.0*v+.12*sn(f*2)*v+.4*(f >= TK), can=.6*sn(f*1.1)*(f < TK))
-        tpg, tag = f < TK, f >= TK; TP[1].scale = (1,)*3; TA[1].scale = (1+.15*yay(f, TK, 1., .9, .15),)*3
+        ge = yum(f, TK+4, 422); ko(P, p, yw+(-.0)*ge, ruz=1.1*v-.8*max(0, n)*(1-yum(f, 402, 409)), **a, begil=.10*v-.15*at, byaw=.62*(1-.6*at)+.75*ge, byan=.05*sn(f*1.9)*v, kas=k_(f, (395, -1.), (402, .2)), lid=.30*v, pup=.45, mc=k_(f, (403, .1), (411, 1.)), mo=0, kul=1.0*v+.12*sn(f*2)*v+.4*yum(f, 403, 411), can=.6*sn(f*1.1)*(1-yum(f, 404, 411)))
+        tpg, tag = f < 402, f >= TK; tu = (f-401)/7 if 402 <= f < TK else 0; TP[1].scale = (1,)*3; TA[1].scale = (1+.08*yay(f, TK, 1., .9, .15)*(f >= TK),)*3
     elif sh == 9:
         gece((0, 5.6, 1.3), 1.45); u = yum(f, 425, 494); camera((-.35, .15+.35*u, 1.35), (.03, 6, 1.44), 39); n = k_(f, (425, .22), (431, .25), (436, -.35), (484, -.35), (490, 0), (494, .15)); ZN = [434, 441, 446, 451, 461, 466, 471, 476, 481]; nb = max(kirp(f, *[z+1 for z in ZN], n=4), 0)
         hay(f, n, A0, mo=.24, mw=.50, mc=.1, ez=.03*max(0, n*4)-.02*nb, yan=.05*sn((f-434)*.13), sal=.5*sn((f-434)*.13), uc=.25*nb, kas=.3, kasy=.25*nb); tag = True; TA[1].scale = (1+.20*nb, 1+.20*nb, 1-.10*nb); notalar(f, ZN, AG+Vector((0, -.95, .35)), (.0, -.2, 1.05), 44, 1.05)
@@ -182,10 +187,10 @@ def pose(f):
         uy = back(ur(f, 592, 596)); bk = min(1, uy); cek = .10*i_-.08*v_
         ko(P, yer(-.52+cek, 4.45, hz), .28, tor=f > 588, ruz=0, kay=-.20, ez=.03*ho+.10*zp*.5, ayak=YAT, begil=.12-.12*bk, byan=.20-.12*bk+.16*i_-.14*v_+.03*ti*v_, byaw=-.18*bk, lid=1 if bk < .05 else .5, goz=(1-.52*bk, 1-.42*bk) if bk > .05 else None, mutlu=False, pup=.36, gx=.05, gz=.0, kas=.0, kasy=-.4*bk, mc=.6*(1-bk)-.35*bk, mw=.8, kul=-.4+.5*v_, can=.4*ti*max(i_, v_))
         uyku(M, f, .06+.6*cek, 5.05, .05, 1., hz)
-        uyku(S, f, -1.02, 5.75, .35, 2., hz)
-        if f > HR-1: ruzgar(f, k_(f, (HR, 0), (HR+14, .9), (612, .1)), max(i_, v_)*.38, (-1.0, 3.6, .75), yer(tx-.05, ty-.75, .62), .5, cz=False)
+        uyku(S, f, -.85, 5.75, .35, 2., hz)
     if sh != 6: show(PAR, False)
-    show(TP[0], tpg); show(TA[0], tag)       # en sonda: K.pose alt nesneleri de acar
+    if tu: ucur(tu)
+    show(TU[0], tu > 0); show(TP[0], tpg); show(TA[0], tag)       # en sonda: K.pose alt nesneleri de acar
 nef = lambda f, q=0.: .018*sn(f*.17+q)
 _c2, _s2 = cs(CY), sn(CY)
 PAR = duzyuzey('parilti', [((.5 if k % 2 == 0 else .13)*sn(k*pi/4), (.5 if k % 2 == 0 else .13)*cs(k*pi/4)) for k in range(8)], .02, glow('parm', '#fff3c0', 3.), None, .01)

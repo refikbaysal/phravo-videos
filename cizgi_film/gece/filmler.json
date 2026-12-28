@@ -1,6 +1,98 @@
 [
- {"ad":"Diken ile Pofuduk","m":"Çölde sarılmak isteyen minik bir kaktüs ve dikenlerden korkmayan tombul bir bulut.","z":"#e8552d","y":"#fff","filmler":[{"id":"kaktus1","ad":"Sarılmak","m":""}]},
- {"ad":"İnek ve Uçan Daire","m":"Minik, telaşlı bir uzaylı dünyanın en sakin ineğini kaçırmaya çalışır.","z":"#127a5a","y":"#fff","filmler":[{"id":"inek1","ad":"Çok ağır","m":""}]},
- {"ad":"Uykusuz Ay","m":"Ay uyuyabilmek için koyun sayar. Koyunların başka planları vardır.","z":"#3b2a9c","y":"#fff","filmler":[{"id":"koyun1","ad":"Atlamayan koyun","m":""}]},
- {"ad":"Sıcacık","m":"Kardan adam ve dostlarının dizisi sürüyor.","z":"#0f5a8a","y":"#fff","filmler":[{"id":"sicacik5","ad":"5. Ay","m":""}]}
+ {
+  "ad": "Uykusuz Ay",
+  "m": "Ay uyuyabilmek için koyun sayar. Koyunların başka planları vardır.",
+  "z": "#3b2a9c",
+  "y": "#fff",
+  "filmler": [
+   {
+    "id": "koyun1",
+    "ad": "Atlamayan koyun",
+    "m": "Ay koyun sayarak uyumaya çalışır, ama bir koyun çitin önünde durur ve atlamaz.",
+    "hazir": true
+   },
+   {
+    "id": "koyun2",
+    "ad": "Horultu",
+    "m": "Ay sonunda uyur. Bu kez de horultusu koyunları çayırdan savurur."
+   },
+   {
+    "id": "koyun3",
+    "ad": "Sabah",
+    "m": ""
+   }
+  ]
+ },
+ {
+  "ad": "Diken ile Pofuduk",
+  "m": "Çölde sarılmak isteyen minik bir kaktüs ve dikenlerden korkmayan tombul bir bulut.",
+  "z": "#c43c14",
+  "y": "#fff",
+  "filmler": [
+   {
+    "id": "kaktus1",
+    "ad": "Sarılmak",
+    "m": "Diken herkese sarılmak ister, herkes ondan kaçar. Biri hariç."
+   },
+   {
+    "id": "kaktus2",
+    "ad": "Gölge",
+    "m": "Pofuduk dostuna gölge olurken avuç içi kadar kalır. Sıra Diken'dedir."
+   },
+   {
+    "id": "kaktus3",
+    "ad": "Rüzgâr",
+    "m": ""
+   }
+  ]
+ },
+ {
+  "ad": "İnek ve Uçan Daire",
+  "m": "Minik, telaşlı bir uzaylı dünyanın en sakin ineğini kaçırmaya çalışır.",
+  "z": "#127a5a",
+  "y": "#fff",
+  "filmler": [
+   {
+    "id": "inek1",
+    "ad": "Çok ağır",
+    "m": "Işın iner, inek inmez. Uzaylı pes etmeyince inek ona ot ikram eder."
+   },
+   {
+    "id": "inek2",
+    "ad": "Yakıt bitti",
+    "m": "Uzaylı bu kez kılık değiştirir ve kement getirir. Çözüm ineğin midesindedir."
+   },
+   {
+    "id": "inek3",
+    "ad": "Ehliyet",
+    "m": ""
+   }
+  ]
+ },
+ {
+  "ad": "Sıcacık",
+  "m": "Kardan adam ve dostlarının dizisi sürüyor.",
+  "z": "#0f5a8a",
+  "y": "#fff",
+  "filmler": [
+   {
+    "id": "sicacik5",
+    "ad": "5. Ay",
+    "m": "Dostlar karanlık Ay'a düşer. Ampulü sönmüş robotu ısıtacak bir şey bilirler."
+   }
+  ]
+ },
+ {
+  "ad": "Tek film",
+  "m": "Dizisi olmayan, kendi başına bir hikâye.",
+  "z": "#8a2f5c",
+  "y": "#fff",
+  "filmler": [
+   {
+    "id": "piyon",
+    "ad": "Piyon",
+    "m": ""
+   }
+  ]
+ }
 ]

@@ -14,7 +14,7 @@ body{margin:0;background:#ffcf3f;color:#2b1240;font:500 17px/1.5 "Baloo 2","Treb
 button{font:inherit;cursor:pointer;border:0}
 header{padding:clamp(22px,3vw,44px) max(5vw,16px) 22px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
 h1{margin:0;font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
-header p{margin:6px 0 0;max-width:46ch}
+header p{margin:6px 0 0;max-width:60ch}
 .oynat{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:8px 30px;border-radius:30px;background:#2b1240;color:#fff;font-weight:700;font-size:20px}
 .serit{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;height:min(56vh,540px);min-height:300px;scrollbar-width:thin}
 .serit button{flex:1 0 clamp(150px,17vw,300px);position:relative;padding:0;scroll-snap-align:start;overflow:hidden;background:#2b1240;color:#fff}
@@ -40,7 +40,8 @@ dialog video{height:100%;width:auto;max-width:100%;border-radius:0;object-fit:co
 .ust-cubuk b{flex:1;font-size:20px}
 .ust-cubuk button{min-width:48px;min-height:48px;padding:0 16px;border-radius:24px;background:#fff;color:#2b1240;font-weight:700}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-@media(max-width:640px){.dizi article{margin:auto}.oynat{width:100%;justify-content:center}.serit{height:44vh}}
+@media(min-width:760px){.tek{display:grid;grid-template-columns:1fr auto;gap:0 6vw;align-items:center;padding-inline:max(5vw,calc(50vw - 620px))}.tek>*{margin:0;max-width:none}.tek .dizi{width:360px}.tek h2{font-size:clamp(40px,7vw,84px)}}
+@media(max-width:640px){.ust-cubuk{flex-wrap:wrap;gap:6px 8px}.ust-cubuk b{flex:1 0 100%}.ust-cubuk button{flex:1}.dizi article{margin:auto}.oynat{width:100%;justify-content:center}.serit{height:44vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.serit img{transition:none}}
 </style>
 </head>
@@ -56,7 +57,7 @@ const F=D.flatMap(d=>d.filmler),$=i=>document.getElementById(i),mb=b=>Math.max(1
 const dk=F.reduce((a,f)=>a+f.sn,0);
 $('ozet').textContent=`${F.length} kısa film, toplam ${Math.floor(dk/60)} dakika ${dk%60} saniye. Hepsi sözsüz, 1080 × 1920.`;
 $('serit').innerHTML=F.map((f,i)=>`<button data-i="${i}" aria-label="${f.ad} filmini oynat"><img src="afis/${f.id}.jpg" alt="" loading="lazy"><span>${f.ad}</span></button>`).join('');
-$('ana').innerHTML=D.map(d=>`<section style="--z:${d.z};--y:${d.y}"><div class="ust"><h2>${d.ad}</h2><p>${d.m}</p></div><div class="dizi">${d.filmler.map(f=>`<article id="${f.id}"><video controls playsinline preload="none" controlslist="nodownload" poster="afis/${f.id}.jpg" src="f/${f.id}.mp4" aria-label="${f.ad}"></video><h3>${f.ad}</h3><p>${f.m}</p><a class="btn" id="indir-${f.id}" href="f/${f.id}.mp4" download="${f.id}.mp4">İndir (${f.sn} sn, ${mb(f.b)})</a><p class="durum" role="status"></p></article>`).join('')}</div></section>`).join('');
+$('ana').innerHTML=D.map(d=>`<section class="${d.filmler.length<2?'tek':''}" style="--z:${d.z};--y:${d.y}"><div class="ust"><h2>${d.ad}</h2><p>${d.m}</p></div><div class="dizi">${d.filmler.map(f=>`<article id="${f.id}"><video controls playsinline preload="none" controlslist="nodownload" poster="afis/${f.id}.jpg" src="f/${f.id}.mp4" aria-label="${f.ad}"></video><h3>${f.ad}</h3><p>${f.m}</p><a class="btn" id="indir-${f.id}" href="f/${f.id}.mp4" download="${f.id}.mp4">İndir (${f.sn} sn, ${mb(f.b)})</a><p class="durum" role="status"></p></article>`).join('')}</div></section>`).join('');
 const V=[...document.querySelectorAll('main video')],sv=$('sv'),sd=$('sinema');let n=0;
 V.forEach(v=>v.addEventListener('play',()=>V.forEach(o=>o!==v&&o.pause())));
 const git=i=>{n=(i+F.length)%F.length;sv.src=`f/${F[n].id}.mp4`;sv.poster=`afis/${F[n].id}.jpg`;$('sad').textContent=`${F[n].ad} (${n+1}/${F.length})`;sv.play().catch(()=>{})};

@@ -17,7 +17,7 @@ globals().update({k: v for k, v in vars(sicacik4).items() if not k.startswith('_
 import sahne, corap
 KARE = 648
 KESME = (54, 108, 140, 192, 240, 300, 376, 424, 500, 544, 592)
-POZ = [(1, 1.), (380, 1.), (397, .90), (410, .92), (424, 1.)]
+POZ = [(1, 1.), (140, 1.), (141, 1.12), (192, 1.12), (193, 1.), (380, 1.), (390, .93), (397, .90), (410, .92), (424, 1.)]
 KAPAK = 364
 NYAV = 5
 # ================================================================ kullanilmayan her sey silinir
@@ -175,7 +175,7 @@ def pose(f):
     elif sh == 9:     # mavi gezegen: dev
         ayisi(1., 60.); isik5(1., (0, 0, 0)); don = k_((449, 0), (456, 1), (479, 1), (485, 0)); fk = k_((484, 0), (489, 1)); r_ = k_((434, 0), (464, .88), (472, 1)); z_ = lambda i, h=.55: agir(f, 420+i*3, 24, h)
         bk = lambda i: k_((449+i*2, 0), (455+i*2, 1)); devbas(Vector((0, 25, -11.+19.1*r_+.12*sn(f*.12))), 5.0, rot=(.10, .05*sn(f*.1), 0), goz=k_((464, .35), (470, 1.05))*(1-.9*bl(482)), hap=True, mut=k_((468, -.4), (476, 1.3)), kas=.9*(1-ur(f, 468, 476)), yan=k_((470, 0), (480, 1)), gz=-.7, ag=0.); sgk.outputs[0].default_value = 0.
-        adamk(f, yp(-.62, .1, z_(1)), s=.80, yaw=.10+2.75*don, sq=nef+.08*fl(486, 4)*cs((f-486)*.9), hr=(-.25*don-.03, 0, 0), gz=.2, mc=1.3, mo=.7*(f < 446)*(1-don)+.5*bl(489, w=4), hap=True, lid=1.*(428 < f < 444)+bl(494), brow=.2-1.3*fk, bh=.8, L=(-.95, -.35, 1.25+.95*(f < 446)), R=(.95, -.35, 1.25+.95*max(1.*(f < 446), fk)), kk=dict(flap=.7*abs(sn(f*1.2))*max(1.*(f < 444), fk), beak=.7*(sn(f*.9) > 0)*(1-don)))
+        adamk(f, yp(-.62, .1, z_(1)), s=.80, yaw=.10+2.75*don, sq=nef+.08*fl(486, 4)*cs((f-486)*.9), hr=(-.25*don-.03, 0, 0), gz=.2, mc=1.3, mo=.7*(f < 446)*(1-don)+.5*bl(489, w=4), hap=True, lid=1.*(428 < f < 444)+bl(494), brow=.2-1.3*fk, bh=.8, L=(-.95, -.35, 1.25+.95*(f < 446)), R=(.95, -.35, 1.25+.95*max(1.*(f < 446), fk)), kk=dict(scarf=False, flap=.7*abs(sn(f*1.2))*max(1.*(f < 444), fk), beak=.7*(sn(f*.9) > 0)*(1-don)))
         W, H = rob(f, yp(.52, -.55, z_(3)), isi=1., atk=1., yaw=-.12-2.7*k_((452, 0), (458, 1), (481, 1), (487, 0)), h=.24+.3*nef, eye='a' if f < 447 or f > 490 else 'o', es=(1.1, 1.1), mc=1., mw=1., gold=.75, led=3.4, hp=-.12*don, ant=.1*sn(f*.5), L=(-.36, -.16, .30 if f < 446 else .05), R=(.36, -.16, .34 if f < 446 else .05), hy=-.4*fk, hr=.08*sn(f*.3)*(f < 446))
         for i, (x, y) in enumerate(((-1.35, -.95), (1.20, -1.15), (-.35, -1.25), (1.45, .15), (.15, -1.75))): yavru(i, yp(x, y, z_(i+4, .7)), yaw=(.2*sn(i*2))*(1-bk(i))+2.8*bk(i)*(1-fk*(i % 2)), sc=.60, baseg=-.45*bk(i), kork=.5*bk(i)*(f < 474), lid=1.*(430 < f < 442)*(i % 2)+bl(486+i), pati=(.16, -.16, .35) if z_(i+4) > .04 else None)
         ayii(f, yp(1.45, 2.5, z_(2, .4)), yaw=-.2+2.7*k_((453, 0), (460, 1)), iglolu=False, goz=1.1, mut=1.4, kas=1.3, sc=(.78,)*3); TY(True, sm_.matrix_basis @ Vector((1.0, -.42, 2.28)), (0, .25+.2*sn(f*.5), 0), .85*fk) if fk > .02 else None
