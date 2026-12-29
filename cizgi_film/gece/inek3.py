@@ -9,7 +9,7 @@ from mathutils import Euler
 from inek2 import _on, _gazm, _yy, _yk
 KARE = 588
 KESME = (52, 104, 168, 228, 278, 340, 420, 466)
-POZ = [(1, 1.)]
+POZ = [(1, 1.), (228, 1.), (229, .94), (278, .94), (279, 1.)]
 KAPAK = 200
 for _o in (CIM, CIM2): [bpy.data.objects.remove(q) for q in tree(_o)[::-1]]
 CIM3 = cimen('cim3', 5200, (-3.4, 3.4), (-4.6, 3.6), yer, '#3a9a4c', '#a4e05a', .19, .0135, lambda x, y: (((x-KONUM.x)/.8)**2+((y-KONUM.y)/.95)**2 < 1) | (np.abs(x-.05) > 1.05+.32*(y+4.6)))
@@ -68,7 +68,7 @@ def ay_koy(x, z, s): AY.location = (x, 105, z); AY.scale = (s,)*3; setglow(AY.da
 def balon(p, r): show([BAL], r > .02); BAL.location = p; BAL.scale = (r/.12,)*3
 
 def pose(f):
-    goster_(); sh = 1+sum(f > c for c in KESME); g = f-((0,)+KESME)[sh-1]; goky = 4 <= sh <= 8; isik1(); show(YL, True); TZ(f, -99); IZ(f, -99); ter(f, 0); tutam((0, 0, -9), sc=0.); cicek((0, 0, -9), sc=0.); show(HAL+GTP, False); sisir(0.); I.ici.scale = (.95, .86, .30); I.ici.location = (0, -.25, .215); gozyasi(f, 0); show([_on], sh in (1, 3, 9)); show(tree(KUSB)[1:], True); yakit(1.); show(tree(GOS)[1:], False); show(tree(KOS)[1:], False); show(BUL, goky); AY.location = (34, 105, 50); AY.scale = (1, 1, 1); setglow(AY.data.materials[0], 1.15)
+    goster_(); sh = 1+sum(f > c for c in KESME); g = f-((0,)+KESME)[sh-1]; goky = 4 <= sh <= 8; isik1(); show(YL, True); TZ(f, -99); IZ(f, -99); ter(f, 0); tutam((0, 0, -9), sc=0.); cicek((0, 0, -9), sc=0.); show(HAL+GTP, False); sisir(0.); I.ici.scale = (.95, .86, .30); I.ici.location = (0, -.25, .215); gozyasi(f, 0); show([_on], sh != 2); show(tree(KUSB)[1:], True); yakit(1.); show(tree(GOS)[1:], False); show(tree(KOS)[1:], False); show(BUL, goky); AY.location = (34, 105, 50); AY.scale = (1, 1, 1); setglow(AY.data.materials[0], 1.15)
     U.root.parent = D.govde; D.pose(INIS, f=f, mercek=0); Isin_.pose(f, (0, 0, 0), 0.); show(tree(MIG)[1:]+tree(KUB3)[1:]+tree(KART)[1:], False); show(tree(D.kub)[1:], True); show([D.kp.children[0], D.kp.children[1]], False); balon((0, 0, 0), 0); TS.location = (1.50, .55, .10); TS.rotation_euler = (0, 0, 0); KOL3.rotation_euler = (.55, .10, 0); show(tree(AG)[1:]+tree(I2.root)[1:], False)
     ne = .012*sn(f*.15); ik = dict(lid=max(.42, kirp(f, 40, 66, 128, 206, 326, 384, 484, 520, n=3.5)), kasy=.1, mutlu=False); G = gevis(f); KM = dict(yaw=-.1, lid=kirp(f, 30, 90, 150, 220, 300, 372, 500)); DK.location = DIR3; DK.rotation_euler = (0, 0, 0)
     if goky: gizle(CIM3, DK, TS, _z, *_ag)
