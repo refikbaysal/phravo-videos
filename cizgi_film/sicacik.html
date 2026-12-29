@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sıcacık çizgi filmi</title>
-<meta name="claude:search" content="Karda geçen 3B çizgi film serisi Sıcacık’ın dört bölümünün izlenip indirildiği sayfa. Üstte dört büyük kare, altında her bölüm kendi renginde bir bölümde dikey oynatıcı ve MP4 indirme düğmesiyle durur. Bir bölüm bitince sıradaki kendiliğinden başlar. Dizi sayfası, bölüm listesi, animasyon serisi.">
+<meta name="claude:search" content="Karda geçen 3B çizgi film serisi Sıcacık’ın altı bölümünün izlenip indirildiği sayfa. Üstte altı büyük kare, altında her bölüm kendi renginde bir bölümde dikey oynatıcı ve MP4 indirme düğmesiyle durur. Bir bölüm bitince sıradaki kendiliğinden başlar. Dizi sayfası, bölüm listesi, animasyon serisi.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light}
@@ -34,7 +34,7 @@ section p{margin:0;max-width:44ch;font-size:18px}
 .cubuk i{display:block;height:100%;width:0;background:var(--y)}
 .durum{min-height:26px;margin-top:8px;font-size:16px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-@media(max-width:640px){.ic,section:nth-of-type(even) .ic{grid-template-columns:minmax(0,1fr);gap:20px}section:nth-of-type(even) video{order:0}video{max-width:400px;margin:auto}nav{height:46vh}nav span{padding:40px 2px 10px;font-size:16px}}
+@media(max-width:640px){.ic,section:nth-of-type(even) .ic{grid-template-columns:minmax(0,1fr);gap:20px}section:nth-of-type(even) video{order:0}video{max-width:400px;margin:auto}nav{flex-wrap:wrap;height:auto}nav a{flex:1 0 33%;height:31vh}nav span{padding:40px 2px 10px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a{transition:none}}
 </style>
 </head>
@@ -49,7 +49,8 @@ const F=[
  {id:'sicacik2',ad:'2. İglo',sn:27,b:30413377,z:'#c42536',y:'#fff',m:'Üşüyen dev bir ayı, yanan tek ateşin üstüne oturuverir. Herkesi yeniden ısıtmak kardan adama kalır.'},
  {id:'sicacik3',ad:'3. Havuç hırsızı',sn:27.5,b:30670402,z:'#ff8a24',y:'#2a1004',m:'Kardan adamın havuç burnu çalınır. Bütün takım hırsızın peşine düşer ve iz, karın altındaki karanlık bir yuvaya çıkar.'},
  {id:'sicacik4',ad:'4. Dev',sn:28,b:31069289,z:'#3a50b4',y:'#fff',m:'Gökten kocaman bir ayak iner. Dev kızgın değildir, yalnızca tek çorabı vardır ve parmakları donmuştur. Küçükler her parmağa bir başlık bulur.'},
- {id:'sicacik5',ad:'5. Ay',sn:27,b:29745533,z:'#4a2a86',y:'#fff',yol:'gece/sicacik5.mp4',m:'Devin hapşırığıyla Ay’a savrulan dostlar, ışığı sönmüş yalnız bir robot bulur. Onu ne vurmak ne de çekiştirmek çalıştırır.'}
+ {id:'sicacik5',ad:'5. Ay',sn:27,b:29745533,z:'#4a2a86',y:'#fff',yol:'gece/sicacik5.mp4',m:'Devin hapşırığıyla Ay’a savrulan dostlar, ışığı sönmüş yalnız bir robot bulur. Onu ne vurmak ne de çekiştirmek çalıştırır.'},
+ {id:'sicacik6',ad:'6. Bahar',sn:60,b:0,z:'#b52a70',y:'#fff',yol:'gece/sicacik6.mp4',tek:1,m:'Karın içinden bir çiçek çıkar ve bahar gelir. Herkes sevinirken kardan adam erimeye başlar. Dostları onu kurtarmak için serin bir yer arar, yardım Ay’dan gelir.'}
 ];
 const $=i=>document.getElementById(i),mb=b=>(b/1e6).toFixed(0)+' MB',tr=n=>String(n).replace('.',',');
 $('serit').innerHTML=F.map(f=>`<a href="#${f.id.replace('_','-')}"><img src="afis/${f.id}.jpg" alt=""><span>${f.ad}</span></a>`).join('');
@@ -72,7 +73,7 @@ for(const f of F){
   try{
    if(!hazir[f.id]){
     cb.hidden=false;d.textContent='Hazırlanıyor';
-    const r=await fetch('indir/'+f.id+'.mp4');if(!r.ok)throw Error('ağ');
+    const r=await fetch((f.tek?'izle/':'indir/')+f.id+'.mp4');if(!r.ok)throw Error('ağ');
     const ok=r.body.getReader(),p=[];let n=0;
     for(;;){const{done,value}=await ok.read();if(done)break;p.push(value);n+=value.length;cb.firstChild.style.width=Math.min(100,n/f.b*100)+'%';d.textContent=(n/1e6).toFixed(0)+' / '+mb(f.b)}
     hazir[f.id]=new Blob(p,{type:'video/mp4'});
