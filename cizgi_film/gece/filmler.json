@@ -45,7 +45,8 @@
    {
     "id": "kaktus3",
     "ad": "Rüzgâr",
-    "m": "Fırtına Pofuduk'u alıp götürür. Köklü bir kaktüs ne kadar uzağa gidebilir?"
+    "m": "Fırtına Pofuduk'u alıp götürür. Köklü bir kaktüs ne kadar uzağa gidebilir?",
+    "hazir": true
    }
   ]
  },
