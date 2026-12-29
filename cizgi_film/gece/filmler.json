@@ -71,7 +71,8 @@
    {
     "id": "inek3",
     "ad": "Ehliyet",
-    "m": "Bu kez direksiyonda inek var, kaçırılan da uzaylı. Yolda ehliyet soran biri çıkar."
+    "m": "Bu kez direksiyonda inek var, kaçırılan da uzaylı. Yolda ehliyet soran biri çıkar.",
+    "hazir": true
    }
   ]
  },
