@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topak YouTube kiti</title>
+<meta name="claude:search" content="Bir çizgi film kanalını YouTube'da açmak için hazırlık sayfası. Üstte kanal kapağı ve profil resmi, altında kurulum adımları, kopyalanacak kanal metinleri ve yükleme sırasına göre dizilmiş 20 videonun kapağı, başlığı ve açıklaması var. Yüklenen videolar işaretlenebilir. YouTube kanal kiti, yükleme takvimi, Shorts kapakları.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ffc928;color:#2a0a5e;font:500 17px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0}
+.afis{display:block;width:100%;aspect-ratio:2560/860;object-fit:cover;object-position:50% 46%;background:#5237cc}
+.ic{max-width:1240px;margin:auto}
+section,.kunye{padding:clamp(34px,5vw,68px) max(5vw,16px)}
+.kunye{padding-top:0;padding-bottom:36px}
+.kunye .ic{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end}
+.kunye img{width:clamp(120px,17vw,190px);border-radius:50%;margin-top:clamp(-70px,-5vw,-36px);border:6px solid #ffc928;position:relative}
+.kunye div div{flex:1 1 300px}
+h1{margin:0;font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{margin:0 0 6px;font-size:clamp(30px,4.6vw,46px);line-height:1.08;font-weight:800;text-wrap:balance}
+h3{margin:0 0 4px;font-size:22px;line-height:1.2;font-weight:800}
+p{margin:0 0 10px;max-width:66ch}
+a{color:inherit}
+.dgm{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 20px;border-radius:23px;background:#2a0a5e;color:#fff;font-weight:700;text-decoration:none}
+.btn[aria-busy=true]{opacity:.7}
+.mor{background:#4a2ab8;color:#fff}.mor .btn{background:#ffc928;color:#2a0a5e}
+.pem{background:#ffd3e4}
+ol{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 44px;counter-reset:a}
+ol li{counter-increment:a;padding-left:58px;position:relative}
+ol li::before{content:counter(a);position:absolute;left:0;top:-4px;width:42px;height:42px;border-radius:50%;background:#ffc928;color:#2a0a5e;font-weight:800;font-size:22px;display:grid;place-items:center}
+ol p{margin:0 0 6px}
+.metin{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:8px 28px;align-items:start;padding:20px 0;border-top:3px solid #2a0a5e}
+.metin p{white-space:pre-line;margin:0}
+.gun{margin:44px 0 0;font-size:26px;font-weight:800}
+.v{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px 28px;padding:22px 0;border-bottom:3px solid #2a0a5e33}
+.v img{width:100%;aspect-ratio:9/16;border-radius:16px;display:block;background:#4a2ab8}
+.v .en{font-size:15px;margin:0 0 8px}
+.v .ac{white-space:pre-line;margin:0 0 14px}
+.v label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+input{width:24px;height:24px;accent-color:#2a0a5e}
+.v.ok img{opacity:.45}
+#say{font-weight:700}
+.durum{min-height:24px;font-size:15px;margin:4px 0 0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(min-width:1000px){#liste .grup{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}}
+@media(max-width:640px){.afis{aspect-ratio:1546/760}.metin{grid-template-columns:1fr}.v{grid-template-columns:112px minmax(0,1fr);gap:14px 16px}.v .alt{grid-column:1/-1}.btn{padding:4px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<img class="afis" src="gorsel/afis.jpg" alt="Kanal kapağı: gün batımında çayırda bulut, kaktüs, koyun Topak, uçan dairesinde uzaylı ve inek; ortada Topak Çizgi Film yazısı">
+<div class="kunye"><div class="ic"><img src="gorsel/profil.jpg" alt="Profil resmi: sarı fonda gülen koyun Topak"><div><h1>Topak Çizgi Film</h1><p>Kanalı açmak için gereken her şey burada: görseller, metinler ve 20 videonun yükleme sırası.</p><div class="dgm"><a class="btn" data-ad="topak_profil.jpg" href="gorsel/profil.jpg" download>Profil resmini indir</a><a class="btn" data-ad="topak_kanal_kapagi.jpg" href="gorsel/afis.jpg" download>Kanal kapağını indir</a></div><p class="durum" role="status"></p></div></div></div>
+
+<section class="mor"><div class="ic"><h2>Kanalı aç</h2><p>Bilgisayarda yapması daha kolay. Yaklaşık yarım saat ayır.</p>
+<ol>
+<li><h3>Kanalı oluştur</h3><p>youtube.com’da sağ üstteki profil resmine bas, “Kanal oluştur”u seç. Aşağıdaki adı ve kullanıcı adını yaz.</p></li>
+<li><h3>Telefonunu doğrula</h3><p>Studio’da Ayarlar, Kanal, Özelliklere uygunluk bölümünden doğrula. Özel kapak yüklemek için bu gerekiyor.</p></li>
+<li><h3>Görselleri yükle</h3><p>Studio’da Özelleştirme bölümüne gir. Profil resmini ve kanal kapağını yukarıdan indirip ekle, açıklamayı yapıştır.</p></li>
+<li><h3>Kitleyi seç</h3><p>Sevimli karakterli kısa çizgi filmler çocuklara hitap ediyor, o yüzden önerim “Evet, çocuklara özel”. Bu seçimde yorumlar, bildirim zili ve kişiselleştirilmiş reklamlar kapanır. Yanlış beyanın sorumluluğu kanal sahibindedir, son karar senin.</p></li>
+<li><h3>Yapay içerik sorusunu geç</h3><p>YouTube bu beyanı gerçek sanılabilecek görüntüler için istiyor. Açıkça gerçek dışı olan çizgi filmde gerekmiyor.</p></li>
+<li><h3>Ses planını kontrol et</h3><p>Müzikler kodla üretildi, efektler ElevenLabs’le. ElevenLabs’in ücretsiz planında üretilen sesler ticari kullanıma kapalı. Hesabının o tarihte ücretli planda olduğundan emin ol.</p></li>
+</ol></div></section>
+
+<section><div class="ic"><h2>Kanal metinleri</h2><p>Kopyala, YouTube’daki aynı adlı kutuya yapıştır.</p><div id="metin"></div></div></section>
+
+<section class="pem"><div class="ic"><h2>Yükleme sırası</h2><p>İlk gün üç video, sonra her gün bir video. Kanal ilk ziyaretçiye boş görünmez ve 18 gün boyunca her gün yeni bir film çıkar. Sıcacık karlı geçtiği için kışın başına geldi.</p><p>Videoların hepsi dikey ve kısa, YouTube bunları Shorts olarak gösterir. Kapak yükleme düğmesi sende görünmezse videodan bir kare seç. Başlıklar, senin kanal araştırmanda Shorts için işe yaradığı görülen kısa soru ve sürpriz kalıbında. İngilizce adı Studio’da videonun çevirilerine ekleyebilirsin: filmler sözsüz, yurt dışından da izlenir.</p><p id="say" role="status"></p><div id="liste"></div></div></section>
+
+<section class="mor"><div class="ic"><h2>Para kazanma şartları yükseliyor</h2><p>Reklam geliri için şu an 1.000 abone ile son 90 günde 10 milyon Shorts izlenmesi gerekiyor. 1 Şubat 2027’den sonra başvuranlar için bu sayı 20 milyona, uzun videolardaki izlenme saati şartı da 4.000’den 8.000’e çıkıyor.</p><p>Bu yüzden ilk ayların hedefi gelir değil, hangi dizinin tuttuğunu görmek olsun. Tutan diziye yeni bölüm yaparız.</p></div></section>
+<script>
+{
+const M=/*METIN*/[],V=/*VIDEO*/[],$=i=>document.getElementById(i);
+const S={gece:'https://claude.ai/artifact/APgPfMkRZH1HdLTn8hJmq6',seri:'https://claude.ai/artifact/BdgoJA43idxAiYx4dvFcEm',ilk:/*ILK*/''};
+$('metin').innerHTML=M.map((m,i)=>`<div class="metin"><h3>${m[0]}</h3><p>${m[1]}</p><button class="btn" id="m${i}" data-k="m${i}">Kopyala</button></div>`).join('');
+const gun={};V.forEach(v=>(gun[v.g]??=[]).push(v));
+$('liste').innerHTML=Object.entries(gun).map(([g,a])=>`<h3 class="gun">${g}</h3><div class="grup">${a.map(v=>`<article class="v" id="${v.id}"><img src="kapak/${v.id}.jpg" alt="${v.t} kapağı" loading="lazy"><div><h3>${v.t}</h3><p class="en" lang="en">${v.en}</p><p class="ac">${v.a}</p></div><div class="alt" style="grid-column:1/-1"><div class="dgm"><button class="btn" data-k="${v.id}t">Başlığı kopyala</button><button class="btn" data-k="${v.id}a">Açıklamayı kopyala</button><a class="btn" data-ad="kapak_${v.id}.jpg" href="kapak/${v.id}.jpg" download>Kapağı indir</a><a class="btn" href="${S[v.s]}" target="_blank" rel="noopener">Filmin sayfası</a><label><input type="checkbox" id="c-${v.id}"> Yüklendi</label></div><p class="durum" role="status"></p></div></article>`).join('')}</div>`).join('');
+const K={};M.forEach((m,i)=>K['m'+i]=m[1]);V.forEach(v=>{K[v.id+'t']=v.t;K[v.id+'a']=v.a});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-k]');if(!b)return;const t=b.textContent;let ok=false;
+ try{await navigator.clipboard.writeText(K[b.dataset.k]);ok=true}catch{
+  const x=document.createElement('textarea');x.value=K[b.dataset.k];x.style.position='fixed';x.style.opacity=0;document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}
+ b.textContent=ok?'Kopyalandı':'Metni seçip kopyala';setTimeout(()=>b.textContent=t,1500)});
+let kay=[];try{kay=JSON.parse(localStorage.getItem('topak-yuklendi')||'[]')}catch{}
+const say=()=>{const n=V.filter(v=>$('c-'+v.id).checked).length;$('say').textContent=n?`${V.length} videodan ${n} tanesi yüklendi.`:`Yüklenecek ${V.length} video var.`};
+V.forEach(v=>{const c=$('c-'+v.id);c.checked=kay.includes(v.id);$(v.id).classList.toggle('ok',c.checked);c.onchange=()=>{$(v.id).classList.toggle('ok',c.checked);try{localStorage.setItem('topak-yuklendi',JSON.stringify(V.filter(o=>$('c-'+o.id).checked).map(o=>o.id)))}catch{}say()}});say();
+const N={declined:'İndirme iptal edildi.',rate_limited:'Açık bir indirme onayı var. Birazdan yeniden dene.',host_unavailable:'Bu uygulama dosya kaydedemiyor. Sayfayı tarayıcıda aç.'};
+document.querySelectorAll('a[data-ad]').forEach(a=>a.addEventListener('click',async e=>{
+ if(!window.claude?.use)return;e.preventDefault();if(a.ariaBusy==='true')return;a.ariaBusy='true';const d=a.closest('.dgm').nextElementSibling;
+ try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw Error();const f=await r.blob(),s=await claude.use('downloads');if(!s)throw Object.assign(Error(),{code:'yok'});await s.save({filename:a.dataset.ad,data:f});d.textContent='Kaydedildi.'}
+ catch(x){d.textContent=N[x.code]||(x.code?'Bu görünümde indirme kapalı. Sayfayı kendi hesabınla aç.':'Dosya alınamadı. Bağlantını kontrol edip yeniden dene.')}
+ a.ariaBusy='false'}));
+}
+</script>
+</body>
+</html>
