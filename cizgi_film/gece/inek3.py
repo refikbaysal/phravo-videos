@@ -12,7 +12,7 @@ KESME = (52, 104, 168, 228, 278, 340, 420, 466)
 POZ = [(1, 1.)]
 KAPAK = 200
 for _o in (CIM, CIM2): [bpy.data.objects.remove(q) for q in tree(_o)[::-1]]
-CIM3 = cimen('cim3', 7600, (-3.4, 3.4), (-4.6, 3.6), yer, '#3a9a4c', '#a4e05a', .18, .0105, lambda x, y: (((x-KONUM.x)/.8)**2+((y-KONUM.y)/.95)**2 < 1) | (np.abs(x-.05) > 1.05+.32*(y+4.6)))
+CIM3 = cimen('cim3', 5200, (-3.4, 3.4), (-4.6, 3.6), yer, '#3a9a4c', '#a4e05a', .19, .0135, lambda x, y: (((x-KONUM.x)/.8)**2+((y-KONUM.y)/.95)**2 < 1) | (np.abs(x-.05) > 1.05+.32*(y+4.6)))
 
 # ================================================================ uzay inegi (ayni model, baska renk) + kocaman gemi
 def _renk(ad, h):
@@ -43,6 +43,7 @@ KART = empty('kart'); blok('krg', (0, 0, 0), (.25, .012, .16), pbr('krm', '#fff6
 for m_, r_, p_, s_ in (('#fff1da', .062, (-.115, -.018, -.010), (1, .2, 1.05)), ('#ff9fa6', .045, (-.115, -.026, -.055), (1.35, .2, .75)), ('#b8622e', .024, (-.140, -.026, .012), (1, .2, 1.1)), ('#1a1220', .011, (-.140, -.032, .010), (1, .3, 1)), ('#1a1220', .011, (-.092, -.030, .010), (1, .3, 1)), ('#b8622e', .024, (-.190, -.018, .022), (1.4, .2, .7)), ('#fff1da', .024, (-.040, -.018, .022), (1.4, .2, .7))): sphere('krs', r_, pbr('krs'+m_, m_, .6), KART, p_, 14, s_)
 for k in (-1, 1): sphere('kri', .040, pbr('krim', '#7a5cf0', .6), KART, (.105+k*.032, -.014, -.030), 16, (.62, .2, 1.25))
 
+DIR3 = Vector((-.72, 1.15, 0))      # kus diregi solda: inegin arkasinda kalmasin
 def mat_(p, r, s=1.): return Matrix.LocRotScale(Vector(p), Euler(r), Vector((s, s, s)))
 def _oturt(K, eski, yeni): K.root.rotation_euler = yeni.to_euler(); K.root.location = yeni.to_translation(); K.root.scale = yeni.to_scale(); K.M = yeni @ eski.inverted() @ K.M
 def inek_bin(yaw=0., migfer=True, **k):
@@ -69,7 +70,7 @@ def balon(p, r): show([BAL], r > .02); BAL.location = p; BAL.scale = (r/.12,)*3
 def pose(f):
     goster_(); sh = 1+sum(f > c for c in KESME); g = f-((0,)+KESME)[sh-1]; goky = 4 <= sh <= 8; isik1(); show(YL, True); TZ(f, -99); IZ(f, -99); ter(f, 0); tutam((0, 0, -9), sc=0.); cicek((0, 0, -9), sc=0.); show(HAL+GTP, False); sisir(0.); I.ici.scale = (.95, .86, .30); I.ici.location = (0, -.25, .215); gozyasi(f, 0); show([_on], sh in (1, 3, 9)); show(tree(KUSB)[1:], True); yakit(1.); show(tree(GOS)[1:], False); show(tree(KOS)[1:], False); show(BUL, goky); AY.location = (34, 105, 50); AY.scale = (1, 1, 1); setglow(AY.data.materials[0], 1.15)
     U.root.parent = D.govde; D.pose(INIS, f=f, mercek=0); Isin_.pose(f, (0, 0, 0), 0.); show(tree(MIG)[1:]+tree(KUB3)[1:]+tree(KART)[1:], False); show(tree(D.kub)[1:], True); show([D.kp.children[0], D.kp.children[1]], False); balon((0, 0, 0), 0); TS.location = (1.50, .55, .10); TS.rotation_euler = (0, 0, 0); KOL3.rotation_euler = (.55, .10, 0); show(tree(AG)[1:]+tree(I2.root)[1:], False)
-    ne = .012*sn(f*.15); ik = dict(lid=max(.42, kirp(f, 40, 66, 128, 206, 326, 384, 484, 520, n=3.5)), kasy=.1, mutlu=False); G = gevis(f); KM = dict(yaw=-.1, lid=kirp(f, 30, 90, 150, 220, 300, 372, 500)); DK.location = DIREK; DK.rotation_euler = (0, 0, 0)
+    ne = .012*sn(f*.15); ik = dict(lid=max(.42, kirp(f, 40, 66, 128, 206, 326, 384, 484, 520, n=3.5)), kasy=.1, mutlu=False); G = gevis(f); KM = dict(yaw=-.1, lid=kirp(f, 30, 90, 150, 220, 300, 372, 500)); DK.location = DIR3; DK.rotation_euler = (0, 0, 0)
     if goky: gizle(CIM3, DK, TS, _z, *_ag)
     else: abocek(f)
     if sh == 1:      # uzayli uyur; inek hop diye daireye oturur; kubbe firlar, inegin basina migfer olur
@@ -80,17 +81,17 @@ def pose(f):
         if otur and not mig: a = D.M @ Vector((0, 0, .5)); b = I.M @ Vector((0, .03, .46)); p = Vector(a).lerp(b, kk); p.z += 4*1.55*kk*(1-kk); KUB3.location = p; KUB3.rotation_euler = (0, TAU*kk, 0)
         u = yum(g, b0, b0+2); wk = yum(g, 40, 43); r = .10*(.55+.45*sn(g*.24-1.)); disari(); Up = Vector((-.37, -1.42, .06+.10*max(0, 1-((g-b0-4)/4)**2)*(g > b0))); uzayli(None, 0, pos=Up, icerde=False, yaw=.10, egil=-.20+.10*wk, yan=-.16*(1-wk), L=(-.27, -.12, .06+.02*sn(g*.24)), R=(.17, -.27, .20), FL=(-.13, -.34, .02), FR=(.15, -.36, .02), mo=.22+.10*sn(g*.24), mw=.7, mc=-.1, lid=1-.75*wk, mutlu=False, kasy=.2+.7*wk, gx=.9*yum(g, 44, 48), gz=.6*yum(g, 44, 48), gor=.70, at=.7*(1-wk), ab=.1*sn(g*.24), ez=.02*sn(g*.24)+yay(g, b0, -.10, .8, .2))
         if g < 40: balon(U.root.matrix_basis @ U.ic.matrix_basis @ Vector((.07, -.42-r*.55, .485)), max(.03, r))
-        TZ(f, b0, (INIS.x, INIS.y-.1, 0), 1., 18); direk_kus(DIREK, gx=.4, gz=-.3, kasy=yum(g, b0, b0+3)*(1-yum(g, 30, 36)), kanat=.6*max(0, 1-abs(g-b0-3)/4), **KM); camera((.05, -8.0, 1.05), (.27, -.4, 1.36), 35.0, fst=5)
+        TZ(f, b0, (INIS.x, INIS.y-.1, 0), 1., 18); direk_kus(DIR3, gx=.4, gz=-.3, kasy=yum(g, b0, b0+3)*(1-yum(g, 30, 36)), kanat=.6*max(0, 1-abs(g-b0-3)/4), **KM); camera((.05, -8.0, 1.05), (.27, -.4, 1.36), 35.0, fst=5)
     elif sh == 2:    # inek yakin: kola bakar, toynagiyla basar; isiklar yanar
         bs = yum(g, 26, 33); ac = yum(g, 33, 37); D.pose(INIS+Vector((0, 0, -.07+.10*yum(g, 40, 52)))+Vector((.012*sn(g*2.4), 0, .012*sn(g*2.9)))*ac, egy=.02*sn(g*1.7)*ac, f=f, mercek=ac); sondur(.25+.75*ac); KOL3.rotation_euler = (.55-1.0*bs*0+.75*bs, .10, 0); show(tree(MIG)[1:], True)
         inek_bin(0., True, ez=ne+yay(g, 34, .03), hyaw=-.10+.22*yum(g, 8, 16)*(1-yum(g, 38, 46)), heg=.16*yum(g, 8, 16)*(1-yum(g, 38, 46)), hyan=.05*yum(g, 8, 16)*(1-yum(g, 38, 46)), gx=.55*yum(g, 7, 12)*(1-yum(g, 38, 44)), gz=-.8*yum(g, 7, 12)*(1-yum(g, 38, 44)), sapt=f*.4, **ik, **gevis(f, 1-.8*yum(g, 10, 16)+.8*yum(g, 40, 46))); a = KOL3.rotation_euler.x; top = D.M @ (Vector(KOL3.location)+Vector((.02, -.26*sn(a), .26*cs(a)+.13))); up = yum(g, 16, 25)
-        toynak(Vector(top)+Vector((0, 0, .22*(1-yum(g, 26, 31)))), up); gizle(TS, U.root); direk_kus(DIREK, gx=.3, gz=-.2, kasy=.6*ac, **KM); camera((.25, -6.6, 1.05), (INIS.x+.05, -.6, 1.10), 25.5-1.*yum(g, 1, 52), fst=4)
+        toynak(Vector(top)+Vector((0, 0, .22*(1-yum(g, 26, 31)))), up); gizle(TS, U.root, DK, KU.root, *_ag); camera((.25, -6.6, 1.05), (INIS.x+.05, -.6, 1.10), 25.5-1.*yum(g, 1, 52), fst=4)
     elif sh == 3:    # kalkar; uzayli 'hey!'; isin: hop!
         z = 1.72*yum(g, 1, 26); P = Vector((INIS.x-.52*yum(g, 6, 30), INIS.y+.1, INIS.z+z))+Vector((.05*sn(g*.35), 0, .04*sn(g*.5))); D.pose(P, egy=.10*sn(g*.33)*(1-.5*yum(g, 24, 34)), f=f, mercek=1); inek_bin(0., True, ez=ne, hyaw=-.12, gx=-.2, gz=-.3, uc=.12+.1*sn(g*.6), sapt=f*.4, **ik, **G); toynak(D.M @ (Vector(KOL3.location)+Vector((.02, -.25, .24))), 1.); KOL3.rotation_euler = (1.3, .1, 0)
         b = yum(g, 26, 32); Y = Vector((.16, -.95, .0)); Isin_.pose(f, (Y.x, Y.y+.15, 0), .8*(1-yum(g, 54, 60)), b, r=.85); k = yum(g, 2, 22); c = ur(g, 36, 46); hh = c*c; hop = abs(sn(g*.42))*.16*(g < 32); U0 = Vector((-.85, -1.15, .02)).lerp(Y, yum(g, 6, 26)); alt_ = D.M @ Vector((0, -.12, -1.33)); p = U0+Vector((0, 0, hop)) if g < 36 else Y.lerp(alt_, hh)+Vector((0, 0, .10*sn((g-46)*.6)*math.exp(-(g-46)*.12) if g > 46 else 0)); s_ = yum(g, 32, 36)
         disari(); dn = max(0, g-36)*.10; uzayli(None, 0, pos=p, icerde=False, yaw=.55*(1-yum(g, 24, 32))*yum(g, 4, 9), yan=.10*sn(g*.42)*(1-s_)+.35*sn(dn*2.2)*s_, L=(-.36, -.16, .62+.10*sn(g*1.1)), R=(.36, -.16, .62-.10*sn(g*1.1)), FL=(-.12, -.05, .02) if g < 36 else (-.16, -.10+.08*sn(g*1.2), -.02), FR=(.12, -.05, .02) if g < 36 else (.16, -.10-.08*sn(g*1.2), -.02), mo=k_(g, (1, .9), (30, .7), (34, .35), (38, 1.2)), mc=-.5, dis=.6, kas=1.0*s_-.4*(1-s_), kasy=1., gx=.25*(1-s_), gz=k_(g, (1, .8), (32, .9), (40, .1)), gor=.76-.22*s_, pup=.5-.18*s_, ab=.5*sn(g*1.2), ez=.05*sn(g*.84)*(g < 32)+(.22*math.exp(-abs(g-39)*.25) if g > 33 else 0), lid=kirp(g, 13))
         if g < 27: ab_ = 1
-        IZ(f, KESME[1]+2, (INIS.x, INIS.y-.05, .05), 1.1, 20); direk_kus(DIREK, gx=-.1, gz=k_(g, (1, 0), (20, .8), (38, .8)), kasy=.8, **KM); gizle(TS); camera((.0, -9.4, 1.35), (.10, 0, 2.05), 34.8, fst=5)
+        IZ(f, KESME[1]+2, (INIS.x, INIS.y-.05, .05), 1.1, 20); direk_kus(DIR3, gx=-.1, gz=k_(g, (1, 0), (20, .8), (38, .8)), kasy=.8, **KM); gizle(TS); camera((.0, -9.4, 1.35), (.10, 0, 2.05), 34.8, fst=5)
     elif sh == 4:    # ucus: inek sakin; uzayli kenara yapismis -> gozunu acar -> bayilir. kus kaptan
         s_ = yum(g, 26, 34); P = Vector((-.22+.05*sn(g*.13), 0, 12.+.08*sn(g*.21))); D.pose(P, egx=.05*sn(g*.17), egy=.10*sn(g*.15), f=f, mercek=1); uc = .50+.16*sn(g*.9); inek_bin(.06, True, ez=ne, hyaw=-.10, gx=.2, uc=uc, sapt=f*.9, kuy=sn(f*.7), **ik, **G); toynak(D.M @ (Vector(KOL3.location)+Vector((.02, -.25, .24))), 1.); KOL3.rotation_euler = (1.3, .1, 0)
         disari(True); w = yum(g, 36, 44); uzayli(None, 0, pos=(.80, -.62, .06), icerde=False, yaw=-.10, yan=.16+.10*sn(g*.6)*(1-w)+.06*sn(g*.4)*w, L=Vector((-.30, -.10, .16)).lerp(Vector((-.36, -.16, .74+.05*sn(g*.9))), w), R=Vector((-.12, -.30, .20)).lerp(Vector((.36, -.16, .74-.05*sn(g*.9))), w), FL=(-.12, .02, .0), FR=(.14, .02+.10*sn(g*.8), .03), mo=k_(g, (1, .9), (22, .5), (30, .2), (38, .3), (44, 1.15)), mw=1., mc=k_(g, (1, -.8), (28, -.4), (40, 1)), dis=.8, kas=1.2*(1-s_), kasy=.8, lid=max(k_(g, (1, 1), (16, 1), (20, .1)), kirp(g, 30)), mutlu=False, gx=k_(g, (20, .2), (26, -.8), (34, -.7), (40, 0)), gz=k_(g, (20, -.8), (26, .2), (40, .2)), gor=.62+.18*w, pup=.4+.18*w, ab=-.7+.25*sn(g*1.3), at=.1, ez=ne+yay(g, 38, .06)); ter(f, 0)

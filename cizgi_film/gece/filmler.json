@@ -32,7 +32,8 @@
    {
     "id": "kaktus1",
     "ad": "Sarılmak",
-    "m": "Diken herkese sarılmak ister, herkes ondan kaçar. Biri hariç."
+    "m": "Diken herkese sarılmak ister, herkes ondan kaçar. Biri hariç.",
+    "hazir": true
    },
    {
     "id": "kaktus2",
@@ -91,7 +92,7 @@
    {
     "id": "piyon",
     "ad": "Piyon",
-    "m": ""
+    "m": "En küçük taş, tahtanın öbür ucundaki dev tacı ister. Yolda karşı takımdan kendi boyunda birine rastlar."
    }
   ]
  }
