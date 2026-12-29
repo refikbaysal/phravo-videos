@@ -1,0 +1,110 @@
+[
+ {
+  "ad": "Mutfakta kriz",
+  "m": "Tavadan kaçamayan bir mısır, fazla cesur bir marşmelov ve kendine çok güvenen bir patates.",
+  "z": "#c8321e",
+  "y": "#fff",
+  "filmler": [
+   {
+    "id": "misir",
+    "ad": "Patlamam!",
+    "m": "Mısır tanesi patlamamak için kendini tutar. Bir yere kadar.",
+    "hazir": true,
+    "kapak": 185
+   },
+   {
+    "id": "biber",
+    "ad": "Acı biber",
+    "m": "Marşmelov minik bir biberi havalı havalı yutar. Bir an hiçbir şey olmaz.",
+    "hazir": true,
+    "kapak": 113
+   },
+   {
+    "id": "halter",
+    "ad": "Halter",
+    "m": "Patates halteri milim oynatamaz. Sonra bir bezelye gelir.",
+    "hazir": true,
+    "kapak": 175
+   },
+   {
+    "id": "esneme",
+    "ad": "Esneme",
+    "m": "Domates esner, limona bulaşır. Yaban mersini direnir.",
+    "hazir": true,
+    "kapak": 117
+   }
+  ]
+ },
+ {
+  "ad": "Tatlı dertler",
+  "m": "Şekerler, külahlar ve karpuzlar da zor günler geçirir.",
+  "z": "#ffc21f",
+  "y": "#33104a",
+  "filmler": [
+   {
+    "id": "sakiz",
+    "ad": "Dev balon",
+    "m": "Jelibon ayının sakızı kendisinden büyük olur.",
+    "hazir": true,
+    "kapak": 131
+   },
+   {
+    "id": "dondurma",
+    "ad": "Eriyorum",
+    "m": "Güneş dondurmayı çok sever. Dondurma da güneşten biraz uzak durmak ister.",
+    "hazir": true,
+    "kapak": 91
+   },
+   {
+    "id": "hickirik",
+    "ad": "Hıçkırık",
+    "m": "Karpuzu hıçkırık tutar ve her seferinde bir çekirdek fırlar.",
+    "hazir": true,
+    "kapak": 133
+   },
+   {
+    "id": "eksi",
+    "ad": "Ekşi!",
+    "m": "Mavi yaratık ilk kez limon yalar. Bir daha yalamaz, değil mi?",
+    "hazir": true,
+    "kapak": 85
+   }
+  ]
+ },
+ {
+  "ad": "Her çocuğun başına gelir",
+  "m": "Sallanan diş, köpüklü banyo ve erken çalan saat.",
+  "z": "#0b6b78",
+  "y": "#fff",
+  "filmler": [
+   {
+    "id": "disim",
+    "ad": "Sallanan diş",
+    "m": "Mor canavarın tek dişi sallanır. Çeksin mi, çekmesin mi?",
+    "hazir": true,
+    "kapak": 203
+   },
+   {
+    "id": "kopuk",
+    "ad": "Her yer köpük",
+    "m": "Bir damla şampuan yeter. Ördek köpüğün içinde kaybolur.",
+    "hazir": true,
+    "kapak": 81
+   },
+   {
+    "id": "saat",
+    "ad": "Beş dakika daha",
+    "m": "Yastık çalar saati susturmanın kesin yolunu bulur.",
+    "hazir": true,
+    "kapak": 111
+   },
+   {
+    "id": "yumurta",
+    "ad": "İçinden ne çıktı?",
+    "m": "Yumurtanın içinden yumurta, onun içinden de bir sürpriz çıkar.",
+    "hazir": true,
+    "kapak": 151
+   }
+  ]
+ }
+]
