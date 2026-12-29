@@ -92,7 +92,8 @@
    {
     "id": "piyon",
     "ad": "Piyon",
-    "m": "En küçük taş, tahtanın öbür ucundaki dev tacı ister. Yolda karşı takımdan kendi boyunda birine rastlar."
+    "m": "En küçük taş, tahtanın öbür ucundaki dev tacı ister. Yolda karşı takımdan kendi boyunda birine rastlar.",
+    "hazir": true
    }
   ]
  }
