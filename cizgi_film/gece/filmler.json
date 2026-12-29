@@ -64,7 +64,8 @@
    {
     "id": "inek2",
     "ad": "Yakıt bitti",
-    "m": "Uzaylı bu kez kılık değiştirir ve kement getirir. Çözüm ineğin midesindedir."
+    "m": "Uzaylı bu kez kılık değiştirir ve kement getirir. Çözüm ineğin midesindedir.",
+    "hazir": true
    },
    {
     "id": "inek3",
