@@ -80,7 +80,8 @@
    {
     "id": "sicacik5",
     "ad": "5. Ay",
-    "m": "Dostlar karanlık Ay'a düşer. Ampulü sönmüş robotu ısıtacak bir şey bilirler."
+    "m": "Dostlar karanlık Ay'a düşer. Ampulü sönmüş robotu ısıtacak bir şey bilirler.",
+    "hazir": true
    }
   ]
  },
