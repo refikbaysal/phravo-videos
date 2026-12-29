@@ -56,7 +56,8 @@
    {
     "id": "inek1",
     "ad": "Çok ağır",
-    "m": "Işın iner, inek inmez. Uzaylı pes etmeyince inek ona ot ikram eder."
+    "m": "Işın iner, inek inmez. Uzaylı pes etmeyince inek ona ot ikram eder.",
+    "hazir": true
    },
    {
     "id": "inek2",
