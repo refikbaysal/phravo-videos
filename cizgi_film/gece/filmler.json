@@ -14,7 +14,8 @@
    {
     "id": "koyun2",
     "ad": "Horultu",
-    "m": "Ay sonunda uyur. Bu kez de horultusu koyunları çayırdan savurur."
+    "m": "Ay sonunda uyur. Bu kez de horultusu koyunları çayırdan savurur.",
+    "hazir": true
    },
    {
     "id": "koyun3",
