@@ -39,7 +39,8 @@
    {
     "id": "kaktus2",
     "ad": "Gölge",
-    "m": "Pofuduk dostuna gölge olurken avuç içi kadar kalır. Sıra Diken'dedir."
+    "m": "Pofuduk dostuna gölge olurken avuç içi kadar kalır. Sıra Diken'dedir.",
+    "hazir": true
    },
    {
     "id": "kaktus3",
