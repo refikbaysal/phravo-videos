@@ -45,6 +45,7 @@ TAMB = dict(koyun4=29991179, sicacik6=30905756, hapsu=29699131, kahvalti=2982823
 tamb = lambda i: TAMB.get(i) or os.path.getsize(yol(i))
 yol = lambda i: next(p for p in (f'{D}/../gece/{i}.mp4', f'{D}/../{i}.mp4') if os.path.exists(p))
 sure = lambda p: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
+ALTYAZI = {'koyun3', 'kaktus2', 'kaktus3'}      # kapak yazisi altta: oynat simgesi yukari
 def ara(t): return t.replace('"', '&quot;')
 def yaz(O, bas, arama, J, ana):
     js = lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/'); h = open(D+'/sayfa.html').read(); sil = 'DIZI' if ana else 'ANA'
@@ -54,14 +55,14 @@ def gorsel(i, O):
     k = f'{D}/../kapak/{i}_dikey.jpg'; im = Image.open(k); assert im.size == (1080, 1920), i; shutil.copy(k, f'{O}/kapak/{i}.jpg'); im.convert('RGB').resize((450, 800), Image.LANCZOS).save(f'{O}/afis/{i}.jpg', quality=84)
 def film(d, n, x):
     ad, m, z, et, fs = d; i, t, en, a, ea, e, gun = x; s = sure(yol(i)); assert s >= EN_KISA, (i, s); assert len(t) <= 50 and len(en) <= 60 and a and ea
-    bas = f'{ad}, {n}. bölüm' if et else 'Kısa film'; return dict(id=i, t=t, en=en, a=f'{bas}\n{a}\n\nSözsüz 3 boyutlu çizgi film. Yenileri için kanala abone ol.\n\n{ea}\n\n#çizgifilm #animasyon #{e or et}', sn=round(s), g=gun)
+    bas = f'{ad}, {n}. bölüm' if et else 'Kısa film'; return dict(id=i, t=t, en=en, a=f'{bas}\n{a}\n\nSözsüz 3 boyutlu çizgi film. Yenileri için kanala abone ol.\n\n{ea}\n\n#çizgifilm #animasyon #{e or et}', sn=round(s), g=gun, u=int(i in ALTYAZI))
 def kur():
     B = {i: (u, k[1]) for _, _, u, F in TAM for i, k in F.items()}; assert sorted(B) == sorted(x[0] for d in DIZI for x in d[4]); [os.makedirs(f'{O}/{k}', exist_ok=True) for k in ('kapak', 'afis', 'gorsel', 'f')]; J = []
     for d in DIZI:
         L = [film(d, n, x) for n, x in enumerate(d[4], 1)]
         for x in L: i = x['id']; v = f'{O}/f/{i}.mp4'; assert abs(sure(v)-sure(yol(i))) < .1, i; gorsel(i, O); x.update(v=f'f/{i}.mp4', d=f'f/{i}.mp4', b=os.path.getsize(v), q=f'https://claude.ai/artifact/{B[i][0]}#{i}', qb=tamb(i))
         J.append(dict(ad=d[0], m=d[1], z=d[2], f=L))
-    assert len(METIN[2][1]) < 1000; [shutil.copy(f'{D}/{n}', f'{O}/gorsel/{n}') for n in ('afis.jpg', 'profil.jpg')]
+    assert len(METIN[2][1]) < 1000; [shutil.copy(f'{D}/{n}', f'{O}/gorsel/{n}') for n in ('afis.jpg', 'profil.jpg', 'kucuk.jpg')]
     yaz(O, 'Topak YouTube kiti', 'Sözsüz 3B kısa çizgi filmlerin hepsini tek yerde toplayan sayfa. Her film kapağıyla durur, tıklanınca oynar; başlığı, açıklaması ve İngilizce adı kopyalanır, videosu ve kapağı indirilir, yüklenenler işaretlenir. Altta YouTube kanalını kurma adımları ve kanal metinleri vardır. Çizgi film galerisi, YouTube kanal kiti, Shorts kapakları.', J, True)
     N = sum(len(d['f']) for d in J); print(N, 'film', sum(f['sn'] for d in J for f in d['f']), 'sn; klasor', round(sum(os.path.getsize(os.path.join(r, x)) for r, _, y in os.walk(O) for x in y)/1e6, 1), 'MB')
 def tam():
@@ -70,5 +71,5 @@ def tam():
         for d in DIZI:
             L = [film(d, n, x) for n, x in enumerate(d[4], 1) if x[0] in F]; [gorsel(x['id'], P) for x in L]; [x.update(v=F[x['id']][0], d=F[x['id']][1], b=tamb(x['id'])) for x in L]
             if L: J.append(dict(ad=d[0] if d[3] or kl == 'ilk' else 'Tek film', m=d[1] if d[3] or kl == 'ilk' else 'Kendi başına bir hikâye.', z=d[2], f=L))
-        yaz(P, bas, 'Sözsüz 3B kısa çizgi filmlerin tam kalitede izlenip indirildiği sayfa. Her film tasarlanmış kapağıyla durur; tıklanınca oynar, videosu ve kapağı indirilir, başlığı ve açıklaması kopyalanır. Filmler dizilere göre renkli bölümlere ayrılır, hepsi sırayla da izlenir. Çizgi film galerisi, animasyon dizileri, Shorts videoları.', J, False); print(kl, sum(len(d['f']) for d in J), 'film')
+        yaz(P, bas, 'Sözsüz 3B kısa çizgi filmlerin yüksek kalitede izlenip indirildiği sayfa. Her film tasarlanmış kapağıyla durur; tıklanınca oynar, videosu ve kapağı indirilir, başlığı ve açıklaması kopyalanır. Filmler dizilere göre renkli bölümlere ayrılır, hepsi sırayla da izlenir. Çizgi film galerisi, animasyon dizileri, Shorts videoları.', J, False); print(kl, sum(len(d['f']) for d in J), 'film')
 if __name__ == '__main__': tam(); kur()

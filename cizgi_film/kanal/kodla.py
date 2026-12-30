@@ -5,7 +5,7 @@ import sys, os, json, re, subprocess; from multiprocessing import Pool
 sys.argv, A = ['x', '/yok'], sys.argv[1:]; from kur import DIZI, yol, sure
 G = '/tmp/claude-0/s/634759156093/scratchpad/duzen/kod'; ID = [f[0] for d in DIZI for f in d[4]]; cal = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True)
 SES = dict(hapsu=-1.9, son_isik=-2.3, kahvalti=-.8)      # dB: butun liste ayni ses duzeyinde (-14 LUFS) olsun
-HEDEF = {'koyun1': 6.9, 'koyun2': 6.9, 'koyun3': 7.1, 'koyun4': 24.9, 'sicacik': 6.2, 'sicacik2': 16.2, 'sicacik3': 8.5, 'sicacik4': 6.1, 'sicacik5': 6.2, 'sicacik6': 28.6, 'kaktus1': 5.6, 'kaktus2': 7.4, 'kaktus3': 7.6, 'inek1': 6.7, 'inek2': 6.6, 'inek3': 6.9, 'piyon': 6.2, 'hapsu': 14.2, 'son_isik': 11.1, 'kahvalti': 19.2, 'tek_corap': 9.2}      # MB goruntu: 'olc' ciktisindan, hepsi ayni VMAF'ta (sicacik6 dosya sinirina takilir)
+HEDEF = {'koyun1': 6.9, 'koyun2': 6.9, 'koyun3': 7.1, 'koyun4': 24.9, 'sicacik': 6.2, 'sicacik2': 13.5, 'sicacik3': 10.5, 'sicacik4': 14.5, 'sicacik5': 8.7, 'sicacik6': 30.4, 'kaktus1': 5.6, 'kaktus2': 7.4, 'kaktus3': 7.6, 'inek1': 6.7, 'inek2': 6.6, 'inek3': 6.9, 'piyon': 6.2, 'hapsu': 11.6, 'son_isik': 11.1, 'kahvalti': 14.0, 'tek_corap': 9.2}      # MB goruntu: 'olc' ciktisi + son kodlamanin VMAF olcumuyle duzeltildi (sicacik6 dosya sinirina takilir)
 VF = 'hqdn3d=.8:.8:2:2'; X = ['-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']; X4 = ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-g', '96']
 def ornek(a):
     i, crf = a; p = yol(i); n = round(sure(p)*24); S = '+'.join(f'between(n,{int(n*k)},{int(n*k)+23})' for k in (.12, .37, .62, .85)); o = f'{G}/{i}_{crf}.mp4'
