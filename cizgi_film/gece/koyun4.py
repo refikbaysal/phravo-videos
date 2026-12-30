@@ -5,7 +5,7 @@ import koyun_kit as KK
 from koyun_kit import *
 KARE = 944
 KESME = (58, 114, 164, 206, 282, 322, 360, 416, 456, 520, 560, 604, 680, 736, 766, 806)
-POZ = [(1, 1.)]
+POZ = [(1, 1.), (520, 1.), (521, 1.10), (604, 1.10), (605, 1.05), (680, 1.05), (681, .74), (714, 1.)]
 KAPAK = 789
 P, T, S, M = PITIR, TOPAK, SIRIK, MINIK; g_ = kirp; nef = lambda f, q=0.: .018*sn(f*.17+q); rk = np.random.default_rng(44)
 # kitin gece tepesi kullanilmaz

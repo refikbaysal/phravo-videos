@@ -22,6 +22,12 @@
     "ad": "Sabah",
     "m": "Aceleci minik Güneş doğacak, ama Ay hâlâ uyuyor. İkisi ilk kez karşılaşır.",
     "hazir": true
+   },
+   {
+    "id": "koyun4",
+    "ad": "Kazak",
+    "m": "Pıtır'ın yünü çiviye takılır, koştukça kazak gibi sökülür. Üşüyen Pıtır için sürünün bir fikri vardır.",
+    "hazir": true
    }
   ]
  },
