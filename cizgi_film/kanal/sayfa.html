@@ -3,64 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Topak YouTube kiti</title>
-<meta name="claude:search" content="Bir çizgi film kanalını YouTube'da açmak için hazırlık sayfası. Üstte kanal kapağı ve profil resmi, altında kurulum adımları, kopyalanacak kanal metinleri ve yükleme sırasına göre dizilmiş 20 videonun kapağı, başlığı ve açıklaması var. Yüklenen videolar işaretlenebilir. YouTube kanal kiti, yükleme takvimi, Shorts kapakları.">
+<title><!--BASLIK--></title>
+<meta name="claude:search" content="<!--ARAMA-->">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#ffc928;color:#2a0a5e;font:500 17px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
-button{font:inherit;cursor:pointer;border:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .afis{display:block;width:100%;aspect-ratio:2560/860;object-fit:cover;object-position:50% 46%;background:#5237cc}
 .ic{max-width:1240px;margin:auto}
 section,.kunye{padding:clamp(34px,5vw,68px) max(5vw,16px)}
-.kunye{padding-top:0;padding-bottom:36px}
-.kunye .ic{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end}
-.kunye img{width:clamp(120px,17vw,190px);border-radius:50%;margin-top:clamp(-70px,-5vw,-36px);border:6px solid #ffc928;position:relative}
-.kunye div div{flex:1 1 300px}
+header{padding:clamp(28px,4vw,56px) max(5vw,16px) 28px}header .dgm{margin-top:18px}
+.kunye{padding-top:0;padding-bottom:30px}
+.kunye .ic{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.kunye img{width:clamp(110px,16vw,180px);border-radius:50%;margin-top:clamp(-70px,-5vw,-36px);border:6px solid #ffc928;position:relative}
+.kunye .ic div{flex:1 1 300px;padding-top:14px}
 h1{margin:0;font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
 h2{margin:0 0 6px;font-size:clamp(30px,4.6vw,46px);line-height:1.08;font-weight:800;text-wrap:balance}
-h3{margin:0 0 4px;font-size:22px;line-height:1.2;font-weight:800}
+h3{margin:0;font-size:24px;line-height:1.15;font-weight:800;text-wrap:balance}
 p{margin:0 0 10px;max-width:66ch}
 a{color:inherit}
-.dgm{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 20px;border-radius:23px;background:#2a0a5e;color:#fff;font-weight:700;text-decoration:none}
+nav{display:flex;gap:10px;overflow-x:auto;padding:0 max(5vw,16px) 26px;scrollbar-width:thin}
+nav a{flex:none;display:flex;align-items:center;min-height:46px;padding:4px 20px;border-radius:23px;background:var(--z);color:#fff;font-weight:700;text-decoration:none}
+@media(min-width:1000px){nav{padding-inline:max(5vw,calc(50vw - 620px))}}
+.dgm{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:4px 20px;border-radius:23px;background:#2a0a5e;color:#fff;font-weight:700;text-decoration:none}
 .btn[aria-busy=true]{opacity:.7}
+.buyuk{min-height:58px;padding:6px 30px;border-radius:29px;font-size:20px}
+.dizi{background:var(--z);color:#fff}
+.dizi .btn{background:#fff;color:var(--z)}
+.dizi .btn.ince{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fffc}
+.filmler{display:grid;gap:44px 48px;margin-top:30px}
+.film{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:18px 26px;align-items:start}
+.kap{position:relative;display:block;width:100%;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#0003}
+.kap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+@media(hover:hover){.kap:hover img{transform:scale(1.04)}}
+.kap i{position:absolute;left:10px;bottom:10px;width:56px;height:56px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;color:var(--z)}
+.kap b{position:absolute;right:10px;bottom:16px;padding:0 11px;border-radius:13px;background:#2a0a5e;font-size:15px}
+.en{margin:2px 0 0;font-size:16px}
+.gun{margin:6px 0 0;font-weight:700}
+.ac{white-space:pre-line;margin:0 0 16px;font-size:16px}
+.film label{display:inline-flex;align-items:center;gap:10px;min-height:46px;font-weight:700;cursor:pointer;padding-right:10px}
+input{width:24px;height:24px;accent-color:#ffc928}
+.film.ok .kap img{opacity:.45}
+.durum{min-height:24px;font-size:15px;margin:6px 0 0}
 .mor{background:#4a2ab8;color:#fff}.mor .btn{background:#ffc928;color:#2a0a5e}
 .pem{background:#ffd3e4}
 ol{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 44px;counter-reset:a}
 ol li{counter-increment:a;padding-left:58px;position:relative}
 ol li::before{content:counter(a);position:absolute;left:0;top:-4px;width:42px;height:42px;border-radius:50%;background:#ffc928;color:#2a0a5e;font-weight:800;font-size:22px;display:grid;place-items:center}
-ol p{margin:0 0 6px}
+ol h3{font-size:22px;margin:0 0 4px}ol p{margin:0 0 8px}
 .metin{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:8px 28px;align-items:start;padding:20px 0;border-top:3px solid #2a0a5e}
-.metin p{white-space:pre-line;margin:0}
-.gun{margin:44px 0 0;font-size:26px;font-weight:800}
-.v{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px 28px;padding:22px 0;border-bottom:3px solid #2a0a5e33}
-.v img{width:100%;aspect-ratio:9/16;border-radius:16px;display:block;background:#4a2ab8}
-.v .en{font-size:15px;margin:0 0 8px}
-.v .ac{white-space:pre-line;margin:0 0 14px}
-.v label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
-input{width:24px;height:24px;accent-color:#2a0a5e}
-.v.ok img{opacity:.45}
-#say{font-weight:700}
-.durum{min-height:24px;font-size:15px;margin:4px 0 0}
+.metin h3{font-size:22px}.metin p{white-space:pre-line;margin:0}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#120620;color:#fff}
+dialog[open]{display:flex;align-items:center;justify-content:center}
+dialog video{height:100%;width:auto;max-width:100%;object-fit:contain;background:#120620}
+.ust{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(3vw,12px);background:linear-gradient(#000b,#0000);z-index:1;font-weight:700}
+.ust b{flex:1 1 200px;font-size:20px;line-height:1.2}
+.ust button{min-height:46px;padding:0 18px;border-radius:23px;background:#fff;color:#2a0a5e}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-@media(min-width:641px){.kunye h1{padding-top:18px}}
-@media(min-width:1000px){#liste .grup{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}}
-@media(max-width:640px){.afis{aspect-ratio:1546/760}.metin{grid-template-columns:1fr}.v{grid-template-columns:112px minmax(0,1fr);gap:14px 16px}.v .alt{grid-column:1/-1}.btn{padding:4px 16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:1080px){.filmler{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.afis{aspect-ratio:1546/760}.metin{grid-template-columns:1fr}.film{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:14px 16px}.film .alt,.film .ac{grid-column:1/-1}.film .ac{margin:0}.kap i{width:46px;height:46px;left:8px;bottom:8px}.kap i svg{width:17px}.btn{padding:4px 16px}.buyuk{width:100%}.ust b{flex-basis:100%}.ust button{flex:1}}
+@media(min-width:641px){.film .alt,.film .ac{grid-column:2}.film .kap{grid-row:1/4}.film{grid-template-rows:auto auto 1fr}.film .ac{margin:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kap img{transition:none}}
 </style>
 </head>
 <body>
-<img class="afis" src="gorsel/afis.jpg" alt="Kanal kapağı: gün batımında çayırda bulut, kaktüs, koyun Topak, uçan dairesinde uzaylı ve inek; ortada Topak Çizgi Film yazısı">
-<div class="kunye"><div class="ic"><img src="gorsel/profil.jpg" alt="Profil resmi: sarı fonda gülen koyun Topak"><div><h1>Topak Çizgi Film</h1><p>Kanalı açmak için gereken her şey burada: görseller, metinler ve 20 videonun yükleme sırası.</p><div class="dgm"><a class="btn" data-ad="topak_profil.jpg" href="gorsel/profil.jpg" download>Profil resmini indir</a><a class="btn" data-ad="topak_kanal_kapagi.jpg" href="gorsel/afis.jpg" download>Kanal kapağını indir</a></div><p class="durum" role="status"></p></div></div></div>
+<!--ANA--><img class="afis" src="gorsel/afis.jpg" alt="Gün batımında çayırda bulut, kaktüs, koyun Topak, uçan dairesinde uzaylı ve inek; ortada Topak Çizgi Film yazısı">
+<div class="kunye"><div class="ic"><img src="gorsel/profil.jpg" alt="Sarı fonda gülen koyun Topak"><div><h1>Topak Çizgi Film</h1><p class="ozet"></p><button class="btn buyuk" id="hepsi"><svg width="19" height="21" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M2 1.5v19a1 1 0 0 0 1.5.9l15.600-9.500a1 1 0 0 0 0-1.800L3.500.6A1 1 0 0 0 2 1.500z"/></svg>Hepsini sırayla izle</button></div></div></div>
+<!--/ANA-->
+<!--DIZI--><header><div class="ic"><h1><!--BASLIK--></h1><p class="ozet"></p><div class="dgm"><button class="btn buyuk" id="hepsi">Hepsini sırayla izle</button><a class="btn buyuk" href="https://claude.ai/artifact/WZFXfCuDJUWSxZiCvV4MUf">Bütün filmler</a></div></div></header><!--/DIZI-->
+<nav aria-label="Bölümler" id="git"></nav>
+<main id="diziler"></main>
 
-<section class="mor"><div class="ic"><h2>Kanalı aç</h2><p>Bilgisayarda yapması daha kolay. Yaklaşık yarım saat ayır.</p>
+<!--ANA--><section class="pem"><div class="ic"><h2>Yükleme sırası</h2><p>Filmler yukarıda yükleme sırasıyla duruyor. İlk gün Uykusuz Ay’ın üç filmini, sonra her gün bir film yükle: kanal ilk ziyaretçiye boş görünmez ve <span id="gunler"></span> gün boyunca her gün yeni bir film çıkar.</p><p>Videoların hepsi dikey ve en fazla bir dakika, YouTube bunları Shorts olarak gösterir. Kapak yükleme düğmesi sende görünmezse videodan bir kare seç. İngilizce başlığı Studio’da videonun çevirilerine ekleyebilirsin.</p><p id="say" role="status" style="font-weight:700"></p></div></section>
+
+<section class="mor" id="kanal"><div class="ic"><h2>Kanalı aç</h2><p>Bilgisayarda yapması daha kolay. Yaklaşık yarım saat ayır.</p>
 <ol>
 <li><h3>Kanalı oluştur</h3><p>youtube.com’da sağ üstteki profil resmine bas, “Kanal oluştur”u seç. Aşağıdaki adı ve kullanıcı adını yaz.</p></li>
 <li><h3>Telefonunu doğrula</h3><p>Studio’da Ayarlar, Kanal, Özelliklere uygunluk bölümünden doğrula. Özel kapak yüklemek için bu gerekiyor.</p></li>
-<li><h3>Görselleri yükle</h3><p>Studio’da Özelleştirme bölümüne gir. Profil resmini ve kanal kapağını yukarıdan indirip ekle, açıklamayı yapıştır.</p></li>
+<li><h3>Görselleri yükle</h3><p>Studio’da Özelleştirme bölümüne gir. İki görseli ekle, kanal açıklamasını yapıştır.</p><div><div class="dgm"><a class="btn" data-ad="topak_profil.jpg" href="gorsel/profil.jpg" download>Profil resmini indir</a><a class="btn" data-ad="topak_kanal_kapagi.jpg" href="gorsel/afis.jpg" download>Kanal kapağını indir</a></div><p class="durum" role="status"></p></div></li>
 <li><h3>Kitleyi seç</h3><p>Sevimli karakterli kısa çizgi filmler çocuklara hitap ediyor, o yüzden önerim “Evet, çocuklara özel”. Bu seçimde yorumlar, bildirim zili ve kişiselleştirilmiş reklamlar kapanır. Yanlış beyanın sorumluluğu kanal sahibindedir, son karar senin.</p></li>
 <li><h3>Yapay içerik sorusunu geç</h3><p>YouTube bu beyanı gerçek sanılabilecek görüntüler için istiyor. Açıkça gerçek dışı olan çizgi filmde gerekmiyor.</p></li>
 <li><h3>Ses planını kontrol et</h3><p>Müzikler kodla üretildi, efektler ElevenLabs’le. ElevenLabs’in ücretsiz planında üretilen sesler ticari kullanıma kapalı. Hesabının o tarihte ücretli planda olduğundan emin ol.</p></li>
@@ -68,29 +92,47 @@ input{width:24px;height:24px;accent-color:#2a0a5e}
 
 <section><div class="ic"><h2>Kanal metinleri</h2><p>Kopyala, YouTube’daki aynı adlı kutuya yapıştır.</p><div id="metin"></div></div></section>
 
-<section class="pem"><div class="ic"><h2>Yükleme sırası</h2><p>İlk gün üç video, sonra her gün bir video. Kanal ilk ziyaretçiye boş görünmez ve 18 gün boyunca her gün yeni bir film çıkar. Sıcacık kışın geçtiği için öne alındı.</p><p>Videoların hepsi dikey ve kısa, YouTube bunları Shorts olarak gösterir. Kapak yükleme düğmesi sende görünmezse videodan bir kare seç. Başlıklar, senin kanal araştırmanda Shorts için işe yaradığı görülen kısa soru ve sürpriz kalıbında. İngilizce adı Studio’da videonun çevirilerine ekleyebilirsin: filmler sözsüz, yurt dışından da izlenir.</p><p id="say" role="status"></p><div id="liste"></div></div></section>
-
 <section class="mor"><div class="ic"><h2>Para kazanma şartları yükseliyor</h2><p>Reklam geliri için şu an 1.000 abone ile son 90 günde 10 milyon Shorts izlenmesi gerekiyor. 1 Şubat 2027’den sonra başvuranlar için bu sayı 20 milyona, uzun videolardaki izlenme saati şartı da 4.000’den 8.000’e çıkıyor.</p><p>Bu yüzden ilk ayların hedefi gelir değil, hangi dizinin tuttuğunu görmek olsun. Tutan diziye yeni bölüm yaparız.</p></div></section>
+<!--/ANA-->
+<dialog id="sinema" aria-label="Film izleme"><div class="ust"><b id="sad"></b><button id="onc">Önceki</button><button id="son">Sonraki</button><button id="kapat">Kapat</button></div><video id="sv" controls playsinline controlslist="nodownload"></video></dialog>
 <script>
 {
-const M=/*METIN*/[],V=/*VIDEO*/[],$=i=>document.getElementById(i);
-const S={gece:'https://claude.ai/artifact/APgPfMkRZH1HdLTn8hJmq6',seri:'https://claude.ai/artifact/BdgoJA43idxAiYx4dvFcEm',ilk:/*ILK*/''};
-$('metin').innerHTML=M.map((m,i)=>`<div class="metin"><h3>${m[0]}</h3><p>${m[1]}</p><button class="btn" id="m${i}" data-k="m${i}">Kopyala</button></div>`).join('');
-const gun={};V.forEach(v=>(gun[v.g]??=[]).push(v));
-$('liste').innerHTML=Object.entries(gun).map(([g,a])=>`<h3 class="gun">${g}</h3><div class="grup">${a.map(v=>`<article class="v" id="${v.id}"><img src="kapak/${v.id}.jpg" alt="${v.t} kapağı" loading="lazy"><div><h3>${v.t}</h3><p class="en" lang="en">${v.en}</p><p class="ac">${v.a}</p></div><div class="alt" style="grid-column:1/-1"><div class="dgm"><button class="btn" data-k="${v.id}t">Başlığı kopyala</button><button class="btn" data-k="${v.id}a">Açıklamayı kopyala</button><a class="btn" data-ad="kapak_${v.id}.jpg" href="kapak/${v.id}.jpg" download>Kapağı indir</a><a class="btn" href="${S[v.s]}" target="_blank" rel="noopener">Filmin sayfası</a><label><input type="checkbox" id="c-${v.id}"> Yüklendi</label></div><p class="durum" role="status"></p></div></article>`).join('')}</div>`).join('');
-const K={};M.forEach((m,i)=>K['m'+i]=m[1]);V.forEach(v=>{K[v.id+'t']=v.t;K[v.id+'a']=v.a});
+const M=/*METIN*/[],D=/*DIZI*/[],ANA=/*ANA*/true;
+const $=i=>document.getElementById(i),F=D.flatMap(d=>d.f),mb=b=>Math.max(1,Math.round(b/1e6))+' MB',dk=F.reduce((a,f)=>a+f.sn,0);
+document.querySelector('.ozet').textContent=`${F.length} kısa film, toplam ${Math.floor(dk/60)} dakika ${dk%60} saniye. `+(ANA?'Kapağa basınca film oynar; altından videoyu, kapağı, başlığı ve açıklamayı alırsın.':'Buradaki videolar tam kalitede, 1080 × 1920. Kapağa basınca film oynar.');
+$('git').innerHTML=(D.length>1?D.map((d,i)=>`<a href="#dizi${i+1}" style="--z:${d.z}">${d.ad}</a>`).join(''):'')+(ANA?'<a href="#kanal" style="--z:#2a0a5e">Kanal kurulumu</a>':'');if(!$('git').innerHTML)$('git').remove();
+$('diziler').innerHTML=D.map((d,i)=>`<section class="dizi" id="dizi${i+1}" style="--z:${d.z}"><div class="ic"><h2>${d.ad}</h2><p>${d.m}</p><div class="filmler">${d.f.map(v=>`<article class="film" id="${v.id}"><button class="kap" data-i="${F.indexOf(v)}" aria-label="${v.t} filmini oynat"><img src="afis/${v.id}.jpg" alt="${v.t} kapağı" loading="lazy" width="450" height="800"><i><svg width="22" height="24" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M2 1.5v19a1 1 0 0 0 1.5.9l15.600-9.500a1 1 0 0 0 0-1.800L3.500.6A1 1 0 0 0 2 1.500z"/></svg></i><b>${v.sn} sn</b></button><div class="bas"><h3>${v.t}</h3><p class="en" lang="en">${v.en}</p>${ANA?`<p class="gun">Yükleme: ${v.g}. gün</p>`:''}</div><p class="ac">${v.a}</p><div class="alt"><div class="dgm"><a class="btn" data-ad="${v.id}.mp4" data-b="${v.b}" href="${v.d}" download="${v.id}.mp4">Videoyu indir (${mb(v.b)})</a><a class="btn" data-ad="kapak_${v.id}.jpg" href="kapak/${v.id}.jpg" download>Kapağı indir</a><button class="btn ince" data-k="${v.id}t">Başlığı kopyala</button><button class="btn ince" data-k="${v.id}a">Açıklamayı kopyala</button><button class="btn ince" data-k="${v.id}e">İngilizce başlık</button>${ANA?`<a class="btn ince" href="${v.q}" target="_blank" rel="noopener">Tam kalite (${mb(v.qb)})</a><label><input type="checkbox" id="c-${v.id}"> Yüklendi</label>`:''}</div><p class="durum" role="status"></p></div></article>`).join('')}</div></div></section>`).join('');
+if(ANA)$('gunler').textContent=Math.max(...F.map(f=>f.g));
+if(ANA)$('metin').innerHTML=M.map((m,i)=>`<div class="metin"><h3>${m[0]}</h3><p>${m[1]}</p><button class="btn" id="m${i}" data-k="m${i}">Kopyala</button></div>`).join('');
+
+const sv=$('sv'),sd=$('sinema');let n=0;
+const git=i=>{n=(i+F.length)%F.length;sv.src=F[n].v;sv.poster=`afis/${F[n].id}.jpg`;$('sad').textContent=`${F[n].t} (${n+1}/${F.length})`;sv.play().catch(()=>{})};
+const ac=i=>{sd.showModal();git(i)};
+$('hepsi').onclick=()=>ac(0);$('onc').onclick=()=>git(n-1);$('son').onclick=()=>git(n+1);$('kapat').onclick=()=>sd.close();
+sv.onended=()=>n<F.length-1?git(n+1):sd.close();
+sd.addEventListener('close',()=>{sv.pause();sv.removeAttribute('src');sv.load()});
+sd.addEventListener('keydown',e=>{if(e.target===sv)return;if(e.key==='ArrowRight')git(n+1);if(e.key==='ArrowLeft')git(n-1)});
+
+const K={};M.forEach((m,i)=>K['m'+i]=m[1]);F.forEach(v=>{K[v.id+'t']=v.t;K[v.id+'a']=v.a;K[v.id+'e']=v.en});
 document.addEventListener('click',async e=>{
- const b=e.target.closest('[data-k]');if(!b)return;const t=b.textContent;let ok=false;
+ const p=e.target.closest('.kap');if(p)return ac(+p.dataset.i);
+ const b=e.target.closest('[data-k]');if(!b||b.dataset.y)return;const t=b.textContent;let ok=false;b.dataset.y=1;
  try{await navigator.clipboard.writeText(K[b.dataset.k]);ok=true}catch{
   const x=document.createElement('textarea');x.value=K[b.dataset.k];x.style.position='fixed';x.style.opacity=0;document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}
- b.textContent=ok?'Kopyalandı':'Metni seçip kopyala';setTimeout(()=>b.textContent=t,1500)});
-let kay=[];try{kay=JSON.parse(localStorage.getItem('topak-yuklendi')||'[]')}catch{}
-const say=()=>{const n=V.filter(v=>$('c-'+v.id).checked).length;$('say').textContent=n?`${V.length} videodan ${n} tanesi yüklendi.`:`Yüklenecek ${V.length} video var.`};
-V.forEach(v=>{const c=$('c-'+v.id);c.checked=kay.includes(v.id);$(v.id).classList.toggle('ok',c.checked);c.onchange=()=>{$(v.id).classList.toggle('ok',c.checked);try{localStorage.setItem('topak-yuklendi',JSON.stringify(V.filter(o=>$('c-'+o.id).checked).map(o=>o.id)))}catch{}say()}});say();
-const N={declined:'İndirme iptal edildi.',rate_limited:'Açık bir indirme onayı var. Birazdan yeniden dene.',host_unavailable:'Bu uygulama dosya kaydedemiyor. Sayfayı tarayıcıda aç.'};
+ b.textContent=ok?'Kopyalandı':'Metni seçip kopyala';setTimeout(()=>{b.textContent=t;delete b.dataset.y},1500)});
+
+if(ANA){let kay=[];try{kay=JSON.parse(localStorage.getItem('topak-yuklendi')||'[]')}catch{}
+const say=()=>{const k=F.filter(v=>$('c-'+v.id).checked).length;$('say').textContent=k?`${F.length} filmden ${k} tanesi yüklendi.`:`Yüklenecek ${F.length} film var.`};
+F.forEach(v=>{const c=$('c-'+v.id);c.checked=kay.includes(v.id);$(v.id).classList.toggle('ok',c.checked);c.onchange=()=>{$(v.id).classList.toggle('ok',c.checked);try{localStorage.setItem('topak-yuklendi',JSON.stringify(F.filter(o=>$('c-'+o.id).checked).map(o=>o.id)))}catch{}say()}});say()}
+
+const N={declined:'İndirme iptal edildi. Düğmeye yeniden basabilirsin.',rate_limited:'Açık bir indirme onayı var. Birazdan yeniden dene.',host_unavailable:'Bu uygulama dosya kaydedemiyor. Sayfayı tarayıcıda aç.'};
 document.querySelectorAll('a[data-ad]').forEach(a=>a.addEventListener('click',async e=>{
- if(!window.claude?.use)return;e.preventDefault();if(a.ariaBusy==='true')return;a.ariaBusy='true';const d=a.closest('.dgm').nextElementSibling;
- try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw Error();const f=await r.blob(),s=await claude.use('downloads');if(!s)throw Object.assign(Error(),{code:'yok'});await s.save({filename:a.dataset.ad,data:f});d.textContent='Kaydedildi.'}
+ if(!window.claude?.use)return;            // sayfa bilgisayardan acildiysa tarayici indirir
+ e.preventDefault();if(a.ariaBusy==='true')return;a.ariaBusy='true';const d=a.closest('.dgm').nextElementSibling;
+ try{d.textContent='Hazırlanıyor';const r=await fetch(a.getAttribute('href'));if(!r.ok)throw Error();
+  const o=r.body.getReader(),p=[],T=+a.dataset.b;let t=0;for(;;){const{done,value}=await o.read();if(done)break;p.push(value);t+=value.length;if(T)d.textContent=Math.min(100,Math.round(t/T*100))+'% hazır'}
+  d.textContent='Kaydetme onayı bekleniyor';const s=await claude.use('downloads');if(!s)throw Object.assign(Error(),{code:'yok'});
+  await s.save({filename:a.dataset.ad,data:new Blob(p,{type:a.dataset.ad.endsWith('mp4')?'video/mp4':'image/jpeg'})});d.textContent='Kaydedildi.'}
  catch(x){d.textContent=N[x.code]||(x.code?'Bu görünümde indirme kapalı. Sayfayı kendi hesabınla aç.':'Dosya alınamadı. Bağlantını kontrol edip yeniden dene.')}
  a.ariaBusy='false'}));
 }
