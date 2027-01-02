@@ -40,17 +40,29 @@ def yukle(f):
         bas = int(s.headers['Range'].split('-')[1])+1 if 'Range' in s.headers else 0
     else: raise SystemExit('HATA yukleme tamamlanmadi: '+f['id'])
     v = r.json()['id']; o = oku(); o[f['id']] = dict(video=v, yayin=f['yayin'], kapak=False); json.dump(o, open(Y, 'w'), ensure_ascii=False, indent=1); return v
-def kapak(i, v):
-    f = next(x for x in L if x['id'] == i); iste('POST', f'upload/youtube/v3/thumbnails/set?videoId={v}', headers={'Content-Type': 'image/jpeg'}, data=open(f"{K}/kapak/{i}_dikey.jpg", 'rb').read()); o = oku(); o[i]['kapak'] = True; json.dump(o, open(Y, 'w'), ensure_ascii=False, indent=1)
+def kapak(i, v): iste('POST', f'upload/youtube/v3/thumbnails/set?videoId={v}', headers={'Content-Type': 'image/jpeg'}, data=open(f"{K}/kapak/{i}_dikey.jpg", 'rb').read())
+def kapaklar(ids, sure=1500):
+    """Shorts kapagi ancak video ISLENDIKTEN sonra tutar; gonderir ve dikey kapagin (shortsAspectRatio) olustugunu dogrular."""
+    son, kalan, gonderildi = time.time()+sure, set(ids), {}
+    while kalan and time.time() < son:
+        o = oku(); E = {o[i]['video']: i for i in kalan}
+        for x in iste('GET', 'youtube/v3/videos?part=snippet,processingDetails&id='+','.join(E))['items']:
+            i = E[x['id']]
+            if x['processingDetails']['processingStatus'] != 'succeeded': continue
+            if i in gonderildi and 'shortsAspectRatio' in x['snippet']['thumbnails']: o = oku(); o[i]['kapak'] = True; json.dump(o, open(Y, 'w'), ensure_ascii=False, indent=1); kalan.discard(i); print('kapak tamam', i, flush=True)
+            elif time.time()-gonderildi.get(i, 0) > 120: kapak(i, x['id']); gonderildi[i] = time.time()
+        if kalan: time.sleep(12)
+    if kalan: print('KAPAK EKSIK', sorted(kalan))
 def durum(ids):
     for x in iste('GET', 'youtube/v3/videos?part=snippet,status,processingDetails,fileDetails&id='+','.join(ids))['items']: s = x['status']; print(x['id'], x['snippet']['title'], '|', s['privacyStatus'], s.get('publishAt'), 'cocuk:', s.get('selfDeclaredMadeForKids'), s['uploadStatus'], x.get('processingDetails', {}).get('processingStatus'), s.get('rejectionReason') or s.get('failureReason') or '')
 if __name__ == '__main__':
     a = sys.argv[1:]; c, eski = kanal(); print('KANAL:', c['snippet']['title'], c['snippet'].get('customUrl'), '| video', c['statistics'].get('videoCount'), '| uzun yukleme', c['status'].get('longUploadsStatus'), '|', eski[:25])
     if a == ['kanal']: sys.exit()
-    for f in L if a == ['hepsi'] else [x for x in L if x['id'] in a]:
-        o = oku()
-        if f['id'] not in o:
-            assert not any(f['baslik'].lower() in e.lower() for e in eski), 'kanalda ayni film var: '+f['baslik']; v = yukle(f); print('yuklendi', f['id'], v, f['yayin'], flush=True)
-        o = oku()
-        if not o[f['id']]['kapak']: kapak(f['id'], o[f['id']]['video']); print('kapak', f['id'], flush=True)
+    sec = [f for f in L if a == ['hepsi'] or f['id'] in a]
+    for f in sec:
+        if f['id'] in oku(): continue
+        assert not any(f['baslik'].lower() in e.lower() for e in eski), 'kanalda ayni film var: '+f['baslik']
+        try: v = yukle(f); print('yuklendi', f['id'], v, f['yayin'], flush=True)
+        except SystemExit as e: print(e, flush=True); break      # gunluk sinir vb.: yuklenenlerin kapagi yine de konsun
+    kapaklar([f['id'] for f in sec if f['id'] in oku() and not oku()[f['id']]['kapak']])
     durum([x['video'] for x in oku().values()])
