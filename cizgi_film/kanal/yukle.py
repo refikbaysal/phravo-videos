@@ -50,7 +50,9 @@ def kapaklar(ids, sure=1500):
             i = E[x['id']]
             if x['processingDetails']['processingStatus'] != 'succeeded': continue
             if i in gonderildi and 'shortsAspectRatio' in x['snippet']['thumbnails']: o = oku(); o[i]['kapak'] = True; json.dump(o, open(Y, 'w'), ensure_ascii=False, indent=1); kalan.discard(i); print('kapak tamam', i, flush=True)
-            elif time.time()-gonderildi.get(i, 0) > 120: kapak(i, x['id']); gonderildi[i] = time.time()
+            elif time.time()-gonderildi.get(i, 0) > 120:
+                try: kapak(i, x['id']); gonderildi[i] = time.time()
+                except SystemExit as e: print(e, '| kapagi bekleyen:', sorted(kalan)); return      # gunluk kapak siniri: sonra yeniden calistir
         if kalan: time.sleep(12)
     if kalan: print('KAPAK EKSIK', sorted(kalan))
 def durum(ids):

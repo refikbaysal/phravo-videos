@@ -25,7 +25,52 @@
  },
  "sicacik": {
   "video": "Z4EWjUIy8qU",
-  "yayin": "2027-01-04T18:00",
+  "yayin": "2027-01-02T18:24",
   "kapak": true
+ },
+ "sicacik2": {
+  "video": "q4dkre9dz2k",
+  "yayin": "2027-01-05T18:00",
+  "kapak": true
+ },
+ "sicacik3": {
+  "video": "vvHHtSrlA24",
+  "yayin": "2027-01-06T18:00",
+  "kapak": true
+ },
+ "sicacik4": {
+  "video": "hH4Ie7JI4pQ",
+  "yayin": "2027-01-07T18:00",
+  "kapak": false
+ },
+ "sicacik5": {
+  "video": "XzOm4MfnIgs",
+  "yayin": "2027-01-08T18:00",
+  "kapak": false
+ },
+ "sicacik6": {
+  "video": "-p8HU4suoZE",
+  "yayin": "2027-01-09T18:00",
+  "kapak": false
+ },
+ "kaktus1": {
+  "video": "Z6AQmyaPwpA",
+  "yayin": "2027-01-10T18:00",
+  "kapak": false
+ },
+ "kaktus2": {
+  "video": "9lYl7tjhyac",
+  "yayin": "2027-01-11T18:00",
+  "kapak": false
+ },
+ "kaktus3": {
+  "video": "WjZDvr9kp9Y",
+  "yayin": "2027-01-12T18:00",
+  "kapak": false
+ },
+ "inek1": {
+  "video": "AFOqm19qheE",
+  "yayin": "2027-01-13T18:00",
+  "kapak": false
  }
 }
