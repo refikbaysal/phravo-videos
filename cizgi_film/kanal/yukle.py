@@ -23,7 +23,7 @@ def kanal():
     return c, [x['snippet']['title'] for x in v]
 def yukle(f):
     p = f"{K}/{f['dosya']}"; n = os.path.getsize(p); g = dt.datetime.fromisoformat(f['yayin']+':00+03:00'); assert g > dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=20), 'yayin saati gecmis'
-    b = dict(snippet=dict(title=f['baslik'], description=f['aciklama'], tags=f['etiketler'], categoryId='1', defaultLanguage='tr', defaultAudioLanguage='zxx'), localizations=dict(en=dict(title=f['baslik_en'], description=f['aciklama_en'])),
+    b = dict(snippet=dict(title=f['baslik'], description=f['aciklama'], tags=f['etiketler'], categoryId='1', defaultLanguage='tr'), localizations=dict(en=dict(title=f['baslik_en'], description=f['aciklama_en'])),
              status=dict(privacyStatus='private', publishAt=g.isoformat(), selfDeclaredMadeForKids=True, containsSyntheticMedia=False, embeddable=True, license='youtube'))
     r = requests.post(A+'upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations', headers={**jeton(), 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(n)}, json=b, timeout=60)
     if not r.ok: raise SystemExit(f'HATA {r.status_code}: {r.json()["error"]["message"]} {[e.get("reason") for e in r.json()["error"].get("errors", [])]}')
@@ -50,7 +50,7 @@ if __name__ == '__main__':
     for f in L if a == ['hepsi'] else [x for x in L if x['id'] in a]:
         o = oku()
         if f['id'] not in o:
-            assert f['baslik'] not in eski, 'kanalda ayni baslik var: '+f['baslik']; v = yukle(f); print('yuklendi', f['id'], v, f['yayin'], flush=True)
+            assert not any(f['baslik'].lower() in e.lower() for e in eski), 'kanalda ayni film var: '+f['baslik']; v = yukle(f); print('yuklendi', f['id'], v, f['yayin'], flush=True)
         o = oku()
         if not o[f['id']]['kapak']: kapak(f['id'], o[f['id']]['video']); print('kapak', f['id'], flush=True)
     durum([x['video'] for x in oku().values()])
